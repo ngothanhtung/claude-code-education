@@ -212,7 +212,7 @@ export const LESSON_THUMBS: Record<LessonSlug, ReactElement> = {
         <g fontFamily="Be Vietnam Pro, sans-serif" fontSize="11" fontWeight="700" textAnchor="middle">
           <text x="142" y="116" fill="#08776A">Wt</text>
           <text x="176" y="116" fill="#C2302B">Wđ</text>
-          <text x="210" y="116" fill="#3B2A8C">W</text>
+          <text x="210" y="116" fill="#3B2A8C">Wc</text>
         </g>
       </svg>
   ),
@@ -278,7 +278,7 @@ export const LESSON_THUMBS: Record<LessonSlug, ReactElement> = {
       <svg className="thumb" viewBox="0 0 240 120" role="img" aria-label="Tia sáng phản xạ toàn phần liên tiếp trong sợi quang">
         <rect x="10" y="38" width="220" height="44" rx="4" fill="#DDF2F1" stroke="#7FA7C9" strokeWidth="1.5" />
         <polyline points="10,60 42,38 86,82 130,38 174,82 218,38 230,46" fill="none" stroke="#E5532B" strokeWidth="2.5" strokeLinejoin="round" />
-        <text x="120" y="104" fontFamily="Be Vietnam Pro, sans-serif" fontSize="11" fontWeight="700" fill="#3B2A8C" textAnchor="middle">i ≥ i_gh: ánh sáng không lọt ra</text>
+        <text x="120" y="104" fontFamily="Be Vietnam Pro, sans-serif" fontSize="11" fontWeight="700" fill="#3B2A8C" textAnchor="middle">i ≥ i_th: ánh sáng không lọt ra</text>
       </svg>
   ),
   'lang-kinh': (

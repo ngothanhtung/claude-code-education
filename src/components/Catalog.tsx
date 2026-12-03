@@ -8,6 +8,7 @@ import { Rich } from '@/components/Tex';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { getTopic, lessonsOf, topicHref, type TopicId } from '@/lib/lessons';
+import { getLessonTheory } from '@/lib/lesson-theory';
 
 /**
  * Khối dùng chung cho các trang mục lục: /classes/<no>/subjects, …/<môn>, …/<môn>/topics/<chủ đề>.
@@ -75,7 +76,7 @@ export function LessonCards({ topic }: { topic: TopicId }) {
                 <Rich text={l.rule.text} />
               </span>
               <div className="lesson-open">
-                Mở mô phỏng
+                {getLessonTheory(l.slug) ? 'Mở bài học' : 'Mở mô phỏng'}
                 <Arrow />
               </div>
             </div>

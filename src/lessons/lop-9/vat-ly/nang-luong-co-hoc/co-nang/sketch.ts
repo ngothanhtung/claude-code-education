@@ -96,7 +96,7 @@ function drawBars(p: p5, W: number, Wt: number, Wd: number) {
     bars: [
       { name: 'Wt', value: Wt, col: COL.b, textCol: COL.bText },
       { name: 'Wđ', value: Wd, col: COL.a, textCol: COL.aText },
-      { name: 'W', value: W, col: COL.ink },
+      { name: 'Wc', value: W, col: COL.ink },
     ],
     cx: 508,
     step: 90,
@@ -110,5 +110,5 @@ function drawBars(p: p5, W: number, Wt: number, Wd: number) {
   p.fill(COL.muted);
   p.textAlign(p.CENTER, p.CENTER);
   p.textSize(13);
-  p.text('Wt + Wđ = W luôn không đổi', 610, base + 46);
+  p.text('Wt + Wđ = Wc luôn không đổi', 610, base + 46);
 }

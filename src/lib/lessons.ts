@@ -206,7 +206,7 @@ export const LESSONS = [
     title: 'Cơ năng, bảo toàn cơ năng',
     summary:
       'Thả một vật rơi từ độ cao h. Cột năng lượng cho thấy thế năng giảm bao nhiêu thì động năng tăng bấy nhiêu, còn cơ năng không đổi khi bỏ qua sức cản.',
-    rule: { term: 'Cơ năng', text: '$W = W_\\text{đ} + W_\\text{t}$' },
+    rule: { term: 'Cơ năng', text: '$W_\\text{c} = W_\\text{đ} + W_\\text{t}$' },
   },
   {
     slug: 'cong-co-hoc',
@@ -253,7 +253,7 @@ export const LESSONS = [
     title: 'Phản xạ toàn phần',
     summary:
       'Ánh sáng đi từ thủy tinh ra không khí: tăng góc tới đến quá góc tới hạn thì tia khúc xạ biến mất. Ứng dụng trong sợi quang của cáp internet.',
-    rule: { term: 'Góc tới hạn', text: '$\\sin i_\\text{gh} = n_2 \\chia n_1$' },
+    rule: { term: 'Góc tới hạn', text: '$\\sin i_\\text{th} = n_2 \\chia n_1$' },
   },
   {
     slug: 'lang-kinh',

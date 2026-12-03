@@ -4,6 +4,8 @@ import type { ReactNode } from 'react';
 import type { Simulation } from '@/hooks/useSimulation';
 import Link from 'next/link';
 import { classHref, subjectHref, topicHref, trailOf, type LessonSlug } from '@/lib/lessons';
+import { getLessonTheory } from '@/lib/lesson-theory';
+import FormulaDialog from './FormulaDialog';
 import ToolToggle from './ToolToggle';
 import LessonNav from './LessonNav';
 import SimCanvas, { type Sketch } from './SimCanvas';
@@ -40,6 +42,7 @@ interface LessonLayoutProps {
 export default function LessonLayout(props: LessonLayoutProps) {
   const { slug, sim, exercises: ex } = props;
   const { lesson, topic, subject, grade } = trailOf(slug);
+  const theory = getLessonTheory(slug);
   const exOptions = ex ? Array.from({ length: ex.count }, (_, i) => ({ value: i, label: `Bài ${i + 1}` })) : [];
 
   return (
@@ -54,7 +57,7 @@ export default function LessonLayout(props: LessonLayoutProps) {
             <Link href={topicHref(topic.id)}>{topic.title}</Link>
           </nav>
           <h1>{lesson.title}</h1>
-          <LessonNav current={slug} />
+          <LessonNav current={slug} simulation={Boolean(theory)} />
         </div>
         <p>{topic.intro}</p>
       </header>
@@ -62,14 +65,17 @@ export default function LessonLayout(props: LessonLayoutProps) {
       <main className="workspace">
         <section className="stage" aria-labelledby="de-bai">
           <div className="problem">
-            <h2 id="de-bai">
-              Đề bài
-              {ex && (
-                <span className={`ex-tag${ex.current === null ? ' ex-own' : ''}`}>
-                  {ex.current === null ? 'Số liệu tự đặt' : `Bài tập ${ex.current + 1}`}
-                </span>
-              )}
-            </h2>
+            <div className="problem-heading">
+              <h2 id="de-bai">
+                Đề bài
+                {ex && (
+                  <span className={`ex-tag${ex.current === null ? ' ex-own' : ''}`}>
+                    {ex.current === null ? 'Số liệu tự đặt' : `Bài tập ${ex.current + 1}`}
+                  </span>
+                )}
+              </h2>
+              {theory && <FormulaDialog formulas={theory.formulas} theoryHref={`/${slug}`} />}
+            </div>
             {props.problem}
             {props.notice && <p className="notice">{props.notice}</p>}
           </div>

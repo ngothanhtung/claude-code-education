@@ -6,7 +6,7 @@ import { LIGHT_LABELS, Num, RangeField, Segmented } from '@/components/Controls'
 import { Answer, Calc, Step, Summary } from '@/components/Notebook';
 import { B, D, N } from '@/lib/tex';
 
-const IGH = 'i_\\text{gh}';
+const IGH = 'i_\\text{th}';
 import { useExercises } from '@/hooks/useExercises';
 import { EXERCISES } from './exercises';
 import { useSimulation } from '@/hooks/useSimulation';
@@ -61,8 +61,8 @@ export default function PhanXaToanPhanLesson() {
       showAngles: true,
     });
     if (sim.t <= 0) caption(p, 'Ánh sáng đi từ môi trường chiết quang hơn ra không khí');
-    else if (total) caption(p, 'i ≥ i_gh: tia khúc xạ biến mất, ánh sáng phản xạ toàn phần');
-    else caption(p, 'i < i_gh: vẫn có tia khúc xạ; tăng i thì tia khúc xạ mờ dần, tia phản xạ sáng dần');
+    else if (total) caption(p, 'i ≥ i_th: tia khúc xạ biến mất, ánh sáng phản xạ toàn phần');
+    else caption(p, 'i < i_th: vẫn có tia khúc xạ; tăng i thì tia khúc xạ mờ dần, tia phản xạ sáng dần');
   };
 
   const problem =
@@ -146,8 +146,9 @@ export default function PhanXaToanPhanLesson() {
       }
       solution={solution}
       rules={[
-        { term: 'Điều kiện phản xạ toàn phần', text: `ánh sáng đi từ môi trường chiết quang hơn sang kém hơn và $i \\ge ${IGH}$` },
-        { term: 'Góc tới hạn', text: `$\\sin ${IGH} = n_2 \\chia n_1$ (ra không khí: $\\sin ${IGH} = 1 \\chia n$)` },
+        { term: 'Hiện tượng phản xạ toàn phần', text: 'là hiện tượng phản xạ toàn bộ tia tới, xảy ra ở mặt phân cách giữa hai môi trường trong suốt' },
+        { term: 'Điều kiện về môi trường', text: `ánh sáng truyền từ môi trường có chiết suất $n_1$ tới môi trường có chiết suất $n_2$ với $n_1 > n_2$` },
+        { term: 'Điều kiện về góc tới', text: `góc tới lớn hơn hoặc bằng góc tới hạn: $i \\ge ${IGH}$, với $\\sin ${IGH} = n_2 \\chia n_1$ (ra không khí: $\\sin ${IGH} = 1 \\chia n$)` },
         { term: 'Ứng dụng', text: 'cáp quang truyền internet, ống nội soi trong y học, lăng kính phản xạ toàn phần' },
       ]}
       playLabels={LIGHT_LABELS}

@@ -98,7 +98,8 @@ body {
   border-color: var(--ink);
 }
 
-.lesson-nav a[aria-current="page"] {
+.lesson-nav a[aria-current="page"],
+.lesson-nav a[aria-current="location"] {
   background: var(--ink);
   border-color: var(--ink);
   color: #fff;
@@ -145,6 +146,208 @@ body {
 
 .problem ol {
   margin: 4px 0 0 1.4em;
+}
+
+/* --- Khối giới thiệu công thức --- */
+.theory-page {
+  max-width: 900px;
+  margin-inline: auto;
+}
+
+.theory-paper {
+  padding: clamp(16px, 4vw, 38px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--paper);
+}
+
+.theory-paper > h2 {
+  color: var(--ink);
+  font-size: 20px;
+}
+
+.theory-paper > p {
+  margin-top: 6px;
+  font-family: var(--font-book), 'Times New Roman', serif;
+}
+
+.theory-paper > .formula-intro {
+  margin-block: 24px;
+}
+
+.theory-next {
+  margin-top: 24px;
+  text-decoration: none;
+}
+
+.problem-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 12px;
+}
+
+.problem-heading:has(> button) {
+  margin-bottom: 8px;
+}
+
+.formula-dialog-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgb(29 37 64 / 55%);
+}
+
+.formula-dialog {
+  position: fixed;
+  inset: 50% auto auto 50%;
+  z-index: 61;
+  transform: translate(-50%, -50%);
+  width: min(740px, calc(100% - 24px));
+  max-height: calc(100dvh - 24px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: clamp(14px, 3vw, 24px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--paper);
+}
+
+.formula-dialog-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+}
+
+.formula-dialog-head h2 {
+  color: var(--ink);
+  font-size: 18px;
+}
+
+.formula-dialog > .formula-intro {
+  margin-block: 14px;
+}
+
+.formula-dialog > a {
+  color: var(--ink);
+  font-size: 15px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.formula-intro {
+  --formula-blue: #3157A4;
+  --formula-yellow: #FFF2A8;
+  overflow: hidden;
+  border: 1px solid #C8D7F1;
+  border-radius: 14px;
+  background:
+    linear-gradient(rgba(49, 87, 164, .055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(49, 87, 164, .055) 1px, transparent 1px),
+    #FAFCFF;
+  background-size: 24px 24px;
+}
+
+.formula-intro-copy {
+  padding: 18px 22px 10px;
+}
+
+.formula-intro-copy h2 {
+  color: var(--formula-blue);
+  font-size: 18px;
+  line-height: 1.35;
+}
+
+.formula-intro-copy p {
+  margin-top: 4px;
+  font-family: var(--font-book), 'Times New Roman', serif;
+  font-size: 17px;
+}
+
+.formula-intro-expression {
+  overflow-x: auto;
+  padding: 16px 22px 20px;
+  color: var(--formula-blue);
+  text-align: center;
+}
+
+.formula-intro-expression .tex .katex {
+  font-size: clamp(2rem, 5vw, 3rem);
+  white-space: normal;
+}
+
+.formula-intro-variables {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid #C8D7F1;
+  background: rgba(255, 255, 255, .86);
+}
+
+.formula-intro-variables > div {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 10px;
+  align-items: center;
+  padding: 14px 16px;
+}
+
+.formula-intro-variables > div + div {
+  border-left: 1px solid #DCE5F5;
+}
+
+.formula-intro-variables dt {
+  display: grid;
+  min-width: 42px;
+  min-height: 42px;
+  place-items: center;
+  padding: 5px;
+  border-radius: 50%;
+  background: var(--formula-yellow);
+  color: #253F77;
+  font-weight: 700;
+}
+
+.formula-intro-variables dd {
+  min-width: 0;
+  font-family: var(--font-book), 'Times New Roman', serif;
+  line-height: 1.35;
+}
+
+.formula-intro-variables dd span,
+.formula-intro-variables dd small {
+  display: block;
+}
+
+.formula-intro-variables dd span {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.formula-intro-variables dd small {
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.formula-intro-insight {
+  display: flex;
+  gap: 9px;
+  align-items: baseline;
+  padding: 11px 16px;
+  border-top: 1px solid #E2D47E;
+  background: #FFF9D8;
+  color: #554B18;
+  font-family: var(--font-book), 'Times New Roman', serif;
+  font-size: 15px;
+}
+
+.formula-intro-insight > [aria-hidden] {
+  color: #39734B;
+  font-family: var(--font-ui), system-ui, sans-serif;
+  font-weight: 800;
 }
 
 .num {
@@ -632,6 +835,23 @@ kbd {
   .problem p,
   .problem li {
     font-size: 16px;
+  }
+
+  .formula-intro-copy {
+    padding: 16px 16px 8px;
+  }
+
+  .formula-intro-expression {
+    padding: 12px 16px 16px;
+  }
+
+  .formula-intro-variables {
+    grid-template-columns: 1fr;
+  }
+
+  .formula-intro-variables > div + div {
+    border-top: 1px solid #DCE5F5;
+    border-left: 0;
   }
 
   .readout {

@@ -74,7 +74,7 @@ export default function KhucXaLesson() {
     <>
       <Summary given={[`n_1 = ${N(n1)};\\ n_2 = ${N(n2)}`, `i = ${q.i}^\\circ`]} find={['r']} />
       <Step>Theo định luật khúc xạ ánh sáng:</Step>
-      <Calc tex={'\\sin i \\chia \\sin r = n_2 \\chia n_1'} />
+      <Calc tex={'n_1 \\times \\sin i = n_2 \\times \\sin r'} />
       <Calc
         tex={`\\Rightarrow \\sin r = n_1 \\times \\sin i \\chia n_2 = ${N(n1)} \\times ${N(sinI, 4)} \\chia ${N(n2)} \\approx ${B(show, N(sinR, 4))}`}
       />
@@ -133,9 +133,8 @@ export default function KhucXaLesson() {
       solution={solution}
       rules={[
         { term: 'Tia khúc xạ', text: 'nằm trong mặt phẳng tới, ở bên kia pháp tuyến so với tia tới' },
-        { term: 'Định luật khúc xạ', text: '$\\sin i \\chia \\sin r = n_2 \\chia n_1$' },
-        { term: 'Chiết suất', text: '$n = c \\chia v$ ($c$ là tốc độ ánh sáng trong chân không)' },
-        { term: 'Vào môi trường chiết quang hơn', text: '$r < i$, tia lệch lại gần pháp tuyến' },
+        { term: 'Tia tới truyền xiên', text: 'khi đi vào môi trường chiết quang hơn, tia khúc xạ lệch về phía pháp tuyến ($r < i$)' },
+        { term: 'Tia tới vuông góc với mặt phân cách', text: 'tia sáng truyền thẳng ($i = r = 0^\\circ$)' },
       ]}
       playLabels={LIGHT_LABELS}
     />

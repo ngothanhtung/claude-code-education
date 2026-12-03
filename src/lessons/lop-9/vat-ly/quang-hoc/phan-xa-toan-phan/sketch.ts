@@ -109,9 +109,9 @@ export function drawFiber(p: p5, s: FiberScene) {
     p.circle(X1 + 8, pts[pts.length - 1][1], 18);
   }
 
-  if (s.t <= 0) caption(p, `Góc tới ở mặt bên i = ${deg(s.i, 0)}, góc tới hạn i_gh ≈ ${deg(s.igh)}`);
-  else if (leaking) caption(p, 'i < i_gh: một phần ánh sáng khúc xạ lọt ra ngoài, tín hiệu yếu dần');
-  else caption(p, 'i ≥ i_gh: ánh sáng phản xạ toàn phần liên tiếp, truyền hết sợi quang');
+  if (s.t <= 0) caption(p, `Góc tới ở mặt bên i = ${deg(s.i, 0)}, góc tới hạn i_th ≈ ${deg(s.igh)}`);
+  else if (leaking) caption(p, 'i < i_th: một phần ánh sáng khúc xạ lọt ra ngoài, tín hiệu yếu dần');
+  else caption(p, 'i ≥ i_th: ánh sáng phản xạ toàn phần liên tiếp, truyền hết sợi quang');
   p.noStroke();
   p.fill(COL.muted);
   p.textAlign(p.CENTER, p.CENTER);

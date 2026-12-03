@@ -206,7 +206,7 @@ export function drawBoundary(p: p5, s: BoundaryScene) {
     p.textAlign(p.CENTER, p.CENTER);
     p.textSize(13);
     p.textStyle(p.BOLD);
-    p.text(`i_gh = ${fmtDeg(s.critical)}`, C[0] - 6, C[1] + (s.fromBelow ? 14 : -14));
+    p.text(`i_th = ${fmtDeg(s.critical)}`, C[0] - 6, C[1] + (s.fromBelow ? 14 : -14));
     p.textStyle(p.NORMAL);
   }
 

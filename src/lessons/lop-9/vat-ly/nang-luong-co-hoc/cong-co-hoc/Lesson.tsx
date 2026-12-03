@@ -150,9 +150,8 @@ export default function CongCoHocLesson() {
       }
       solution={solution}
       rules={[
-        { term: 'Công cơ học', text: 'có khi lực tác dụng vào vật làm vật dịch chuyển theo phương của lực' },
-        { term: 'Công thức', text: '$A = F \\times s$ ($F$: N, $s$: m, $A$: J)' },
-        { term: 'Nâng vật lên cao', text: '$A = P \\times h = 10 \\times m \\times h$' },
+        { term: 'Hướng dịch chuyển', text: 'trong bài này, vật dịch chuyển cùng hướng với lực kéo hoặc lực nâng' },
+        { term: 'Nâng đều', text: 'lực nâng có độ lớn bằng trọng lượng của vật' },
         { term: 'Đơn vị', text: '$1\\,\\text{J} = 1\\,\\text{N} \\times 1\\,\\text{m}$; $1\\,\\text{kJ} = 1000\\,\\text{J}$' },
       ]}
       playLabels={LABELS}

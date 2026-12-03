@@ -14,6 +14,7 @@ import { drawFall } from './sketch';
 /** Ký hiệu như SGK: chỉ số "t" (thế năng), "đ" (động năng) viết đứng */
 const WT = 'W_\\text{t}';
 const WD = 'W_\\text{đ}';
+const WC = 'W_\\text{c}';
 const WTM = 'W_{\\text{t}M}';
 const WDM = 'W_{\\text{đ}M}';
 
@@ -74,25 +75,25 @@ export default function CoNangLesson() {
     <>
       <Summary
         given={[`m = ${N(m)}${u('kg')}`, `h = ${N(h0)}${u('m')}`, `h_M = ${N(hM)}${u('m')}`]}
-        find={[WT, 'W', WDM, 'v_M']}
+        find={[WT, WC, WDM, 'v_M']}
       />
       <Step>Trọng lượng của vật:</Step>
       <Calc tex={`P = 10 \\times m = 10 \\times ${N(m)} = ${B(show, N(P))}${U('N')}`} />
       <Step>Thế năng của vật lúc thả:</Step>
       <Calc tex={`${WT} = P \\times h = ${N(P)} \\times ${N(h0)} = ${B(show, N(Wt0))}${U('J')}`} />
       <Step>{`Lúc thả vật đứng yên nên $${WD} = 0$. Cơ năng:`}</Step>
-      <Calc tex={`W = ${WT} + ${WD} = ${B(show, N(W))}${U('J')}`} />
+      <Calc tex={`${WC} = ${WD} + ${WT} = ${B(show, N(W))}${U('J')}`} />
       <Step>Thế năng tại M:</Step>
       <Calc tex={`${WTM} = P \\times h_M = ${N(P)} \\times ${N(hM)} = ${B(show, N(WtM))}${U('J')}`} />
       <Step>Bỏ qua sức cản, cơ năng được bảo toàn:</Step>
-      <Calc tex={`${WDM} = W - ${WTM} = ${B(show, N(WdM))}${U('J')}`} />
+      <Calc tex={`${WDM} = ${WC} - ${WTM} = ${B(show, N(WdM))}${U('J')}`} />
       <Step>{`Từ $${WDM} = \\frac{1}{2} \\times m \\times v_M^2$ suy ra:`}</Step>
       <Calc
         tex={`v_M = \\sqrt{2 \\times ${WDM} \\chia m} = \\sqrt{${B(show, N(v2))}} ${eq(vExact)} ${B(show, N(vM))}${U('m/s')}`}
       />
       <Answer
         show={show}
-        items={[`$${WT} = W = ${N(W)}${u('J')}$`, `$${WDM} = ${N(WdM)}${u('J')}$`, `$v_M ${eq(vExact)} ${N(vM)}${u('m/s')}$`]}
+        items={[`$${WT} = ${WC} = ${N(W)}${u('J')}$`, `$${WDM} = ${N(WdM)}${u('J')}$`, `$v_M ${eq(vExact)} ${N(vM)}${u('m/s')}$`]}
       />
     </>
   );
@@ -123,9 +124,8 @@ export default function CoNangLesson() {
       }
       solution={solution}
       rules={[
-        { term: 'Động năng', text: `$${WD} = \\frac{1}{2} \\times m \\times v^2$` },
-        { term: 'Thế năng trọng trường', text: `$${WT} = P \\times h = 10 \\times m \\times h$` },
-        { term: 'Cơ năng', text: `$W = ${WD} + ${WT}$, được bảo toàn khi bỏ qua ma sát, sức cản` },
+        { term: 'Chuyển hoá', text: 'khi vật rơi, thế năng giảm và động năng tăng' },
+        { term: 'Bảo toàn cơ năng', text: 'cơ năng của vật rơi không đổi khi bỏ qua sức cản không khí' },
       ]}
       playLabels={LABELS}
     />

@@ -179,8 +179,7 @@ export default function DongNangLesson() {
       solution={solution}
       rules={[
         { term: 'Động năng', text: 'năng lượng vật có được do chuyển động; vật đứng yên thì $W_\\text{đ} = 0$' },
-        { term: 'Công thức', text: `$${WD} = \\frac{1}{2} \\times m \\times v^2$ ($m$: kg, $v$: m/s, $${WD}$: J)` },
-        { term: 'Phụ thuộc', text: 'vận tốc tăng 2 lần thì động năng tăng 4 lần; khối lượng tăng 2 lần thì động năng tăng 2 lần' },
+        { term: 'Phụ thuộc', text: 'giữ nguyên khối lượng, tốc độ tăng gấp đôi thì động năng tăng gấp bốn. Giữ nguyên tốc độ, khối lượng tăng gấp đôi thì động năng tăng gấp đôi' },
         { term: 'Đổi vận tốc', text: '$1\\,\\text{m/s} = 3{,}6\\,\\text{km/h}$' },
       ]}
       playLabels={LABELS}

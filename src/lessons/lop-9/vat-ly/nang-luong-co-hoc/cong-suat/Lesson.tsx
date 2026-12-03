@@ -130,8 +130,7 @@ export default function CongSuatLesson() {
       }
       solution={solution}
       rules={[
-        { term: 'Công suất', text: '$\\mathscr{P} = A \\chia t$: công thực hiện trong một đơn vị thời gian' },
-        { term: 'So sánh', text: 'máy có công suất lớn hơn thì làm việc nhanh hơn (khỏe hơn)' },
+        { term: 'So sánh', text: 'với cùng một công, máy thực hiện trong thời gian ngắn hơn có công suất lớn hơn' },
         { term: 'Đơn vị', text: '$1\\,\\text{W} = 1\\,\\text{J/s}$; $1\\,\\text{kW} = 1000\\,\\text{W}$' },
       ]}
       playLabels={LABELS}

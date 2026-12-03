@@ -190,7 +190,7 @@ export default function TheNangLesson() {
       solution={solution}
       rules={[
         { term: 'Thế năng trọng trường', text: 'năng lượng vật có được do ở độ cao so với mốc thế năng' },
-        { term: 'Công thức', text: `$${WT} = P \\times h = 10 \\times m \\times h$ ($h$: m, $${WT}$: J)` },
+        { term: 'Trọng lượng', text: 'trong bài tập, lấy $P \\approx 10 \\times m$ với $m$ tính bằng kilôgam và $P$ tính bằng niutơn' },
         { term: 'Mốc thế năng', text: 'thường chọn tại mặt đất; vật ở mốc thì $W_\\text{t} = 0$, đổi mốc thì thế năng đổi theo' },
       ]}
       playLabels={LABELS}
