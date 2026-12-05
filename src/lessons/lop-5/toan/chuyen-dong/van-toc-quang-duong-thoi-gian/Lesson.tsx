@@ -75,7 +75,7 @@ export default function VanTocLesson() {
       <>
         <ConvLine hours={params.t} />
         <Step>Vận tốc của ô tô là:</Step>
-        <Calc tex={`${params.s} \\chia ${N(params.t)} ${show ? eq(isExact(V)) : '='} ${B(show, N(V))}${U('km/giờ')}`} />
+        <Calc tex={`${params.s} \\chiaTH ${N(params.t)} ${show ? eq(isExact(V)) : '='} ${B(show, N(V))}${U('km/giờ')}`} />
         <Answer show={show} items={[`$${ap(isExact(V))}${N(V)}${u('km/giờ')}$`]} />
       </>
     );
@@ -92,7 +92,7 @@ export default function VanTocLesson() {
     solution = (
       <>
         <Step>Thời gian ô tô đi hết quãng đường AB là:</Step>
-        <Calc tex={`${params.s} \\chia ${params.v} ${show ? eq(isExact(T)) : '='} ${B(show, N(T))}${U('giờ')}`} />
+        <Calc tex={`${params.s} \\chiaTH ${params.v} ${show ? eq(isExact(T)) : '='} ${B(show, N(T))}${U('giờ')}`} />
         <MinutesLine hours={T} show={show} />
         <Answer show={show} items={[durationAns(T)]} />
       </>
@@ -132,9 +132,9 @@ export default function VanTocLesson() {
       }
       solution={solution}
       rules={[
-        { key: 'v', term: 'Vận tốc', text: 'quãng đường : thời gian, $v = s \\chia t$' },
+        { key: 'v', term: 'Vận tốc', text: 'quãng đường : thời gian, $v = s \\chiaTH t$' },
         { key: 's', term: 'Quãng đường', text: 'vận tốc × thời gian, $s = v \\times t$' },
-        { key: 't', term: 'Thời gian', text: 'quãng đường : vận tốc, $t = s \\chia v$' },
+        { key: 't', term: 'Thời gian', text: 'quãng đường : vận tốc, $t = s \\chiaTH v$' },
       ]}
       activeRule={find}
     />

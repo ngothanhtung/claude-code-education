@@ -1,7 +1,7 @@
 import type { Params } from './Lesson';
 
 /**
- * Bài tập 1…5 – Điện trở, định luật Ôm
+ * Bài tập 1…5 – Điện trở, định luật Ohm
  * lop-9 / vat-ly / dien-hoc
  * Mỗi bài tập là một bộ số liệu đầy đủ (kể cả dạng đề); giữ giá trị trong khoảng của thanh trượt.
  */

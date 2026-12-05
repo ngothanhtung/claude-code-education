@@ -129,9 +129,12 @@ export default function LangKinhLesson() {
       }
       solution={solution}
       rules={[
-        { term: 'Lăng kính', text: 'khối trong suốt có hai mặt bên phẳng không song song' },
+        { term: 'Lăng kính', text: 'là một khối chất trong suốt, đồng chất (thủy tinh, nhựa,...) thường có dạng lăng trụ tam giác' },
         { term: 'Tia ló', text: 'lệch về phía đáy lăng kính so với tia tới' },
-        { term: 'Tán sắc ánh sáng', text: 'ánh sáng trắng qua lăng kính tách thành dải màu từ đỏ đến tím' },
+        { term: 'Quang phổ', text: 'lăng kính tạo được quang phổ của ánh sáng trắng' },
+        { term: 'Tán sắc ánh sáng', text: 'chiếu một chùm sáng trắng hẹp qua lăng kính thì thu được nhiều chùm sáng màu nằm sát cạnh nhau, tạo thành dải màu như cầu vồng: đỏ, da cam, vàng, lục, lam, chàm, tím. Lăng kính tách riêng các chùm sáng màu có sẵn trong chùm sáng trắng cho mỗi chùm đi theo một phương khác nhau' },
+        { term: 'Ánh sáng đơn sắc', text: 'là ánh sáng có một màu nhất định và không bị tán sắc khi đi qua lăng kính' },
+        { term: 'Vật màu đen', text: 'hấp thụ tất cả các ánh sáng màu và không có ánh sáng phản xạ; ta nhận ra vật màu đen vì nó được đặt bên cạnh những vật có màu sắc khác' },
       ]}
       playLabels={LIGHT_LABELS}
     />

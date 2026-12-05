@@ -150,7 +150,7 @@ export default function MachDienLesson() {
       rules={[
         { key: 'noitiep', term: 'Mắc nối tiếp', text: '$R_\\text{tđ} = R_1 + R_2$; $I = I_1 = I_2$; $U = U_1 + U_2$' },
         { key: 'songsong', term: 'Mắc song song', text: '$R_\\text{tđ} = R_1 \\times R_2 \\chia (R_1 + R_2)$; $U = U_1 = U_2$; $I = I_1 + I_2$' },
-        { term: 'Định luật Ôm', text: '$I = U \\chia R$' },
+        { term: 'Định luật Ohm', text: '$I = U \\chia R$' },
       ]}
       activeRule={q.mode}
       playLabels={LABELS}

@@ -65,7 +65,7 @@ export default function GioDenLesson() {
   const solution = (
     <>
       <Step>Thời gian ô tô đi trên đường là:</Step>
-      <Calc tex={`${N(S)} \\chia ${V} = ${B(show, N(T))}${U('giờ')}`} />
+      <Calc tex={`${N(S)} \\chiaTH ${V} = ${B(show, N(T))}${U('giờ')}`} />
       <MinutesLine hours={T} show={show} />
       {rest > 0 && (
         <>

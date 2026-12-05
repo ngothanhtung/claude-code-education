@@ -97,7 +97,7 @@ export default function NguocChieuLesson() {
         <Step>Tổng vận tốc của hai ô tô là:</Step>
         <Calc tex={`${vA} + ${vB} = ${B(show, N(sum))}${U('km/giờ')}`} />
         <Step>Thời gian để hai ô tô gặp nhau là:</Step>
-        <Calc tex={`${S} \\chia ${sum} ${eqT} ${B(show, N(answerT))}${U('giờ')}`} />
+        <Calc tex={`${S} \\chiaTH ${sum} ${eqT} ${B(show, N(answerT))}${U('giờ')}`} />
         <MinutesLine hours={answerT} show={show} />
         <Step>Quãng đường ô tô đỏ đi được là:</Step>
         <Calc tex={`${vA} \\times ${B(show, N(Tr))} = ${B(show, N(s1))}${U('km')}`} />
@@ -121,7 +121,7 @@ export default function NguocChieuLesson() {
         <Step>Tổng vận tốc của hai ô tô là:</Step>
         <Calc tex={`${vA} + ${vB} = ${B(show, N(sum))}${U('km/giờ')}`} />
         <Step>Thời gian từ lúc ô tô xanh đi đến lúc gặp nhau là:</Step>
-        <Calc tex={`${B(show, N(rem))} \\chia ${B(show, N(sum))} ${eqT} ${B(show, N(answerT))}${U('giờ')}`} />
+        <Calc tex={`${B(show, N(rem))} \\chiaTH ${B(show, N(sum))} ${eqT} ${B(show, N(answerT))}${U('giờ')}`} />
         <MinutesLine hours={answerT} show={show} />
         <Step>Chỗ gặp nhau cách B là:</Step>
         <Calc tex={`${vB} \\times ${B(show, N(Tr))} = ${B(show, N(fromB))}${U('km')}`} />
@@ -172,7 +172,7 @@ export default function NguocChieuLesson() {
       solution={solution}
       rules={[
         { term: 'Tổng vận tốc', text: 'vận tốc xe thứ nhất + vận tốc xe thứ hai, $v = v_1 + v_2$' },
-        { term: 'Thời gian gặp nhau', text: 'quãng đường (lúc hai xe cùng chạy) : tổng vận tốc, $t = s \\chia (v_1 + v_2)$' },
+        { term: 'Thời gian gặp nhau', text: 'quãng đường (lúc hai xe cùng chạy) : tổng vận tốc, $t = s \\chiaTH (v_1 + v_2)$' },
         { term: 'Quãng đường mỗi xe đi', text: 'vận tốc của xe × thời gian đi, $s_1 = v_1 \\times t$' },
       ]}
     />

@@ -4,7 +4,7 @@ import { Fragment, type ReactNode } from 'react';
 import type { Simulation } from '@/hooks/useSimulation';
 import { isExact, round2 } from '@/lib/format';
 import { H, N, T, eq } from '@/lib/tex';
-import { Rich, Tex } from './Tex';
+import { Rich, Tex, hasFrac } from './Tex';
 
 // ------------------------------------------------------------
 // Các dòng của bài giải trình bày như trong vở.
@@ -13,14 +13,18 @@ import { Rich, Tex } from './Tex';
 
 /** Câu dẫn, ví dụ "Tổng vận tốc của hai ô tô là:" (có thể lẫn $công thức$) */
 export function Step({ children }: { children: ReactNode }) {
-  return <p>{typeof children === 'string' ? <Rich text={children} /> : children}</p>;
+  if (typeof children !== 'string') return <p>{children}</p>;
+  // dòng có phân số chiếm 2 ô (tử ở ô trên, mẫu ở ô dưới) như khi viết vào vở
+  const frac = (children.match(/\$[^$]+\$/g) ?? []).some((m) => hasFrac(m.slice(1, -1)));
+  return <p className={frac ? 'has-frac' : undefined}><Rich text={children} bigFrac /></p>;
 }
 
 /** Dòng phép tính (thụt vào), viết bằng LaTeX */
 export function Calc({ tex }: { tex: string }) {
+  const frac = hasFrac(tex);
   return (
-    <p className="calc">
-      <Tex src={tex} />
+    <p className={frac ? 'calc has-frac' : 'calc'}>
+      <Tex src={frac ? `\\displaystyle ${tex}` : tex} />
     </p>
   );
 }

@@ -15,7 +15,7 @@ export function drawMagnifier(p: p5, s: { f: number; d: number; t: number; G: nu
   drawEye(p, 700, 270);
   if (s.t <= 0) caption(p, 'Đặt vật nhỏ trong khoảng tiêu cự của kính lúp (d < f)');
   else if (s.t < 2) caption(p, 'Hai tia ló đi ra loe rộng, không gặp nhau sau kính');
-  else caption(p, `Mắt nhìn thấy ảnh ảo, cùng chiều, lớn hơn vật; G = 25 : f = ${fmt(s.G)}x`);
+  else caption(p, `Mắt nhìn thấy ảnh ảo, cùng chiều, lớn hơn vật; G = 25/f = ${fmt(s.G)}x`);
 }
 
 function drawEye(p: p5, x: number, y: number) {

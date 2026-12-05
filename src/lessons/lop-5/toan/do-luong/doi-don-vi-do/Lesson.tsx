@@ -73,7 +73,7 @@ export default function DoiDonViLesson() {
           ? `Vì $1\\,${UN(fromU)} = ${NS(F)}\\,${UN(toU)}$ nên:`
           : `Vì $${NS(F)}\\,${UN(fromU)} = 1\\,${UN(toU)}$ nên:`}
       </Step>
-      <Calc tex={`${vIn} ${down ? '\\times' : '\\chia'} ${NS(F)} = ${B(show, vOut)}`} />
+      <Calc tex={`${vIn} ${down ? '\\times' : '\\chiaTH'} ${NS(F)} = ${B(show, vOut)}`} />
       <Calc tex={`${vIn}\\,${UN(fromU)} = ${B(show, vOut)}\\,${UN(toU)}`} />
       <Answer show={show} items={[`$${vIn}\\,${UN(fromU)} = ${vOut}\\,${UN(toU)}$`]} />
     </>

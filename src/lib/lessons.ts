@@ -287,11 +287,11 @@ export const LESSONS = [
   {
     slug: 'dien-tro-dinh-luat-om',
     topic: 'dien-hoc',
-    nav: 'Định luật Ôm',
-    title: 'Điện trở, định luật Ôm',
+    nav: 'Định luật Ohm',
+    title: 'Điện trở, định luật Ohm',
     summary:
       'Đóng khóa K, ampe kế và vôn kế cho biết cường độ dòng điện và hiệu điện thế. Đồ thị I theo U là đường thẳng qua gốc tọa độ; điện trở dây dẫn phụ thuộc chiều dài, tiết diện và vật liệu.',
-    rule: { term: 'Định luật Ôm', text: '$I = U \\chia R$' },
+    rule: { term: 'Định luật Ohm', text: '$I = U \\chia R$' },
   },
   {
     slug: 'mach-noi-tiep-song-song',

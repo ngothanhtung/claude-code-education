@@ -140,10 +140,14 @@ export default function ThauKinhLesson() {
       }
       solution={solution}
       rules={[
-        { term: 'Tia qua quang tâm', text: 'truyền thẳng' },
-        { term: 'Tia song song trục chính', text: "hội tụ: ló qua $F'$; phân kỳ: ló kéo dài qua $F$" },
-        { term: 'Thấu kính hội tụ', text: '$d > f$: ảnh thật, ngược chiều; $d < f$: ảnh ảo, cùng chiều, lớn hơn vật' },
-        { term: 'Thấu kính phân kỳ', text: 'luôn cho ảnh ảo, cùng chiều, nhỏ hơn vật' },
+        { term: 'Thấu kính', text: 'là một khối đồng chất trong suốt, giới hạn bởi hai mặt cong hoặc bởi một mặt cong và một mặt phẳng' },
+        { term: 'Quang tâm', text: 'điểm $O$ của thấu kính mà mọi tia sáng tới $O$ đều truyền thẳng qua thấu kính' },
+        { term: 'Trục chính', text: 'đường thẳng đi qua quang tâm $O$ và vuông góc với tiết diện thẳng của thấu kính' },
+        { term: 'Tiêu điểm chính', text: 'chùm tia tới song song với trục chính cho chùm tia ló hội tụ tại điểm $F$ trên trục chính (thấu kính hội tụ), hoặc đường kéo dài của chùm tia ló hội tụ tại $F$ (thấu kính phân kì)' },
+        { term: 'Tiêu cự', text: 'khoảng cách từ quang tâm đến tiêu điểm chính: $OF = f$' },
+        { term: 'Thấu kính hội tụ', text: 'vật đặt ngoài khoảng tiêu cự cho ảnh thật, ngược chiều với vật; vật đặt trong khoảng tiêu cự cho ảnh ảo, lớn hơn vật và cùng chiều với vật' },
+        { term: 'Thấu kính phân kì', text: 'vật đặt ở mọi vị trí trước thấu kính luôn cho ảnh ảo, cùng chiều, nhỏ hơn vật' },
+        { term: 'Ảnh thật, ảnh ảo', text: 'ảnh thật hứng được trên màn chắn; ảnh ảo không hứng được trên màn chắn' },
       ]}
       playLabels={LIGHT_LABELS}
     />

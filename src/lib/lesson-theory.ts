@@ -111,6 +111,112 @@ const THEORY: Partial<Record<LessonSlug, LessonTheory>> = {
     ],
     example: 'Ánh sáng truyền trong một loại thủy tinh với tốc độ $2 \\times 10^8\\,\\text{m/s}$. Chiết suất của thủy tinh là $n = (3 \\times 10^8) \\chia (2 \\times 10^8) = 1{,}5$.',
   },
+  'phan-xa-toan-phan': {
+    definition: 'Hiện tượng phản xạ toàn phần là hiện tượng phản xạ toàn bộ tia tới, xảy ra ở mặt phân cách giữa hai môi trường trong suốt. Điều kiện để có phản xạ toàn phần: ánh sáng truyền từ môi trường có chiết suất n₁ tới môi trường có chiết suất n₂ với n₁ > n₂, và góc tới lớn hơn hoặc bằng góc tới hạn.',
+    formulas: [{
+      title: 'Góc tới hạn',
+      description: 'Ánh sáng truyền từ môi trường có chiết suất $n_1$ sang môi trường có chiết suất $n_2$ nhỏ hơn. Phản xạ toàn phần xảy ra khi $i \\ge i_\\text{th}$, với:',
+      formula: '\\sin i_\\text{th} = n_2 \\chia n_1',
+      variables: [
+        { symbol: 'n_1', name: 'Chiết suất của môi trường chứa tia tới (lớn hơn)', unit: 'không có' },
+        { symbol: 'n_2', name: 'Chiết suất của môi trường bên kia mặt phân cách (nhỏ hơn)', unit: 'không có' },
+        { symbol: 'i_\\text{th}', name: 'Góc tới hạn', unit: 'độ (°)' },
+      ],
+      insight: 'Khi ánh sáng đi ra không khí ($n_2 = 1$) thì $\\sin i_\\text{th} = 1 \\chia n$. Nếu $i < i_\\text{th}$ vẫn có tia khúc xạ; tăng dần $i$ thì tia khúc xạ mờ dần, tia phản xạ sáng dần.',
+    }],
+    example: 'Ánh sáng đi từ thủy tinh ($n = 1{,}5$) ra không khí: $\\sin i_\\text{th} = 1 \\chia 1{,}5 \\approx 0{,}6667$ nên $i_\\text{th} \\approx 41{,}8^\\circ$. Chiếu tia sáng với góc tới $50^\\circ \\ge i_\\text{th}$ thì xảy ra phản xạ toàn phần, không có tia ló ra không khí.',
+  },
+  'thau-kinh': {
+    definition: 'Thấu kính là một khối đồng chất trong suốt, giới hạn bởi hai mặt cong hoặc bởi một mặt cong và một mặt phẳng. Mọi tia sáng tới quang tâm O đều truyền thẳng qua thấu kính; trục chính là đường thẳng đi qua O và vuông góc với tiết diện thẳng của thấu kính. Chùm tia tới song song với trục chính cho chùm tia ló hội tụ tại tiêu điểm chính F (thấu kính hội tụ), hoặc có đường kéo dài hội tụ tại F (thấu kính phân kì); OF = f gọi là tiêu cự. Vật đặt ngoài khoảng tiêu cự của thấu kính hội tụ cho ảnh thật, ngược chiều với vật; vật đặt trong khoảng tiêu cự cho ảnh ảo, lớn hơn vật và cùng chiều với vật. Thấu kính phân kì luôn cho ảnh ảo, cùng chiều, nhỏ hơn vật. Ảnh thật hứng được trên màn chắn, ảnh ảo thì không.',
+    formulas: [{
+      title: 'Độ cao của ảnh',
+      description: 'Vẽ ảnh bằng hai tia đặc biệt (tia qua quang tâm truyền thẳng, tia song song trục chính ló qua tiêu điểm). Từ hai tam giác đồng dạng $ABO$ và $A\'B\'O$:',
+      formula: "A'B' \\chia AB = OA' \\chia OA",
+      variables: [
+        { symbol: 'AB', name: 'Độ cao của vật', unit: 'xentimét (cm)' },
+        { symbol: "A'B'", name: 'Độ cao của ảnh', unit: 'xentimét (cm)' },
+        { symbol: 'OA', name: 'Khoảng cách từ vật đến thấu kính', unit: 'xentimét (cm)' },
+        { symbol: "OA'", name: 'Khoảng cách từ ảnh đến thấu kính', unit: 'xentimét (cm)' },
+      ],
+      insight: "Để tìm $OA'$, xét thêm cặp tam giác đồng dạng có chung tiêu điểm ($OI = AB$), ví dụ với ảnh thật qua thấu kính hội tụ: $A'B' \\chia OI = (OA' - OF') \\chia OF'$.",
+    }],
+    example: "Vật AB cao 2 cm đặt trước thấu kính hội tụ có tiêu cự 10 cm, cách thấu kính 30 cm. Ảnh là ảnh thật, ngược chiều, cách thấu kính $OA' = 30 \\times 10 \\chia (30 - 10) = 15\\,\\text{cm}$ và cao $A'B' = 2 \\times 15 \\chia 30 = 1\\,\\text{cm}$.",
+  },
+  'dien-tro-dinh-luat-om': {
+    definition: 'Đối với một đoạn dây dẫn, thương số $U \\chia I$ (trong đó $U$ là hiệu điện thế giữa hai đầu đoạn dây dẫn, $I$ là cường độ dòng điện chạy qua đoạn dây) có giá trị không đổi gọi là điện trở của đoạn dây dẫn, kí hiệu là $R$. Điện trở là đại lượng đặc trưng cho tính chất cản trở dòng điện của một đoạn dây dẫn khi có dòng điện chạy qua.',
+    formulas: [
+      {
+        title: 'Định luật Ohm',
+        description: 'Cường độ dòng điện chạy qua một đoạn dây dẫn tỉ lệ thuận với hiệu điện thế giữa hai đầu dây dẫn và tỉ lệ nghịch với điện trở của nó:',
+        formula: 'I = U \\chia R',
+        variables: [
+          { symbol: 'I', name: 'Cường độ dòng điện', unit: 'ampe (A)' },
+          { symbol: 'U', name: 'Hiệu điện thế', unit: 'vôn (V)' },
+          { symbol: 'R', name: 'Điện trở', unit: 'ôm (Ω)' },
+        ],
+      },
+      {
+        title: 'Điện trở của một đoạn dây dẫn',
+        description: 'Điện trở của một đoạn dây dẫn tỉ lệ thuận với chiều dài của đoạn dây, tỉ lệ nghịch với tiết diện của dây và phụ thuộc vào bản chất của chất làm dây dẫn. Công thức tính điện trở của một đoạn dây dẫn:',
+        formula: 'R = \\rho \\frac{l}{S}',
+        variables: [
+          { symbol: 'R', name: 'Điện trở của đoạn dây dẫn', unit: 'ôm (Ω)' },
+          { symbol: '\\rho', name: 'Điện trở suất của chất làm dây dẫn', unit: 'ôm mét (Ωm)' },
+          { symbol: 'l', name: 'Chiều dài của đoạn dây dẫn', unit: 'mét (m)' },
+          { symbol: 'S', name: 'Tiết diện của dây dẫn', unit: 'mét vuông (m²)' },
+        ],
+        insight: 'Tiết diện thường cho bằng mm²: đổi $1\\,\\text{mm}^2 = 10^{-6}\\,\\text{m}^2$ trước khi tính.',
+      },
+    ],
+    example: 'Đặt hiệu điện thế 6 V vào hai đầu một điện trở 12 Ω thì cường độ dòng điện chạy qua điện trở là $I = 6 \\chia 12 = 0{,}5\\,\\text{A}$.',
+  },
+  'mach-noi-tiep-song-song': {
+    definition: 'Các điện trở có thể mắc nối tiếp (nối thành một dãy, dòng điện lần lượt chạy qua từng điện trở) hoặc mắc song song (mắc giữa hai điểm chung, dòng điện mạch chính rẽ vào các mạch rẽ). Điện trở tương đương $R_\\text{tđ}$ của đoạn mạch là điện trở có thể thay thế cho các điện trở đó, sao cho với cùng hiệu điện thế thì cường độ dòng điện chạy qua đoạn mạch không thay đổi.',
+    formulas: [
+      {
+        title: 'Đoạn mạch nối tiếp',
+        description: 'Đoạn mạch gồm hai điện trở mắc nối tiếp: $I = I_1 = I_2$ và $R_\\text{tđ} = R_1 + R_2$. Đoạn mạch gồm $n$ điện trở mắc nối tiếp:',
+        formula: '\\begin{gathered} I = I_1 = I_2 = \\dots = I_n \\\\ R_\\text{tđ} = R_1 + R_2 + \\dots + R_n \\end{gathered}',
+        variables: [
+          { symbol: 'I', name: 'Cường độ dòng điện chạy trong đoạn mạch', unit: 'ampe (A)' },
+          { symbol: 'I_1, I_2', name: 'Cường độ dòng điện chạy qua từng điện trở', unit: 'ampe (A)' },
+          { symbol: 'R_\\text{tđ}', name: 'Điện trở tương đương của đoạn mạch', unit: 'ôm (Ω)' },
+          { symbol: 'R_1, R_2', name: 'Điện trở của từng điện trở', unit: 'ôm (Ω)' },
+        ],
+        insight: 'Hiệu điện thế giữa hai đầu đoạn mạch bằng tổng hiệu điện thế trên từng điện trở: $U = U_1 + U_2$.',
+      },
+      {
+        title: 'Đoạn mạch song song',
+        description: 'Đoạn mạch gồm hai điện trở mắc song song: $I = I_1 + I_2$ và $\\frac{1}{R_\\text{tđ}} = \\frac{1}{R_1} + \\frac{1}{R_2}$. Đoạn mạch gồm $n$ điện trở mắc song song:',
+        formula: '\\begin{gathered} I = I_1 + I_2 + \\dots + I_n \\\\ \\frac{1}{R_\\text{tđ}} = \\frac{1}{R_1} + \\frac{1}{R_2} + \\dots + \\frac{1}{R_n} \\end{gathered}',
+        variables: [
+          { symbol: 'I', name: 'Cường độ dòng điện chạy trong mạch chính', unit: 'ampe (A)' },
+          { symbol: 'I_1, I_2', name: 'Cường độ dòng điện chạy trong các mạch rẽ', unit: 'ampe (A)' },
+          { symbol: 'R_\\text{tđ}', name: 'Điện trở tương đương của đoạn mạch', unit: 'ôm (Ω)' },
+          { symbol: 'R_1, R_2', name: 'Điện trở của từng điện trở', unit: 'ôm (Ω)' },
+        ],
+        insight: 'Hiệu điện thế giữa hai đầu các mạch rẽ bằng nhau: $U = U_1 = U_2$. Với hai điện trở có thể tính nhanh $R_\\text{tđ} = R_1 \\times R_2 \\chia (R_1 + R_2)$.',
+      },
+    ],
+    example: 'Hai điện trở $R_1 = 4\\,\\Omega$ và $R_2 = 6\\,\\Omega$. Mắc nối tiếp: $R_\\text{tđ} = 4 + 6 = 10\\,\\Omega$. Mắc song song: $\\frac{1}{R_\\text{tđ}} = \\frac{1}{4} + \\frac{1}{6} = \\frac{5}{12}$ nên $R_\\text{tđ} = 2{,}4\\,\\Omega$.',
+  },
+  'lang-kinh': {
+    definition: 'Lăng kính là một khối chất trong suốt, đồng chất (thủy tinh, nhựa,...) thường có dạng lăng trụ tam giác. Chiếu một chùm sáng trắng hẹp qua lăng kính thì thu được nhiều chùm sáng màu nằm sát cạnh nhau, tạo thành một dải màu như cầu vồng: đỏ, da cam, vàng, lục, lam, chàm, tím — đó là quang phổ của ánh sáng trắng. Lăng kính có tác dụng tách riêng các chùm sáng màu có sẵn trong chùm sáng trắng cho mỗi chùm đi theo một phương khác nhau. Ánh sáng đơn sắc là ánh sáng có một màu nhất định và không bị tán sắc khi đi qua lăng kính. Vật màu đen hấp thụ tất cả các ánh sáng màu và không có ánh sáng phản xạ; ta nhận ra vật màu đen vì nó được đặt bên cạnh những vật có màu sắc khác.',
+    formulas: [{
+      title: 'Đường đi của tia sáng qua lăng kính',
+      description: 'Tia sáng đơn sắc khúc xạ hai lần, ở mặt bên thứ nhất (không khí → lăng kính) và ở mặt bên thứ hai (lăng kính → không khí), theo định luật khúc xạ:',
+      formula: '\\sin i_1 = n \\times \\sin r_1;\\quad \\sin e = n \\times \\sin i_2',
+      variables: [
+        { symbol: 'i_1', name: 'Góc tới ở mặt bên thứ nhất', unit: 'độ (°)' },
+        { symbol: 'r_1', name: 'Góc khúc xạ ở mặt bên thứ nhất', unit: 'độ (°)' },
+        { symbol: 'i_2', name: 'Góc tới ở mặt bên thứ hai', unit: 'độ (°)' },
+        { symbol: 'e', name: 'Góc ló ra không khí', unit: 'độ (°)' },
+        { symbol: 'n', name: 'Chiết suất của chất làm lăng kính', unit: 'không có' },
+      ],
+      insight: 'Tia ló luôn lệch về phía đáy lăng kính so với tia tới. Chiết suất của thủy tinh nhỏ nhất với ánh sáng đỏ, lớn nhất với ánh sáng tím nên tia tím lệch nhiều nhất.',
+    }],
+    example: 'Chiếu ánh sáng trắng qua lăng kính thủy tinh: ánh sáng đỏ lệch ít nhất, ánh sáng tím lệch nhiều nhất, trên màn thu được dải màu đỏ, da cam, vàng, lục, lam, chàm, tím. Chiếu tiếp một chùm sáng đỏ trong dải đó qua lăng kính thứ hai thì chùm sáng chỉ bị lệch về phía đáy, vẫn giữ màu đỏ vì là ánh sáng đơn sắc.',
+  },
 };
 
 export function getLessonTheory(slug: LessonSlug) {

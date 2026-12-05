@@ -108,7 +108,7 @@ export default function CungChieuLesson() {
         <Calc tex={`${v2} - ${v1} = ${B(show, N(dv))}${U('km/giờ')}`} />
         <Step>Thời gian ô tô đuổi kịp xe máy là:</Step>
         <Calc
-          tex={`${B(show || mode === 'gap', N(headStart))} \\chia ${B(show, N(dv))} ${eqT} ${B(show, N(catchTime))}${U('giờ')}`}
+          tex={`${B(show || mode === 'gap', N(headStart))} \\chiaTH ${B(show, N(dv))} ${eqT} ${B(show, N(catchTime))}${U('giờ')}`}
         />
         <MinutesLine hours={catchTime} show={show} />
         <Step>Chỗ {mode === 'gap' ? 'đuổi kịp' : 'gặp nhau'} cách A là:</Step>
@@ -159,7 +159,7 @@ export default function CungChieuLesson() {
       solution={solution}
       rules={[
         { term: 'Hiệu vận tốc', text: 'vận tốc xe đi sau − vận tốc xe đi trước, $v = v_2 - v_1$' },
-        { term: 'Thời gian đuổi kịp', text: 'khoảng cách lúc xe sau bắt đầu đuổi : hiệu vận tốc, $t = s \\chia (v_2 - v_1)$' },
+        { term: 'Thời gian đuổi kịp', text: 'khoảng cách lúc xe sau bắt đầu đuổi : hiệu vận tốc, $t = s \\chiaTH (v_2 - v_1)$' },
         { term: 'Chỗ gặp nhau cách A', text: 'vận tốc xe đi sau × thời gian đuổi kịp' },
       ]}
     />

@@ -152,8 +152,8 @@ export default function TinhBotCelluloseLesson() {
         arrows,
         sim.t,
         ruou
-          ? [`Sản xuất ethylic alcohol từ ${raw.name}`, 'Tinh bột → glucose → ethylic alcohol', 'Khối lượng thực tế = lí thuyết × H : 100']
-          : [`Thủy phân ${polyName} trong ${raw.name}`, `${polyName} + nước → glucose (xúc tác acid, đun nóng)`, 'Khối lượng thực tế = lí thuyết × H : 100'],
+          ? [`Sản xuất ethylic alcohol từ ${raw.name}`, 'Tinh bột → glucose → ethylic alcohol', 'Khối lượng thực tế = lí thuyết × H/100']
+          : [`Thủy phân ${polyName} trong ${raw.name}`, `${polyName} + nước → glucose (xúc tác acid, đun nóng)`, 'Khối lượng thực tế = lí thuyết × H/100'],
         sim.started,
         sim.done,
       );

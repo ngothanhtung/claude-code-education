@@ -84,7 +84,7 @@ export default function HinhTronLesson() {
         {given === 'd' && (
           <>
             <Step>Bán kính hình tròn là:</Step>
-            <Calc tex={`${N(d)} \\chia 2 = ${B(show, N(r))}${U('cm')}`} />
+            <Calc tex={`${N(d)} \\chiaTH 2 = ${B(show, N(r))}${U('cm')}`} />
           </>
         )}
         <Step>Diện tích hình tròn là:</Step>

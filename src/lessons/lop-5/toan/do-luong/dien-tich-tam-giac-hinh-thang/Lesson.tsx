@@ -60,13 +60,13 @@ export default function DienTichLesson() {
   const solution = trap ? (
     <>
       <Step>Diện tích hình thang là:</Step>
-      <Calc tex={`(${N(a)} + ${N(b)}) \\times ${N(h)} \\chia 2 = ${B(show, N(area, 4))}\\;(${UN('cm²')})`} />
+      <Calc tex={`(${N(a)} + ${N(b)}) \\times ${N(h)} \\chiaTH 2 = ${B(show, N(area, 4))}\\;(${UN('cm²')})`} />
       <Answer show={show} items={[`$${N(area, 4)}\\,${UN('cm²')}$`]} />
     </>
   ) : (
     <>
       <Step>Diện tích hình tam giác là:</Step>
-      <Calc tex={`${N(a)} \\times ${N(h)} \\chia 2 = ${B(show, N(area, 4))}\\;(${UN('cm²')})`} />
+      <Calc tex={`${N(a)} \\times ${N(h)} \\chiaTH 2 = ${B(show, N(area, 4))}\\;(${UN('cm²')})`} />
       <Answer show={show} items={[`$${N(area, 4)}\\,${UN('cm²')}$`]} />
     </>
   );
@@ -104,8 +104,8 @@ export default function DienTichLesson() {
       }
       solution={solution}
       rules={[
-        { key: 'tamgiac', term: 'Diện tích hình tam giác', text: 'đáy × chiều cao : 2, $S = a \\times h \\chia 2$' },
-        { key: 'hinhthang', term: 'Diện tích hình thang', text: '(đáy lớn + đáy bé) × chiều cao : 2, $S = (a + b) \\times h \\chia 2$' },
+        { key: 'tamgiac', term: 'Diện tích hình tam giác', text: 'đáy × chiều cao : 2, $S = a \\times h \\chiaTH 2$' },
+        { key: 'hinhthang', term: 'Diện tích hình thang', text: '(đáy lớn + đáy bé) × chiều cao : 2, $S = (a + b) \\times h \\chiaTH 2$' },
         { term: 'Đáy và chiều cao', text: 'phải cùng một đơn vị đo' },
       ]}
       activeRule={mode}

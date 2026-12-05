@@ -281,21 +281,21 @@ body {
 
 .formula-intro-variables {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  /* --cols is set by FormulaIntro (4 variables → 2 × 2) */
+  grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr));
   border-top: 1px solid #C8D7F1;
   background: rgba(255, 255, 255, .86);
+  overflow: hidden;
 }
 
+/* right + bottom hairlines; the ones on the outer edge are clipped by overflow */
 .formula-intro-variables > div {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
   gap: 10px;
   align-items: center;
   padding: 14px 16px;
-}
-
-.formula-intro-variables > div + div {
-  border-left: 1px solid #DCE5F5;
+  box-shadow: 1px 0 0 #DCE5F5, 0 1px 0 #DCE5F5;
 }
 
 .formula-intro-variables dt {
@@ -847,11 +847,6 @@ kbd {
 
   .formula-intro-variables {
     grid-template-columns: 1fr;
-  }
-
-  .formula-intro-variables > div + div {
-    border-top: 1px solid #DCE5F5;
-    border-left: 0;
   }
 
   .readout {
@@ -1597,6 +1592,12 @@ kbd {
 /* Dòng phép tính lùi vào đúng một ô lớn */
 .workspace > .notebook .solution .calc {
   padding-left: var(--row);
+}
+
+/* Cấp 2: dòng có phân số cao đúng 2 ô – tử số ở ô trên, gạch phân số nằm trên đường
+   ranh giới giữa hai ô, mẫu số ở ô dưới (như học sinh viết vào vở) */
+.workspace > .notebook .solution .has-frac {
+  line-height: calc(var(--row) * 2);
 }
 
 /* Công thức không được làm dòng cao hơn một ô */

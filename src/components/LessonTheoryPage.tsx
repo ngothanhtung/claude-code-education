@@ -29,7 +29,7 @@ export default function LessonTheoryPage({ slug }: { slug: LessonSlug }) {
 
       <article className="theory-paper">
         <h2>Lý thuyết</h2>
-        <p>{theory.definition}</p>
+        <p><Rich text={theory.definition} /></p>
         {theory.formulas.map((formula) => <FormulaIntro key={formula.title} {...formula} />)}
         <h2>Ví dụ</h2>
         <p><Rich text={theory.example} /></p>

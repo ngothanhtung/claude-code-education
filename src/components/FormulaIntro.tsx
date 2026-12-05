@@ -38,7 +38,10 @@ export default function FormulaIntro({
         <Tex src={'\\displaystyle ' + formula} />
       </div>
 
-      <dl className="formula-intro-variables">
+      <dl
+        className="formula-intro-variables"
+        style={{ '--cols': variables.length === 4 ? 2 : Math.min(variables.length, 3) } as React.CSSProperties}
+      >
         {variables.map((variable) => (
           <div key={variable.symbol}>
             <dt>

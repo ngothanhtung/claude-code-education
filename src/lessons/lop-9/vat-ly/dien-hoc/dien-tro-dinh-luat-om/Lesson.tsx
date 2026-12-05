@@ -79,7 +79,7 @@ export default function DinhLuatOmLesson() {
     solution = (
       <>
         <Summary given={[`R = ${N(q.R)}${u('Ω')};\\ U = ${N(q.U)}${u('V')}`]} find={['I']} />
-        <Step>Theo định luật Ôm, cường độ dòng điện chạy qua điện trở là:</Step>
+        <Step>Theo định luật Ohm, cường độ dòng điện chạy qua điện trở là:</Step>
         <Calc tex={`I = U \\chia R = ${N(q.U)} \\chia ${N(q.R)} ${eq(isExact(I))} ${B(show, N(I))}${Un('A')}`} />
         <Answer show={show} items={[`$I ${eq(isExact(I))} ${N(I)}${u('A')}$`]} />
       </>
@@ -94,7 +94,7 @@ export default function DinhLuatOmLesson() {
     solution = (
       <>
         <Summary given={[`U = ${N(q.U)}${u('V')};\\ I = ${N(q.I)}${u('A')}`]} find={['R']} />
-        <Step>Từ định luật Ôm, điện trở của dây dẫn là:</Step>
+        <Step>Từ định luật Ohm, điện trở của dây dẫn là:</Step>
         <Calc tex={`R = U \\chia I = ${N(q.U)} \\chia ${N(q.I)} ${eq(isExact(R))} ${B(show, N(R))}${Un('Ω')}`} />
         <Answer show={show} items={[`$R ${eq(isExact(R))} ${N(R)}${u('Ω')}$`]} />
       </>
@@ -164,8 +164,8 @@ export default function DinhLuatOmLesson() {
       }
       solution={solution}
       rules={[
-        { key: 'I', term: 'Định luật Ôm', text: '$I = U \\chia R$' },
-        { key: 'R', term: 'Điện trở', text: '$R = U \\chia I$, đơn vị là ôm ($\\Omega$)' },
+        { key: 'R', term: 'Điện trở', text: 'đối với một đoạn dây dẫn, thương số $U \\chia I$ ($U$ là hiệu điện thế giữa hai đầu đoạn dây dẫn, $I$ là cường độ dòng điện chạy qua đoạn dây) có giá trị không đổi gọi là điện trở của đoạn dây dẫn, kí hiệu là $R$: $R = U \\chia I$, đơn vị là ôm ($\\Omega$). Điện trở là đại lượng đặc trưng cho tính chất cản trở dòng điện của một đoạn dây dẫn khi có dòng điện chạy qua' },
+        { key: 'I', term: 'Định luật Ohm', text: 'cường độ dòng điện chạy qua một đoạn dây dẫn tỉ lệ thuận với hiệu điện thế giữa hai đầu dây dẫn và tỉ lệ nghịch với điện trở của nó: $I = U \\chia R$' },
         { key: 'rho', term: 'Điện trở dây dẫn', text: '$R = \\rho \\times l \\chia S$ ($l$ tính bằng m, $S$ tính bằng m²)' },
         { term: 'Đổi đơn vị', text: '$1\\,\\text{mm}^2 = 10^{-6}\\,\\text{m}^2$' },
       ]}
