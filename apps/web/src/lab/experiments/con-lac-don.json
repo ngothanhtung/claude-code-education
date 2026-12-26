@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "con-lac-don",
+  "title": "Con lắc đơn",
+  "description": "Sau 10 giây, gia tốc rơi tự do được hẹn giảm còn 1,6 m/s² như trên Mặt Trăng: con lắc dao động chậm hẳn lại.",
+  "model": { "id": "physics.pendulum", "version": "1.0.0" },
+  "parameters": { "L": { "value": 100, "unit": "cm" }, "angle0": { "value": 30 } },
+  "controls": ["angle0", "L", "g", "b"],
+  "outputs": ["t", "angle", "v", "h"],
+  "run": { "duration": 30, "schedule": [{ "at": 10, "set": { "g": 1.6 } }] }
+}

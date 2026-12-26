@@ -1,0 +1,20 @@
+# Tên hiện trong Docker Desktop; Compose chỉ cho phép chữ thường
+name: simbook
+services:
+  postgres:
+    image: postgres:18
+    environment:
+      POSTGRES_USER: simbook
+      POSTGRES_PASSWORD: simbook
+      POSTGRES_DB: simbook
+    # Cổng máy là 5452 để chạy song song với Postgres của dự án khác
+    ports: ["127.0.0.1:5452:5432"]
+    volumes:
+      - postgresql:/var/lib/postgresql
+      - ./docker/postgres/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U simbook -d simbook_test"]
+      interval: 5s
+      retries: 10
+volumes:
+  postgresql: {}

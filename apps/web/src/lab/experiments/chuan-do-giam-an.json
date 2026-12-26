@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "id": "chuan-do-giam-an",
+  "title": "Nồng độ giấm ăn",
+  "description": "Giấm ăn được pha loãng 10 lần. Lấy 10 mL dung dịch đã pha loãng vào bình tam giác, chuẩn độ bằng dung dịch NaOH 0,1 mol/L để tìm nồng độ acetic acid.",
+  "model": { "id": "chemistry.titration", "version": "1.0.0" },
+  "parameters": {
+    "Ca": { "value": 0.084, "unit": "mol/L" },
+    "Va": { "value": 10, "unit": "mL" },
+    "pKa": { "value": 4.76 },
+    "Cb": { "value": 0.1, "unit": "mol/L" }
+  },
+  "outputs": ["pH"],
+  "procedure": [
+    {
+      "title": "Thêm chất chỉ thị",
+      "text": "Nhỏ phenolphthalein vào bình tam giác. Trong acid, dung dịch vẫn không màu.",
+      "hint": "Bấm vào lọ phenolphthalein trên bàn hoặc nút trong khung Dụng cụ.",
+      "goals": [{ "label": "Đã có phenolphthalein trong bình", "read": "drops", "min": 1 }]
+    },
+    {
+      "title": "Chuẩn độ",
+      "text": "Mở khóa burette cho NaOH chảy xuống. Khi gần đổi màu thì chuyển sang chảy chậm hoặc thêm từng giọt. Dừng khi dung dịch vừa có màu hồng nhạt.",
+      "hint": "Từ khoảng 8 mL hãy thêm từng giọt. Nếu đã lỡ quá nhiều, bấm Lấy mẫu mới rồi làm lại.",
+      "goals": [
+        { "label": "Đã có phenolphthalein trong bình", "read": "drops", "min": 1 },
+        { "label": "Khóa burette đã đóng", "parameters": { "flow": 0 } },
+        { "label": "Dung dịch đã chuyển hồng", "read": "pH", "min": 8.4 },
+        { "label": "Chưa thêm quá nhiều NaOH", "read": "V", "max": 8.56 }
+      ]
+    },
+    {
+      "title": "Đọc burette",
+      "text": "Đọc thể tích NaOH đã dùng tại mặt thoáng, trên hình phóng to.",
+      "hint": "Vạch 0 ở trên cùng, số tăng dần xuống dưới. Mỗi vạch nhỏ là 0,1 mL.",
+      "question": { "prompt": "Thể tích NaOH đã dùng", "unit": "mL", "read": "V", "tolerance": 0.06 }
+    },
+    {
+      "title": "Tính số mol NaOH",
+      "text": "$n = C \\times V$. Khi V tính bằng mL thì n tính bằng mmol (1 mmol = 0,001 mol).",
+      "hint": "Nhân 0,1 với thể tích vừa đọc.",
+      "question": { "prompt": "Số mol NaOH đã dùng", "unit": "mmol", "value": 0.84, "tolerance": 0.021 }
+    },
+    {
+      "title": "Tính nồng độ acid",
+      "text": "CH₃COOH và NaOH phản ứng theo tỉ lệ 1 : 1. Tính nồng độ acetic acid trong 10 mL mẫu, lấy ba chữ số sau dấu phẩy.",
+      "hint": "Số mol acid bằng số mol NaOH. Chia số mmol cho 10 mL.",
+      "question": { "prompt": "Nồng độ CH₃COOH trong mẫu", "unit": "mol/L", "value": 0.084, "tolerance": 0.0021 }
+    },
+    {
+      "title": "Suy ra giấm ban đầu",
+      "text": "Giấm đã pha loãng 10 lần. Tính khối lượng acetic acid (M = 60 g/mol) trong 100 mL giấm ban đầu.",
+      "hint": "Nồng độ giấm ban đầu gấp 10 lần mẫu. 100 mL là 0,1 L, nên m = C × 0,1 × 60.",
+      "question": { "prompt": "Khối lượng CH₃COOH trong 100 mL giấm", "unit": "g", "value": 5.04, "tolerance": 0.13 }
+    }
+  ]
+}

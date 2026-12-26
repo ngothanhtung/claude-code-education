@@ -1,0 +1,155 @@
+{
+  "schemaVersion": 1,
+  "id": "mach-den",
+  "title": "Mạch đèn",
+  "description": "Mạch gồm nguồn điện 6 V, khóa K, ampe kế và bóng đèn 6 V – 3 W, vôn kế đo hai đầu đèn. Bấm vào khóa K để đóng mạch rồi đọc số chỉ hai đồng hồ.",
+  "model": { "id": "physics.circuit", "version": "1.0.0" },
+  "components": [
+    { "id": "N1", "type": "battery", "parameters": { "U": 6 }, "position": [400, 120] },
+    { "id": "K1", "type": "switch", "position": [220, 280] },
+    { "id": "A1", "type": "ammeter", "position": [400, 280] },
+    { "id": "Đ1", "type": "lamp", "position": [580, 280] },
+    { "id": "V1", "type": "voltmeter", "position": [580, 400] }
+  ],
+  "connections": [
+    ["N1.plus", "K1.a"],
+    ["K1.b", "A1.plus"],
+    ["A1.minus", "Đ1.a"],
+    ["Đ1.b", "N1.minus"],
+    ["V1.plus", "Đ1.a"],
+    ["V1.minus", "Đ1.b"]
+  ],
+  "palette": ["battery", "switch", "resistor", "lamp", "ammeter", "voltmeter"],
+  "procedure": [
+    {
+      "title": "Đóng mạch",
+      "text": "Bấm vào khóa K₁ để đèn sáng.",
+      "hint": "Bấm vào thân khóa K₁, không bấm vào hai cọc nối. Mạch đã nối sẵn; nếu lỡ bỏ dây, bấm Hoàn tác.",
+      "goals": [
+        {
+          "label": "Khóa K₁ đóng",
+          "parameters": {
+            "K1.closed": 1
+          }
+        },
+        {
+          "label": "Có dòng điện qua đèn Đ₁",
+          "read": "Đ1.P",
+          "min": 0.01
+        }
+      ]
+    },
+    {
+      "title": "Đo cường độ dòng điện",
+      "text": "Đọc số chỉ của ampe kế A₁.",
+      "hint": "Ampe kế có chữ A, đơn vị là ampe.",
+      "goals": [
+        {
+          "label": "Có dòng điện qua đèn Đ₁",
+          "read": "Đ1.P",
+          "min": 0.01
+        },
+        {
+          "label": "Ampe kế A₁ nối tiếp với đèn Đ₁",
+          "relation": "series",
+          "of": [
+            "A1",
+            "Đ1"
+          ]
+        },
+        {
+          "label": "Giữ nguồn 6 V (điện trở trong 0) và đèn 6 V – 3 W",
+          "parameters": {
+            "N1.U": 6,
+            "Đ1.Un": 6,
+            "Đ1.Pn": 3,
+            "N1.r": 0
+          }
+        }
+      ],
+      "question": {
+        "prompt": "Cường độ dòng điện qua đèn",
+        "unit": "A",
+        "read": "A1.I"
+      }
+    },
+    {
+      "title": "Đo hiệu điện thế",
+      "text": "Đọc số chỉ của vôn kế V₁.",
+      "hint": "Vôn kế có chữ V, mắc song song với đèn.",
+      "goals": [
+        {
+          "label": "Có dòng điện qua đèn Đ₁",
+          "read": "Đ1.P",
+          "min": 0.01
+        },
+        {
+          "label": "Vôn kế V₁ mắc song song với đèn Đ₁",
+          "relation": "parallel",
+          "of": [
+            "V1",
+            "Đ1"
+          ]
+        },
+        {
+          "label": "Giữ nguồn 6 V (điện trở trong 0) và đèn 6 V – 3 W",
+          "parameters": {
+            "N1.U": 6,
+            "Đ1.Un": 6,
+            "Đ1.Pn": 3,
+            "N1.r": 0
+          }
+        }
+      ],
+      "question": {
+        "prompt": "Hiệu điện thế giữa hai đầu đèn",
+        "unit": "V",
+        "read": "V1.U"
+      }
+    },
+    {
+      "title": "Tính công suất",
+      "text": "Tính công suất tiêu thụ của đèn từ hai số vừa đo: $\\mathscr{P} = U \\times I$.",
+      "hint": "Nhân số chỉ vôn kế với số chỉ ampe kế, rồi so với số oát ghi trên đèn.",
+      "question": {
+        "prompt": "Công suất của đèn",
+        "unit": "W",
+        "value": 3
+      }
+    },
+    {
+      "title": "Giảm hiệu điện thế",
+      "text": "Chọn nguồn N₁, chỉnh còn 3 V. Quan sát độ sáng của đèn và đọc lại ampe kế.",
+      "hint": "Bấm vào nguồn điện rồi kéo thanh Hiệu điện thế nguồn trong bảng bên phải.",
+      "goals": [
+        {
+          "label": "Có dòng điện qua đèn Đ₁",
+          "read": "Đ1.P",
+          "min": 0.01
+        },
+        {
+          "label": "Ampe kế A₁ nối tiếp với đèn Đ₁",
+          "relation": "series",
+          "of": [
+            "A1",
+            "Đ1"
+          ]
+        },
+        {
+          "label": "Nguồn 3 V (điện trở trong 0), đèn vẫn là 6 V – 3 W",
+          "parameters": {
+            "N1.U": 3,
+            "Đ1.Un": 6,
+            "Đ1.Pn": 3,
+            "N1.r": 0
+          }
+        }
+      ],
+      "question": {
+        "prompt": "Cường độ dòng điện khi nguồn 3 V",
+        "unit": "A",
+        "read": "A1.I"
+      }
+    }
+  ]
+}

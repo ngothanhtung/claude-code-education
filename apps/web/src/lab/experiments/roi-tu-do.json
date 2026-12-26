@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "id": "roi-tu-do",
+  "title": "Rơi tự do",
+  "description": "Thả vật từ độ cao 20 m, bỏ qua lực cản. Cơ năng giữ nguyên cho đến khi chạm đất.",
+  "model": { "id": "physics.falling-body", "version": "1.0.0" },
+  "parameters": { "h0": { "value": 20 }, "m": { "value": 500, "unit": "g" } },
+  "controls": ["h0", "v0", "g"],
+  "outputs": ["t", "h", "v", "Wt", "Wd", "W"]
+}

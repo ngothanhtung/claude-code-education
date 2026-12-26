@@ -1,0 +1,1898 @@
+{
+  "grades": [
+    {
+      "id": "lop-5",
+      "no": "5",
+      "title": "Lớp 5",
+      "level": "Tiểu học"
+    },
+    {
+      "id": "lop-9",
+      "no": "9",
+      "title": "Lớp 9",
+      "level": "Trung học cơ sở"
+    }
+  ],
+  "subjects": [
+    {
+      "id": "toan-5",
+      "slug": "toan",
+      "grade": "lop-5",
+      "title": "Toán",
+      "note": "",
+      "calculator": false,
+      "periodicTable": false
+    },
+    {
+      "id": "toan-9",
+      "slug": "toan",
+      "grade": "lop-9",
+      "title": "Toán",
+      "note": "",
+      "calculator": true,
+      "periodicTable": false
+    },
+    {
+      "id": "vat-ly-9",
+      "slug": "vat-ly",
+      "grade": "lop-9",
+      "title": "Vật lý",
+      "note": "Phần Vật lý của môn Khoa học tự nhiên 9.",
+      "calculator": true,
+      "periodicTable": false
+    },
+    {
+      "id": "hoa-hoc-9",
+      "slug": "hoa-hoc",
+      "grade": "lop-9",
+      "title": "Hóa học",
+      "note": "Phần Hóa học của môn Khoa học tự nhiên 9 (Kết nối tri thức): kim loại, phi kim, hydrocarbon và nhiên liệu.",
+      "calculator": true,
+      "periodicTable": true
+    }
+  ],
+  "topics": [
+    {
+      "id": "chuyen-dong",
+      "subject": "toan-5",
+      "title": "Chuyển động",
+      "intro": "Đổi số liệu bằng thanh trượt, cho xe chạy rồi đối chiếu với bài giải bên dưới."
+    },
+    {
+      "id": "do-luong",
+      "subject": "toan-5",
+      "title": "Đo lường",
+      "intro": "Đổi số liệu, xem hình minh họa cắt ghép hoặc xếp hình rồi đối chiếu với bài giải bên dưới."
+    },
+    {
+      "id": "hinh-khoi",
+      "subject": "toan-9",
+      "title": "Hình khối trong thực tiễn",
+      "intro": "Xoay hình 3D, đổi kích thước, xem mặt xung quanh trải phẳng hoặc đổ nước rồi đối chiếu với bài giải bên dưới."
+    },
+    {
+      "id": "nang-luong-co-hoc",
+      "subject": "vat-ly-9",
+      "title": "Năng lượng cơ học",
+      "intro": "Đổi khối lượng, độ cao, thời gian; xem năng lượng chuyển hóa rồi đối chiếu với bài giải bên dưới."
+    },
+    {
+      "id": "quang-hoc",
+      "subject": "vat-ly-9",
+      "title": "Quang học",
+      "intro": "Đổi góc tới, môi trường, vị trí vật; xem đường truyền tia sáng rồi đối chiếu với bài giải bên dưới."
+    },
+    {
+      "id": "dien-hoc",
+      "subject": "vat-ly-9",
+      "title": "Điện học",
+      "intro": "Đổi hiệu điện thế, điện trở, cách mắc; quan sát dòng điện trong mạch rồi đối chiếu với bài giải bên dưới."
+    },
+    {
+      "id": "kim-loai",
+      "subject": "hoa-hoc-9",
+      "title": "Kim loại và phi kim",
+      "intro": "Chọn kim loại, dung dịch, khối lượng; quan sát phản ứng trong ống nghiệm rồi đối chiếu với bài giải bên dưới."
+    },
+    {
+      "id": "hydrocarbon",
+      "subject": "hoa-hoc-9",
+      "title": "Hydrocarbon và nhiên liệu",
+      "intro": "Quan sát mô hình phân tử và phương trình hóa học động, đổi lượng chất rồi đối chiếu với bài giải bên dưới."
+    },
+    {
+      "id": "ruou-axit",
+      "subject": "hoa-hoc-9",
+      "title": "Ethylic alcohol và acetic acid",
+      "intro": "Đổi lượng chất, dạng phản ứng; xem phương trình hóa học bằng mô hình phân tử rồi đối chiếu với bài giải bên dưới."
+    },
+    {
+      "id": "hop-chat-thien-nhien",
+      "subject": "hoa-hoc-9",
+      "title": "Lipid, carbohydrate, protein, polymer",
+      "intro": "Các hợp chất hữu cơ trong đời sống: đổi khối lượng nguyên liệu, hiệu suất và đối chiếu với bài giải bên dưới."
+    },
+    {
+      "id": "vo-trai-dat",
+      "subject": "hoa-hoc-9",
+      "title": "Tài nguyên từ vỏ Trái Đất",
+      "intro": "Khoáng vật, đá vôi, silicate và nhiên liệu hóa thạch: tính lượng kim loại, sản phẩm và khí CO₂ thải ra."
+    }
+  ],
+  "lessons": [
+    {
+      "slug": "van-toc-quang-duong-thoi-gian",
+      "topic": "chuyen-dong",
+      "nav": "Vận tốc",
+      "title": "Vận tốc, quãng đường, thời gian",
+      "summary": "Một ô tô đi từ A đến B. Biết hai trong ba đại lượng, tìm đại lượng còn lại. Sơ đồ chia quãng đường theo từng giờ để thấy vận tốc là số ki-lô-mét đi được trong một giờ.",
+      "rule": {
+        "term": "Vận tốc",
+        "text": "quãng đường : thời gian"
+      },
+      "exercises": []
+    },
+    {
+      "slug": "gio-den-noi",
+      "topic": "chuyen-dong",
+      "nav": "Giờ đến nơi",
+      "title": "Giờ khởi hành, giờ đến nơi",
+      "summary": "Ô tô khởi hành lúc mấy giờ, đi bao lâu, nghỉ dọc đường bao lâu, và đến nơi lúc mấy giờ. Đồng hồ kim chạy theo xe để học sinh không quên cộng thời gian nghỉ.",
+      "rule": {
+        "term": "Giờ đến",
+        "text": "giờ khởi hành + thời gian đi + thời gian nghỉ"
+      },
+      "exercises": []
+    },
+    {
+      "slug": "hai-xe-chuyen-dong-nguoc-chieu",
+      "topic": "chuyen-dong",
+      "nav": "Ngược chiều",
+      "title": "Hai xe chuyển động ngược chiều",
+      "summary": "Hai ô tô đi từ hai đầu quãng đường và chạy về phía nhau, xuất phát cùng lúc hoặc một xe đi trước. Sau bao lâu thì gặp nhau, chỗ gặp cách mỗi đầu bao xa?",
+      "rule": {
+        "term": "Thời gian gặp nhau",
+        "text": "quãng đường : tổng vận tốc"
+      },
+      "exercises": []
+    },
+    {
+      "slug": "hai-xe-chuyen-dong-cung-chieu",
+      "topic": "chuyen-dong",
+      "nav": "Cùng chiều",
+      "title": "Hai xe chuyển động cùng chiều",
+      "summary": "Ô tô đuổi theo xe máy: xe máy đi trước một khoảng thời gian, hoặc hai xe cùng xuất phát nhưng cách nhau một quãng. Sau bao lâu ô tô đuổi kịp, chỗ gặp cách A bao xa?",
+      "rule": {
+        "term": "Thời gian đuổi kịp",
+        "text": "khoảng cách : hiệu vận tốc"
+      },
+      "exercises": []
+    },
+    {
+      "slug": "doi-don-vi-do",
+      "topic": "do-luong",
+      "nav": "Đổi đơn vị",
+      "title": "Đổi đơn vị đo",
+      "summary": "Đổi số đo độ dài, khối lượng, diện tích, thể tích bằng bảng đơn vị. Dấu phẩy dịch qua từng cột: mỗi đơn vị ứng với 1 chữ số (độ dài, khối lượng), 2 chữ số (diện tích) hay 3 chữ số (thể tích).",
+      "rule": {
+        "term": "Hai đơn vị diện tích liền nhau",
+        "text": "hơn kém nhau 100 lần"
+      },
+      "exercises": []
+    },
+    {
+      "slug": "dien-tich-tam-giac-hinh-thang",
+      "topic": "do-luong",
+      "nav": "Tam giác, hình thang",
+      "title": "Diện tích hình tam giác, hình thang",
+      "summary": "Cắt và xoay các mảnh hình để thấy vì sao phải chia 2: tam giác ghép thành hình chữ nhật, hình thang ghép thành tam giác có đáy bằng tổng hai đáy.",
+      "rule": {
+        "term": "Diện tích hình thang",
+        "text": "(đáy lớn + đáy bé) × chiều cao : 2"
+      },
+      "exercises": []
+    },
+    {
+      "slug": "hinh-tron",
+      "topic": "do-luong",
+      "nav": "Hình tròn",
+      "title": "Chu vi và diện tích hình tròn",
+      "summary": "Lăn hình tròn để trải chu vi ra thành đoạn thẳng dài hơn 3 lần đường kính. Cắt hình tròn thành 16 hình quạt rồi xếp lại thành gần một hình chữ nhật.",
+      "rule": {
+        "term": "Diện tích hình tròn",
+        "text": "bán kính × bán kính × 3,14"
+      },
+      "exercises": []
+    },
+    {
+      "slug": "the-tich-hinh-hop",
+      "topic": "do-luong",
+      "nav": "Thể tích",
+      "title": "Thể tích hình hộp chữ nhật, hình lập phương",
+      "summary": "Xếp từng hình lập phương 1 cm³ vào trong hộp, từng hàng, từng lớp, để thấy thể tích là chiều dài × chiều rộng × chiều cao.",
+      "rule": {
+        "term": "Thể tích hình hộp chữ nhật",
+        "text": "chiều dài × chiều rộng × chiều cao"
+      },
+      "exercises": []
+    },
+    {
+      "slug": "hinh-tru",
+      "topic": "hinh-khoi",
+      "nav": "Hình trụ",
+      "title": "Hình trụ",
+      "summary": "Cắt dọc mặt xung quanh của hình trụ rồi trải phẳng thành hình chữ nhật. Tính diện tích xung quanh, diện tích toàn phần, thể tích và chiều cao mực nước trong bình.",
+      "rule": {
+        "term": "Thể tích hình trụ",
+        "text": "$V = \\pi \\times r^2 \\times h$"
+      },
+      "exercises": [
+        {
+          "find": "xq",
+          "r": 4,
+          "h": 10,
+          "V": 500
+        },
+        {
+          "find": "tp",
+          "r": 5,
+          "h": 12,
+          "V": 940
+        },
+        {
+          "find": "V",
+          "r": 3,
+          "h": 15,
+          "V": 420
+        },
+        {
+          "find": "h",
+          "r": 5,
+          "h": 12,
+          "V": 1000
+        },
+        {
+          "find": "xq",
+          "r": 3.5,
+          "h": 12,
+          "V": 460
+        }
+      ]
+    },
+    {
+      "slug": "hinh-non",
+      "topic": "hinh-khoi",
+      "nav": "Hình nón",
+      "title": "Hình nón",
+      "summary": "Quay tam giác vuông một vòng để tạo hình nón, trải mặt xung quanh thành hình quạt tròn, đổ ba lần nước từ hình nón cho đầy hình trụ cùng đáy, cùng chiều cao.",
+      "rule": {
+        "term": "Thể tích hình nón",
+        "text": "$V = \\frac{1}{3} \\times \\pi \\times r^2 \\times h$"
+      },
+      "exercises": [
+        {
+          "find": "l",
+          "r": 6,
+          "h": 8,
+          "l": 10
+        },
+        {
+          "find": "xq",
+          "r": 5,
+          "h": 12,
+          "l": 13
+        },
+        {
+          "find": "V",
+          "r": 6,
+          "h": 10,
+          "l": 12
+        },
+        {
+          "find": "tp",
+          "r": 9,
+          "h": 12,
+          "l": 15
+        },
+        {
+          "find": "V",
+          "r": 3,
+          "h": 7,
+          "l": 8
+        }
+      ]
+    },
+    {
+      "slug": "dong-nang",
+      "topic": "nang-luong-co-hoc",
+      "nav": "Động năng",
+      "title": "Động năng",
+      "summary": "Quả bóng, quả cầu, xe máy, ô tô lao vào khúc gỗ: vật có động năng càng lớn thì đẩy khúc gỗ đi càng xa. Tính động năng, vận tốc hoặc khối lượng.",
+      "rule": {
+        "term": "Động năng",
+        "text": "$W_\\text{đ} = \\frac{1}{2} \\times m \\times v^2$"
+      },
+      "exercises": [
+        {
+          "obj": "bong",
+          "find": "W",
+          "m": 0.5,
+          "v": 4,
+          "W": 4
+        },
+        {
+          "obj": "oto",
+          "find": "W",
+          "m": 1200,
+          "v": 36,
+          "W": 60000
+        },
+        {
+          "obj": "cau",
+          "find": "v",
+          "m": 2,
+          "v": 3,
+          "W": 9
+        },
+        {
+          "obj": "xemay",
+          "find": "m",
+          "m": 150,
+          "v": 36,
+          "W": 7500
+        },
+        {
+          "obj": "oto",
+          "find": "v",
+          "m": 1000,
+          "v": 72,
+          "W": 200000
+        }
+      ]
+    },
+    {
+      "slug": "the-nang",
+      "topic": "nang-luong-co-hoc",
+      "nav": "Thế năng",
+      "title": "Thế năng trọng trường",
+      "summary": "Ròng rọc nâng vật lên cao, cột thế năng tăng theo độ cao. Tính thế năng, độ cao, khối lượng và so sánh thế năng khi đổi mốc thế năng.",
+      "rule": {
+        "term": "Thế năng trọng trường",
+        "text": "$W_\\text{t} = P \\times h$"
+      },
+      "exercises": [
+        {
+          "mode": "W",
+          "name": "thùng hàng",
+          "shape": "box",
+          "m": 20,
+          "h": 3,
+          "W": 600,
+          "hb": 0.8
+        },
+        {
+          "mode": "W",
+          "name": "quả dừa",
+          "shape": "ball",
+          "m": 1.5,
+          "h": 8,
+          "W": 120,
+          "hb": 0.8
+        },
+        {
+          "mode": "h",
+          "name": "vật",
+          "shape": "box",
+          "m": 2,
+          "h": 5,
+          "W": 100,
+          "hb": 0.8
+        },
+        {
+          "mode": "m",
+          "name": "bao xi măng",
+          "shape": "box",
+          "m": 15,
+          "h": 6,
+          "W": 900,
+          "hb": 0.8
+        },
+        {
+          "mode": "moc",
+          "name": "chậu cây",
+          "shape": "box",
+          "m": 0.5,
+          "h": 2,
+          "W": 10,
+          "hb": 0.8
+        }
+      ]
+    },
+    {
+      "slug": "co-nang",
+      "topic": "nang-luong-co-hoc",
+      "nav": "Cơ năng",
+      "title": "Cơ năng, bảo toàn cơ năng",
+      "summary": "Thả một vật rơi từ độ cao h. Cột năng lượng cho thấy thế năng giảm bao nhiêu thì động năng tăng bấy nhiêu, còn cơ năng không đổi khi bỏ qua sức cản.",
+      "rule": {
+        "term": "Cơ năng",
+        "text": "$W_\\text{c} = W_\\text{đ} + W_\\text{t}$"
+      },
+      "exercises": [
+        {
+          "m": 2,
+          "h0": 5,
+          "hM": 2
+        },
+        {
+          "m": 0.5,
+          "h0": 20,
+          "hM": 12
+        },
+        {
+          "m": 1,
+          "h0": 10,
+          "hM": 0
+        },
+        {
+          "m": 4,
+          "h0": 8,
+          "hM": 3
+        },
+        {
+          "m": 5,
+          "h0": 15,
+          "hM": 7.5
+        }
+      ]
+    },
+    {
+      "slug": "cong-co-hoc",
+      "topic": "nang-luong-co-hoc",
+      "nav": "Công",
+      "title": "Công cơ học",
+      "summary": "Lực kéo vật trên mặt ngang hoặc nâng vật lên cao: lực chỉ thực hiện công khi vật dịch chuyển theo phương của lực. Tính công hoặc lực kéo.",
+      "rule": {
+        "term": "Công cơ học",
+        "text": "$A = F \\times s$"
+      },
+      "exercises": [
+        {
+          "mode": "keo",
+          "actor": "một người",
+          "thing": "thùng hàng",
+          "wheels": false,
+          "F": 200,
+          "s": 15,
+          "m": 50,
+          "h": 2,
+          "A": 3000
+        },
+        {
+          "mode": "keo",
+          "actor": "một con ngựa",
+          "thing": "xe",
+          "wheels": true,
+          "F": 600,
+          "s": 400,
+          "m": 50,
+          "h": 2,
+          "A": 3000
+        },
+        {
+          "mode": "nang",
+          "actor": "một cần cẩu",
+          "thing": "thùng hàng",
+          "wheels": false,
+          "F": 200,
+          "s": 15,
+          "m": 300,
+          "h": 12,
+          "A": 3000
+        },
+        {
+          "mode": "nang",
+          "actor": "một người công nhân",
+          "thing": "bao gạo",
+          "wheels": false,
+          "F": 200,
+          "s": 15,
+          "m": 50,
+          "h": 1.5,
+          "A": 3000
+        },
+        {
+          "mode": "luc",
+          "actor": "một bạn học sinh",
+          "thing": "xe trượt",
+          "wheels": true,
+          "F": 200,
+          "s": 30,
+          "m": 50,
+          "h": 2,
+          "A": 4500
+        }
+      ]
+    },
+    {
+      "slug": "cong-suat",
+      "topic": "nang-luong-co-hoc",
+      "nav": "Công suất",
+      "title": "Công suất",
+      "summary": "Hai cần cẩu nâng hai kiện hàng cùng lúc. Máy nào thực hiện công nhiều hơn chưa chắc đã khỏe hơn: phải so sánh công thực hiện trong 1 giây.",
+      "rule": {
+        "term": "Công suất",
+        "text": "$\\mathscr{P} = A \\chia t$"
+      },
+      "exercises": [
+        {
+          "m1": 1000,
+          "h1": 6,
+          "t1": 20,
+          "m2": 800,
+          "h2": 5,
+          "t2": 10
+        },
+        {
+          "m1": 500,
+          "h1": 10,
+          "t1": 25,
+          "m2": 500,
+          "h2": 10,
+          "t2": 20
+        },
+        {
+          "m1": 1500,
+          "h1": 4,
+          "t1": 30,
+          "m2": 1000,
+          "h2": 6,
+          "t2": 30
+        },
+        {
+          "m1": 2000,
+          "h1": 8,
+          "t1": 40,
+          "m2": 1200,
+          "h2": 10,
+          "t2": 20
+        },
+        {
+          "m1": 300,
+          "h1": 12,
+          "t1": 15,
+          "m2": 600,
+          "h2": 5,
+          "t2": 10
+        }
+      ]
+    },
+    {
+      "slug": "nha-may-thuy-dien",
+      "topic": "nang-luong-co-hoc",
+      "nav": "Thủy điện",
+      "title": "Ứng dụng: nhà máy thủy điện",
+      "summary": "Nước từ hồ chứa trên cao chảy xuống làm quay tuabin. Theo dõi thế năng của nước chuyển thành động năng rồi thành điện năng, và tính công suất điện.",
+      "rule": {
+        "term": "Hiệu suất",
+        "text": "$H = \\mathscr{P}_\\text{có ích} \\chia \\mathscr{P}_\\text{toàn phần}$"
+      },
+      "exercises": [
+        {
+          "h": 100,
+          "V": 10,
+          "H": 80
+        },
+        {
+          "h": 50,
+          "V": 20,
+          "H": 90
+        },
+        {
+          "h": 120,
+          "V": 5,
+          "H": 85
+        },
+        {
+          "h": 200,
+          "V": 30,
+          "H": 75
+        },
+        {
+          "h": 80,
+          "V": 15,
+          "H": 95
+        }
+      ]
+    },
+    {
+      "slug": "khuc-xa-anh-sang",
+      "topic": "quang-hoc",
+      "nav": "Khúc xạ",
+      "title": "Khúc xạ ánh sáng",
+      "summary": "Chiếu tia sáng qua mặt phân cách giữa không khí và nước, thủy tinh hay kim cương. Đổi góc tới, đo góc khúc xạ và kiểm tra định luật khúc xạ.",
+      "rule": {
+        "term": "Định luật khúc xạ",
+        "text": "$\\sin i \\chia \\sin r = n_2 \\chia n_1$"
+      },
+      "exercises": [
+        {
+          "medium": "nuoc",
+          "dir": "vao",
+          "i": 45
+        },
+        {
+          "medium": "thuytinh",
+          "dir": "vao",
+          "i": 30
+        },
+        {
+          "medium": "kimcuong",
+          "dir": "vao",
+          "i": 60
+        },
+        {
+          "medium": "nuoc",
+          "dir": "ra",
+          "i": 30
+        },
+        {
+          "medium": "thuytinh",
+          "dir": "ra",
+          "i": 50
+        }
+      ]
+    },
+    {
+      "slug": "phan-xa-toan-phan",
+      "topic": "quang-hoc",
+      "nav": "Phản xạ toàn phần",
+      "title": "Phản xạ toàn phần",
+      "summary": "Ánh sáng đi từ thủy tinh ra không khí: tăng góc tới đến quá góc tới hạn thì tia khúc xạ biến mất. Ứng dụng trong sợi quang của cáp internet.",
+      "rule": {
+        "term": "Góc tới hạn",
+        "text": "$\\sin i_\\text{th} = n_2 \\chia n_1$"
+      },
+      "exercises": [
+        {
+          "mode": "mat",
+          "medium": "thuytinh",
+          "i": 30
+        },
+        {
+          "mode": "mat",
+          "medium": "thuytinh",
+          "i": 50
+        },
+        {
+          "mode": "mat",
+          "medium": "nuoc",
+          "i": 45
+        },
+        {
+          "mode": "mat",
+          "medium": "kimcuong",
+          "i": 30
+        },
+        {
+          "mode": "soi",
+          "medium": "thuytinh",
+          "i": 60
+        }
+      ]
+    },
+    {
+      "slug": "lang-kinh",
+      "topic": "quang-hoc",
+      "nav": "Lăng kính",
+      "title": "Lăng kính",
+      "summary": "Tia sáng qua lăng kính bị lệch về phía đáy. Chiếu ánh sáng trắng thì lăng kính tách ra dải màu từ đỏ đến tím, giống cầu vồng.",
+      "rule": {
+        "term": "Tia ló qua lăng kính",
+        "text": "lệch về phía đáy lăng kính"
+      },
+      "exercises": [
+        {
+          "light": "don",
+          "A": 60,
+          "i1": 45
+        },
+        {
+          "light": "don",
+          "A": 60,
+          "i1": 30
+        },
+        {
+          "light": "don",
+          "A": 45,
+          "i1": 40
+        },
+        {
+          "light": "trang",
+          "A": 60,
+          "i1": 45
+        },
+        {
+          "light": "trang",
+          "A": 45,
+          "i1": 50
+        }
+      ]
+    },
+    {
+      "slug": "thau-kinh",
+      "topic": "quang-hoc",
+      "nav": "Thấu kính",
+      "title": "Thấu kính hội tụ, thấu kính phân kỳ",
+      "summary": "Dựng ảnh của vật qua thấu kính bằng các tia sáng đặc biệt. Kéo vật lại gần, ra xa để thấy ảnh đổi từ thật sang ảo, rồi tính vị trí và độ cao ảnh.",
+      "rule": {
+        "term": "Tia qua quang tâm",
+        "text": "truyền thẳng"
+      },
+      "exercises": [
+        {
+          "type": "hoitu",
+          "f": 12,
+          "d": 36,
+          "h": 2
+        },
+        {
+          "type": "hoitu",
+          "f": 10,
+          "d": 20,
+          "h": 3
+        },
+        {
+          "type": "hoitu",
+          "f": 10,
+          "d": 15,
+          "h": 2
+        },
+        {
+          "type": "hoitu",
+          "f": 12,
+          "d": 8,
+          "h": 2
+        },
+        {
+          "type": "phanky",
+          "f": 12,
+          "d": 24,
+          "h": 3
+        }
+      ]
+    },
+    {
+      "slug": "kinh-lup-do-tieu-cu",
+      "topic": "quang-hoc",
+      "nav": "Kính lúp, tiêu cự",
+      "title": "Kính lúp và đo tiêu cự thấu kính",
+      "summary": "Kính lúp cho ảnh ảo lớn hơn vật với số bội giác G = 25 : f. Trên băng quang học, dịch thấu kính và màn để tìm ảnh rõ nét bằng vật rồi tính tiêu cự.",
+      "rule": {
+        "term": "Số bội giác kính lúp",
+        "text": "$G = 25 \\chia f$ ($f$ tính bằng cm)"
+      },
+      "exercises": [
+        {
+          "mode": "kinhlup",
+          "f": 5,
+          "d": 4,
+          "lens": "k2",
+          "bd": 30,
+          "bdp": 30
+        },
+        {
+          "mode": "kinhlup",
+          "f": 10,
+          "d": 6,
+          "lens": "k2",
+          "bd": 30,
+          "bdp": 30
+        },
+        {
+          "mode": "kinhlup",
+          "f": 12.5,
+          "d": 10,
+          "lens": "k2",
+          "bd": 30,
+          "bdp": 30
+        },
+        {
+          "mode": "dotieucu",
+          "f": 5,
+          "d": 4,
+          "lens": "k1",
+          "bd": 20,
+          "bdp": 20
+        },
+        {
+          "mode": "dotieucu",
+          "f": 5,
+          "d": 4,
+          "lens": "k3",
+          "bd": 30,
+          "bdp": 30
+        }
+      ]
+    },
+    {
+      "slug": "dien-tro-dinh-luat-om",
+      "topic": "dien-hoc",
+      "nav": "Định luật Ohm",
+      "title": "Điện trở, định luật Ohm",
+      "summary": "Đóng khóa K, ampe kế và vôn kế cho biết cường độ dòng điện và hiệu điện thế. Đồ thị I theo U là đường thẳng qua gốc tọa độ; điện trở dây dẫn phụ thuộc chiều dài, tiết diện và vật liệu.",
+      "rule": {
+        "term": "Định luật Ohm",
+        "text": "$I = U \\chia R$"
+      },
+      "exercises": [
+        {
+          "mode": "I",
+          "U": 6,
+          "R": 12,
+          "I": 0.5,
+          "mat": "nicrom",
+          "l": 10,
+          "S": 0.5
+        },
+        {
+          "mode": "I",
+          "U": 12,
+          "R": 30,
+          "I": 0.5,
+          "mat": "nicrom",
+          "l": 10,
+          "S": 0.5
+        },
+        {
+          "mode": "R",
+          "U": 9,
+          "R": 12,
+          "I": 0.3,
+          "mat": "nicrom",
+          "l": 10,
+          "S": 0.5
+        },
+        {
+          "mode": "R",
+          "U": 24,
+          "R": 12,
+          "I": 1.2,
+          "mat": "nicrom",
+          "l": 10,
+          "S": 0.5
+        },
+        {
+          "mode": "rho",
+          "U": 6,
+          "R": 12,
+          "I": 0.5,
+          "mat": "dong",
+          "l": 50,
+          "S": 0.5
+        }
+      ]
+    },
+    {
+      "slug": "mach-noi-tiep-song-song",
+      "topic": "dien-hoc",
+      "nav": "Nối tiếp, song song",
+      "title": "Đoạn mạch nối tiếp, đoạn mạch song song",
+      "summary": "Hai điện trở mắc nối tiếp có cùng cường độ dòng điện; mắc song song thì dòng điện mạch chính chia thành hai nhánh. Tính điện trở tương đương, cường độ dòng điện và hiệu điện thế.",
+      "rule": {
+        "term": "Nối tiếp",
+        "text": "$R_\\text{tđ} = R_1 + R_2$"
+      },
+      "exercises": [
+        {
+          "mode": "noitiep",
+          "U": 12,
+          "R1": 10,
+          "R2": 20
+        },
+        {
+          "mode": "noitiep",
+          "U": 6,
+          "R1": 4,
+          "R2": 8
+        },
+        {
+          "mode": "noitiep",
+          "U": 24,
+          "R1": 30,
+          "R2": 18
+        },
+        {
+          "mode": "songsong",
+          "U": 12,
+          "R1": 20,
+          "R2": 30
+        },
+        {
+          "mode": "songsong",
+          "U": 6,
+          "R1": 6,
+          "R2": 12
+        }
+      ]
+    },
+    {
+      "slug": "cong-suat-dien",
+      "topic": "dien-hoc",
+      "nav": "Công suất điện",
+      "title": "Công suất điện",
+      "summary": "Số oát ghi trên bóng đèn là công suất định mức. Đóng khóa K, đọc ampe kế để tính cường độ dòng điện, điện trở hoặc công suất của đèn.",
+      "rule": {
+        "term": "Công suất điện",
+        "text": "$\\mathscr{P} = U \\times I$"
+      },
+      "exercises": [
+        {
+          "mode": "IR",
+          "U": 220,
+          "P": 100,
+          "I": 0.5
+        },
+        {
+          "mode": "IR",
+          "U": 6,
+          "P": 3,
+          "I": 0.5
+        },
+        {
+          "mode": "IR",
+          "U": 12,
+          "P": 24,
+          "I": 0.5
+        },
+        {
+          "mode": "P",
+          "U": 220,
+          "P": 100,
+          "I": 0.5
+        },
+        {
+          "mode": "P",
+          "U": 12,
+          "P": 100,
+          "I": 1.5
+        }
+      ]
+    },
+    {
+      "slug": "dien-nang",
+      "topic": "dien-hoc",
+      "nav": "Điện năng",
+      "title": "Điện năng, tiền điện",
+      "summary": "Ấm điện, nồi cơm điện, quạt, máy điều hòa dùng mỗi ngày. Công tơ điện đếm điện năng tiêu thụ theo kWh để tính tiền điện.",
+      "rule": {
+        "term": "Điện năng",
+        "text": "$A = \\mathscr{P} \\times t$"
+      },
+      "exercises": [
+        {
+          "device": "ấm điện",
+          "P": 1000,
+          "hours": 0.5,
+          "days": 30,
+          "price": 2000
+        },
+        {
+          "device": "nồi cơm điện",
+          "P": 800,
+          "hours": 1,
+          "days": 30,
+          "price": 1800
+        },
+        {
+          "device": "quạt điện",
+          "P": 100,
+          "hours": 8,
+          "days": 30,
+          "price": 2000
+        },
+        {
+          "device": "máy điều hòa",
+          "P": 1200,
+          "hours": 6,
+          "days": 30,
+          "price": 2500
+        },
+        {
+          "device": "bàn là",
+          "P": 1100,
+          "hours": 2,
+          "days": 15,
+          "price": 3000
+        }
+      ]
+    },
+    {
+      "slug": "cam-ung-dien-tu",
+      "topic": "dien-hoc",
+      "nav": "Cảm ứng điện từ",
+      "title": "Cảm ứng điện từ, dòng điện xoay chiều",
+      "summary": "Đưa nam châm vào, giữ yên rồi kéo ra khỏi cuộn dây để thấy khi nào có dòng điện cảm ứng. Khung dây quay trong từ trường tạo ra dòng điện xoay chiều đổi chiều 2 lần mỗi vòng.",
+      "rule": {
+        "term": "Tần số dòng điện",
+        "text": "$f = n$ (số vòng quay mỗi giây)"
+      },
+      "exercises": [
+        {
+          "mode": "namcham",
+          "pole": "N",
+          "speed": 2,
+          "turns": 500,
+          "n": 50,
+          "time": 10
+        },
+        {
+          "mode": "namcham",
+          "pole": "S",
+          "speed": 4,
+          "turns": 1000,
+          "n": 50,
+          "time": 10
+        },
+        {
+          "mode": "xoaychieu",
+          "pole": "N",
+          "speed": 2,
+          "turns": 500,
+          "n": 50,
+          "time": 10
+        },
+        {
+          "mode": "xoaychieu",
+          "pole": "N",
+          "speed": 2,
+          "turns": 500,
+          "n": 25,
+          "time": 4
+        },
+        {
+          "mode": "xoaychieu",
+          "pole": "N",
+          "speed": 2,
+          "turns": 500,
+          "n": 60,
+          "time": 30
+        }
+      ]
+    },
+    {
+      "slug": "tinh-chat-kim-loai",
+      "topic": "kim-loai",
+      "nav": "Tính chất kim loại",
+      "title": "Tính chất hóa học chung của kim loại",
+      "summary": "Kim loại cháy trong oxygen, chlorine và tác dụng với dung dịch acid giải phóng khí hydrogen. Tính khối lượng sản phẩm và thể tích khí ở điều kiện chuẩn.",
+      "rule": {
+        "term": "Kim loại + acid",
+        "text": "muối + khí hydrogen"
+      },
+      "exercises": [
+        {
+          "mode": "oxi",
+          "metal": "Mg",
+          "acid": "HCl",
+          "m": 2.4
+        },
+        {
+          "mode": "oxi",
+          "metal": "Fe",
+          "acid": "HCl",
+          "m": 16.8
+        },
+        {
+          "mode": "clo",
+          "metal": "Fe",
+          "acid": "HCl",
+          "m": 5.6
+        },
+        {
+          "mode": "acid",
+          "metal": "Zn",
+          "acid": "HCl",
+          "m": 6.5
+        },
+        {
+          "mode": "acid",
+          "metal": "Al",
+          "acid": "H2SO4",
+          "m": 5.4
+        }
+      ]
+    },
+    {
+      "slug": "day-hoat-dong-hoa-hoc",
+      "topic": "kim-loai",
+      "nav": "Dãy hoạt động",
+      "title": "Dãy hoạt động hóa học của kim loại",
+      "summary": "Nhúng thanh kim loại vào dung dịch acid hoặc muối: kim loại đứng trước đẩy được kim loại đứng sau ra khỏi dung dịch muối, kim loại đứng trước H đẩy được hydrogen ra khỏi acid.",
+      "rule": {
+        "term": "Dãy hoạt động",
+        "text": "K Na Ca Mg Al Zn Fe Pb H Cu Ag Au"
+      },
+      "exercises": [
+        {
+          "metal": "Fe",
+          "sol": "CuSO4",
+          "m": 5.6
+        },
+        {
+          "metal": "Cu",
+          "sol": "AgNO3",
+          "m": 3.2
+        },
+        {
+          "metal": "Cu",
+          "sol": "HCl",
+          "m": 6.4
+        },
+        {
+          "metal": "Al",
+          "sol": "CuSO4",
+          "m": 2.7
+        },
+        {
+          "metal": "Zn",
+          "sol": "FeSO4",
+          "m": 6.5
+        }
+      ]
+    },
+    {
+      "slug": "tach-kim-loai-hop-kim",
+      "topic": "kim-loai",
+      "nav": "Tách kim loại, hợp kim",
+      "title": "Tách kim loại và việc sử dụng hợp kim",
+      "summary": "Luyện gang từ quặng hematite trong lò cao, điện phân nhôm oxide nóng chảy, và xác định thành phần đồng thau bằng dung dịch acid. Tính lượng kim loại thu được theo hiệu suất.",
+      "rule": {
+        "term": "Lò cao",
+        "text": "$\\mathrm{Fe_2O_3} + 3\\mathrm{CO} \\rightarrow 2\\mathrm{Fe} + 3\\mathrm{CO_2}$"
+      },
+      "exercises": [
+        {
+          "mode": "locao",
+          "ore": 1,
+          "pct": 80,
+          "H": 100,
+          "alloy": 20,
+          "zn": 32.5
+        },
+        {
+          "mode": "locao",
+          "ore": 10,
+          "pct": 60,
+          "H": 90,
+          "alloy": 20,
+          "zn": 32.5
+        },
+        {
+          "mode": "dienphan",
+          "ore": 10.2,
+          "pct": 80,
+          "H": 100,
+          "alloy": 20,
+          "zn": 32.5
+        },
+        {
+          "mode": "dienphan",
+          "ore": 20.4,
+          "pct": 80,
+          "H": 90,
+          "alloy": 20,
+          "zn": 32.5
+        },
+        {
+          "mode": "hopkim",
+          "ore": 1,
+          "pct": 80,
+          "H": 100,
+          "alloy": 20,
+          "zn": 32.5
+        }
+      ]
+    },
+    {
+      "slug": "kim-loai-va-phi-kim",
+      "topic": "kim-loai",
+      "nav": "Kim loại và phi kim",
+      "title": "Sự khác nhau cơ bản giữa kim loại và phi kim",
+      "summary": "Đốt lưu huỳnh, carbon, phosphorus, sodium, calcium trong oxygen rồi hòa oxide vào nước có giấy quỳ: oxide phi kim cho acid làm quỳ hóa đỏ, oxide kim loại cho base làm quỳ hóa xanh.",
+      "rule": {
+        "term": "Oxide phi kim + nước",
+        "text": "acid, quỳ tím hóa đỏ"
+      },
+      "exercises": [
+        {
+          "el": "S",
+          "m": 3.2
+        },
+        {
+          "el": "C",
+          "m": 2.4
+        },
+        {
+          "el": "P",
+          "m": 6.2
+        },
+        {
+          "el": "Na",
+          "m": 4.6
+        },
+        {
+          "el": "Ca",
+          "m": 4
+        }
+      ]
+    },
+    {
+      "slug": "hop-chat-huu-co",
+      "topic": "hydrocarbon",
+      "nav": "Hợp chất hữu cơ",
+      "title": "Giới thiệu về hợp chất hữu cơ",
+      "summary": "Lắp mô hình phân tử methane, ethanol, acetic acid… từng nguyên tử. Tính phần trăm khối lượng các nguyên tố, hoặc tìm công thức phân tử từ phần trăm và khối lượng mol.",
+      "rule": {
+        "term": "% khối lượng C",
+        "text": "$\\%\\mathrm{C} = 12 \\times x \\times 100 \\chia M$"
+      },
+      "exercises": [
+        {
+          "mode": "phantram",
+          "mol": "CH4"
+        },
+        {
+          "mode": "phantram",
+          "mol": "C2H6O"
+        },
+        {
+          "mode": "phantram",
+          "mol": "C2H4O2"
+        },
+        {
+          "mode": "ctpt",
+          "mol": "C2H6"
+        },
+        {
+          "mode": "ctpt",
+          "mol": "C2H4"
+        }
+      ]
+    },
+    {
+      "slug": "alkane",
+      "topic": "hydrocarbon",
+      "nav": "Alkane",
+      "title": "Alkane",
+      "summary": "Methane, ethane, propane, butane cháy tạo carbon dioxide và nước, tham gia phản ứng thế với chlorine khi có ánh sáng. Tính lượng oxygen cần dùng và sản phẩm tạo thành.",
+      "rule": {
+        "term": "Alkane",
+        "text": "$\\mathrm{C_nH_{2n+2}}$, chỉ có liên kết đơn"
+      },
+      "exercises": [
+        {
+          "mode": "dot",
+          "mol": "CH4",
+          "given": "V",
+          "n": 0.2
+        },
+        {
+          "mode": "dot",
+          "mol": "C3H8",
+          "given": "m",
+          "n": 0.1
+        },
+        {
+          "mode": "dot",
+          "mol": "C2H6",
+          "given": "m",
+          "n": 0.1
+        },
+        {
+          "mode": "the",
+          "mol": "CH4",
+          "given": "V",
+          "n": 0.25
+        },
+        {
+          "mode": "dot",
+          "mol": "C4H10",
+          "given": "m",
+          "n": 0.2
+        }
+      ]
+    },
+    {
+      "slug": "alkene",
+      "topic": "hydrocarbon",
+      "nav": "Alkene",
+      "title": "Alkene",
+      "summary": "Dẫn ethylene vào nước bromine: màu da cam nhạt dần vì phản ứng cộng. Tách ethylene khỏi methane, đốt cháy ethylene và trùng hợp thành polyethylene.",
+      "rule": {
+        "term": "Alkene",
+        "text": "$\\mathrm{C_nH_{2n}}$, có một liên kết đôi"
+      },
+      "exercises": [
+        {
+          "mode": "brom",
+          "mol": "C2H4",
+          "n": 0.1,
+          "pct": 25,
+          "mass": 1,
+          "H": 90
+        },
+        {
+          "mode": "honhop",
+          "mol": "C2H4",
+          "n": 0.2,
+          "pct": 25,
+          "mass": 1,
+          "H": 90
+        },
+        {
+          "mode": "dot",
+          "mol": "C2H4",
+          "n": 0.1,
+          "pct": 25,
+          "mass": 1,
+          "H": 90
+        },
+        {
+          "mode": "trunghop",
+          "mol": "C2H4",
+          "n": 0.1,
+          "pct": 25,
+          "mass": 1,
+          "H": 90
+        },
+        {
+          "mode": "brom",
+          "mol": "C3H6",
+          "n": 0.1,
+          "pct": 25,
+          "mass": 1,
+          "H": 90
+        }
+      ]
+    },
+    {
+      "slug": "nguon-nhien-lieu",
+      "topic": "hydrocarbon",
+      "nav": "Nguồn nhiên liệu",
+      "title": "Nguồn nhiên liệu",
+      "summary": "Đốt khí methane, khí gas (butane) hay than để đun nước: tính nhiệt lượng tỏa ra, lượng nhiên liệu cần dùng theo hiệu suất và lượng khí carbon dioxide thải vào không khí.",
+      "rule": {
+        "term": "Nhiệt lượng tỏa ra",
+        "text": "$Q = n \\times Q_\\text{1 mol}$"
+      },
+      "exercises": [
+        {
+          "mode": "nhiet",
+          "fuel": "CH4",
+          "m": 32,
+          "water": 2,
+          "t1": 25,
+          "t2": 100,
+          "H": 60
+        },
+        {
+          "mode": "nhiet",
+          "fuel": "C",
+          "m": 1200,
+          "water": 2,
+          "t1": 25,
+          "t2": 100,
+          "H": 60
+        },
+        {
+          "mode": "dunnuoc",
+          "fuel": "CH4",
+          "m": 32,
+          "water": 2,
+          "t1": 25,
+          "t2": 100,
+          "H": 60
+        },
+        {
+          "mode": "dunnuoc",
+          "fuel": "C4H10",
+          "m": 32,
+          "water": 5,
+          "t1": 20,
+          "t2": 100,
+          "H": 80
+        },
+        {
+          "mode": "co2",
+          "fuel": "C4H10",
+          "m": 580,
+          "water": 2,
+          "t1": 25,
+          "t2": 100,
+          "H": 60
+        }
+      ]
+    },
+    {
+      "slug": "ethylic-alcohol",
+      "topic": "ruou-axit",
+      "nav": "Ethylic alcohol",
+      "title": "Ethylic alcohol",
+      "summary": "Ethylic alcohol cháy với ngọn lửa xanh, tác dụng với sodium giải phóng hydrogen, được điều chế bằng cách lên men glucose. Tính độ cồn, lượng chất tham gia và sản phẩm.",
+      "rule": {
+        "term": "Độ cồn",
+        "text": "$V_\\text{rượu} \\times 100 \\chia V_\\text{dung dịch}$"
+      },
+      "exercises": [
+        {
+          "mode": "dot",
+          "n": 0.2,
+          "Vdd": 500,
+          "deg": 40,
+          "H": 80
+        },
+        {
+          "mode": "na",
+          "n": 0.1,
+          "Vdd": 500,
+          "deg": 40,
+          "H": 80
+        },
+        {
+          "mode": "docon",
+          "n": 0.1,
+          "Vdd": 500,
+          "deg": 40,
+          "H": 80
+        },
+        {
+          "mode": "docon",
+          "n": 0.1,
+          "Vdd": 330,
+          "deg": 5,
+          "H": 80
+        },
+        {
+          "mode": "lenmen",
+          "n": 1,
+          "Vdd": 500,
+          "deg": 40,
+          "H": 80
+        }
+      ]
+    },
+    {
+      "slug": "acetic-acid",
+      "topic": "ruou-axit",
+      "nav": "Acetic acid",
+      "title": "Acetic acid",
+      "summary": "Acetic acid (có trong giấm ăn) tác dụng với base, kim loại, muối carbonate và với ethylic alcohol tạo ester. Tính lượng chất theo phương trình và hiệu suất.",
+      "rule": {
+        "term": "Ester hóa",
+        "text": "$\\mathrm{CH_3COOH} + \\mathrm{C_2H_5OH} \\rightleftharpoons \\mathrm{CH_3COOC_2H_5} + \\mathrm{H_2O}$"
+      },
+      "exercises": [
+        {
+          "mode": "base",
+          "n": 0.1,
+          "metal": "Zn",
+          "H": 60
+        },
+        {
+          "mode": "kimloai",
+          "n": 0.2,
+          "metal": "Zn",
+          "H": 60
+        },
+        {
+          "mode": "carbonate",
+          "n": 0.5,
+          "metal": "Zn",
+          "H": 60
+        },
+        {
+          "mode": "ester",
+          "n": 0.2,
+          "metal": "Zn",
+          "H": 60
+        },
+        {
+          "mode": "kimloai",
+          "n": 0.3,
+          "metal": "Mg",
+          "H": 60
+        }
+      ]
+    },
+    {
+      "slug": "lipid",
+      "topic": "hop-chat-thien-nhien",
+      "nav": "Lipid",
+      "title": "Lipid",
+      "summary": "Chất béo là ester của glycerol và acid béo. Đun chất béo với dung dịch kiềm (phản ứng xà phòng hóa) thu được xà phòng và glycerol. Tính lượng xà phòng, áp dụng bảo toàn khối lượng.",
+      "rule": {
+        "term": "Xà phòng hóa",
+        "text": "chất béo + kiềm → muối của acid béo (xà phòng) + glycerol"
+      },
+      "exercises": [
+        {
+          "mode": "xaphong",
+          "fat": "stearin",
+          "n": 0.02,
+          "H": 100
+        },
+        {
+          "mode": "xaphong",
+          "fat": "palmitin",
+          "n": 0.01,
+          "H": 100
+        },
+        {
+          "mode": "xaphong",
+          "fat": "olein",
+          "n": 0.05,
+          "H": 100
+        },
+        {
+          "mode": "xaphong",
+          "fat": "stearin",
+          "n": 0.1,
+          "H": 80
+        },
+        {
+          "mode": "baotoan",
+          "fat": "stearin",
+          "n": 0.1,
+          "H": 100
+        }
+      ]
+    },
+    {
+      "slug": "glucose-saccharose",
+      "topic": "hop-chat-thien-nhien",
+      "nav": "Glucose, saccharose",
+      "title": "Glucose và saccharose",
+      "summary": "Glucose tham gia phản ứng tráng bạc, lên men tạo ethylic alcohol; saccharose thủy phân tạo glucose và fructose; cây xanh tạo glucose nhờ quang hợp.",
+      "rule": {
+        "term": "Glucose",
+        "text": "$\\mathrm{C_6H_{12}O_6}$, có trong quả chín, mật ong"
+      },
+      "exercises": [
+        {
+          "mode": "trangbac",
+          "n": 0.1,
+          "H": 100
+        },
+        {
+          "mode": "trangbac",
+          "n": 0.2,
+          "H": 75
+        },
+        {
+          "mode": "thuyphan",
+          "n": 0.1,
+          "H": 100
+        },
+        {
+          "mode": "quanghop",
+          "n": 0.5,
+          "H": 100
+        },
+        {
+          "mode": "lenmen",
+          "n": 2,
+          "H": 90
+        }
+      ]
+    },
+    {
+      "slug": "tinh-bot-cellulose",
+      "topic": "hop-chat-thien-nhien",
+      "nav": "Tinh bột, cellulose",
+      "title": "Tinh bột và cellulose",
+      "summary": "Thủy phân tinh bột, cellulose tạo glucose; sản xuất ethylic alcohol từ gạo, ngô, sắn; cây xanh tạo tinh bột từ carbon dioxide và nước. Tính theo hàm lượng và hiệu suất.",
+      "rule": {
+        "term": "Thủy phân",
+        "text": "$(\\mathrm{C_6H_{10}O_5})_n + n\\mathrm{H_2O} \\rightarrow n\\mathrm{C_6H_{12}O_6}$"
+      },
+      "exercises": [
+        {
+          "mode": "thuyphan",
+          "raw": "tinhbot",
+          "mRaw": 1,
+          "pct": 100,
+          "H": 80,
+          "unit": "tấn",
+          "n": 0.1
+        },
+        {
+          "mode": "thuyphan",
+          "raw": "munca",
+          "mRaw": 32.4,
+          "pct": 50,
+          "H": 70,
+          "unit": "kg",
+          "n": 0.1
+        },
+        {
+          "mode": "ruou",
+          "raw": "gao",
+          "mRaw": 1,
+          "pct": 81,
+          "H": 75,
+          "unit": "tấn",
+          "n": 0.1
+        },
+        {
+          "mode": "quanghop",
+          "raw": "tinhbot",
+          "mRaw": 1,
+          "pct": 100,
+          "H": 80,
+          "unit": "tấn",
+          "n": 0.1
+        },
+        {
+          "mode": "ruou",
+          "raw": "ngo",
+          "mRaw": 10,
+          "pct": 65,
+          "H": 80,
+          "unit": "kg",
+          "n": 0.1
+        }
+      ]
+    },
+    {
+      "slug": "protein",
+      "topic": "hop-chat-thien-nhien",
+      "nav": "Protein",
+      "title": "Protein",
+      "summary": "Protein tạo bởi các amino acid. Tính phần trăm nitrogen trong amino acid, khối lượng amino acid khi thủy phân peptide, và lượng thực phẩm cần ăn để đủ protein mỗi ngày.",
+      "rule": {
+        "term": "Thủy phân protein",
+        "text": "protein + nước → hỗn hợp amino acid"
+      },
+      "exercises": [
+        {
+          "mode": "phantram",
+          "amino": "gly",
+          "peptide": "glygly",
+          "n": 0.1,
+          "body": 45,
+          "need": 1.2,
+          "food": "thitbo"
+        },
+        {
+          "mode": "phantram",
+          "amino": "ala",
+          "peptide": "glygly",
+          "n": 0.1,
+          "body": 45,
+          "need": 1.2,
+          "food": "thitbo"
+        },
+        {
+          "mode": "thuyphan",
+          "amino": "gly",
+          "peptide": "glygly",
+          "n": 0.1,
+          "body": 45,
+          "need": 1.2,
+          "food": "thitbo"
+        },
+        {
+          "mode": "thuyphan",
+          "amino": "gly",
+          "peptide": "glyglygly",
+          "n": 0.1,
+          "body": 45,
+          "need": 1.2,
+          "food": "thitbo"
+        },
+        {
+          "mode": "nhucau",
+          "amino": "gly",
+          "peptide": "glygly",
+          "n": 0.1,
+          "body": 45,
+          "need": 1.2,
+          "food": "ca"
+        }
+      ]
+    },
+    {
+      "slug": "polymer",
+      "topic": "hop-chat-thien-nhien",
+      "nav": "Polymer",
+      "title": "Polymer",
+      "summary": "Nhiều phân tử monomer nối với nhau thành polymer: PE, PVC, polystyrene. Tính hệ số polymer hóa, khối lượng polymer theo hiệu suất và phần trăm chlorine trong PVC.",
+      "rule": {
+        "term": "Hệ số polymer hóa",
+        "text": "$n = M_\\text{polymer} \\chia M_\\text{mắt xích}$"
+      },
+      "exercises": [
+        {
+          "mode": "heso",
+          "poly": "PE",
+          "deg": 1000,
+          "mRaw": 1,
+          "H": 90
+        },
+        {
+          "mode": "heso",
+          "poly": "PVC",
+          "deg": 2000,
+          "mRaw": 1,
+          "H": 90
+        },
+        {
+          "mode": "trunghop",
+          "poly": "PVC",
+          "deg": 1000,
+          "mRaw": 1,
+          "H": 90
+        },
+        {
+          "mode": "phantram",
+          "poly": "PVC",
+          "deg": 1000,
+          "mRaw": 1,
+          "H": 90
+        },
+        {
+          "mode": "trunghop",
+          "poly": "PS",
+          "deg": 1000,
+          "mRaw": 5.2,
+          "H": 80
+        }
+      ]
+    },
+    {
+      "slug": "vo-trai-dat",
+      "topic": "vo-trai-dat",
+      "nav": "Vỏ Trái Đất",
+      "title": "Sơ lược về hóa học vỏ Trái Đất",
+      "summary": "Oxygen và silicon chiếm phần lớn vỏ Trái Đất; kim loại nằm trong các khoáng vật, quặng. Tính phần trăm kim loại trong khoáng vật và khối lượng kim loại có trong quặng.",
+      "rule": {
+        "term": "% kim loại trong khoáng vật",
+        "text": "$x \\times M_\\text{kim loại} \\times 100 \\chia M_\\text{khoáng vật}$"
+      },
+      "exercises": [
+        {
+          "mode": "phantram",
+          "mineral": "hematite",
+          "mRaw": 10,
+          "pct": 80
+        },
+        {
+          "mode": "phantram",
+          "mineral": "magnetite",
+          "mRaw": 10,
+          "pct": 80
+        },
+        {
+          "mode": "phantram",
+          "mineral": "bauxite",
+          "mRaw": 10,
+          "pct": 80
+        },
+        {
+          "mode": "quang",
+          "mineral": "magnetite",
+          "mRaw": 10,
+          "pct": 80
+        },
+        {
+          "mode": "quang",
+          "mineral": "bauxite",
+          "mRaw": 5,
+          "pct": 60
+        }
+      ]
+    },
+    {
+      "slug": "da-voi-silicate",
+      "topic": "vo-trai-dat",
+      "nav": "Đá vôi, silicate",
+      "title": "Khai thác đá vôi. Công nghiệp silicate",
+      "summary": "Nung đá vôi trong lò nung vôi tạo vôi sống và khí carbon dioxide, tôi vôi tạo vôi tôi; nấu thủy tinh từ cát, soda và đá vôi. Tính khối lượng sản phẩm theo hàm lượng và hiệu suất.",
+      "rule": {
+        "term": "Nung vôi",
+        "text": "$\\mathrm{CaCO_3} \\xrightarrow{t^\\circ} \\mathrm{CaO} + \\mathrm{CO_2}$"
+      },
+      "exercises": [
+        {
+          "mode": "nungvoi",
+          "mRaw": 1,
+          "pct": 90,
+          "H": 100
+        },
+        {
+          "mode": "nungvoi",
+          "mRaw": 10,
+          "pct": 80,
+          "H": 85
+        },
+        {
+          "mode": "toivoi",
+          "mRaw": 5.6,
+          "pct": 100,
+          "H": 100
+        },
+        {
+          "mode": "thuytinh",
+          "mRaw": 1.5,
+          "pct": 80,
+          "H": 100
+        },
+        {
+          "mode": "nungvoi",
+          "mRaw": 2,
+          "pct": 95,
+          "H": 90
+        }
+      ]
+    },
+    {
+      "slug": "nhien-lieu-hoa-thach",
+      "topic": "vo-trai-dat",
+      "nav": "Chu trình carbon",
+      "title": "Nhiên liệu hóa thạch. Chu trình carbon và sự ấm lên toàn cầu",
+      "summary": "Đốt xăng, than thải carbon dioxide vào khí quyển; cây xanh và đại dương hấp thụ lại một phần. Tính lượng CO₂ thải ra và số cây xanh cần trồng để bù lại.",
+      "rule": {
+        "term": "Ấm lên toàn cầu",
+        "text": "khí nhà kính (CO₂, CH₄…) tăng làm nhiệt độ Trái Đất tăng"
+      },
+      "exercises": [
+        {
+          "mode": "xang",
+          "km": 100,
+          "cons": 2,
+          "coal": 1,
+          "pctC": 80,
+          "co2": 1100,
+          "absorb": 22
+        },
+        {
+          "mode": "xang",
+          "km": 1500,
+          "cons": 2,
+          "coal": 1,
+          "pctC": 80,
+          "co2": 1100,
+          "absorb": 22
+        },
+        {
+          "mode": "than",
+          "km": 100,
+          "cons": 2,
+          "coal": 1,
+          "pctC": 80,
+          "co2": 1100,
+          "absorb": 22
+        },
+        {
+          "mode": "cay",
+          "km": 100,
+          "cons": 2,
+          "coal": 1,
+          "pctC": 80,
+          "co2": 1100,
+          "absorb": 22
+        },
+        {
+          "mode": "than",
+          "km": 100,
+          "cons": 2,
+          "coal": 100,
+          "pctC": 90,
+          "co2": 1100,
+          "absorb": 22
+        }
+      ]
+    }
+  ]
+}

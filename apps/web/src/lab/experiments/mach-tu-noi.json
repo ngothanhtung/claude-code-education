@@ -1,0 +1,175 @@
+{
+  "schemaVersion": 1,
+  "id": "mach-tu-noi",
+  "title": "Nối tiếp và song song",
+  "description": "Có một nguồn điện 12 V, một khóa K, hai điện trở và một ampe kế chưa nối dây. Hãy mắc hai điện trở nối tiếp rồi song song, so sánh số chỉ của ampe kế trong hai cách mắc.",
+  "model": { "id": "physics.circuit", "version": "1.0.0" },
+  "components": [
+    { "id": "N1", "type": "battery", "position": [400, 100] },
+    { "id": "K1", "type": "switch", "position": [160, 220] },
+    { "id": "A1", "type": "ammeter", "position": [340, 220] },
+    { "id": "R1", "type": "resistor", "parameters": { "R": 10 }, "position": [520, 220] },
+    { "id": "R2", "type": "resistor", "parameters": { "R": 20 }, "position": [520, 340] }
+  ],
+  "palette": ["battery", "switch", "resistor", "lamp", "ammeter", "voltmeter"],
+  "procedure": [
+    {
+      "title": "Mắc nối tiếp",
+      "text": "Khóa K₁ để mở. Nối nguồn, khóa, ampe kế, R₁ và R₂ thành một mạch kín duy nhất.",
+      "hint": "Đi một vòng từ cực dương của nguồn qua khóa, ampe kế, R₁, R₂ rồi về cực âm: mỗi đầu nối chỉ có một dây.",
+      "goals": [
+        {
+          "label": "Khóa K₁ mở trong khi nối dây",
+          "parameters": {
+            "K1.closed": 0
+          }
+        },
+        {
+          "label": "R₁ nối tiếp với R₂",
+          "relation": "series",
+          "of": [
+            "R1",
+            "R2"
+          ]
+        },
+        {
+          "label": "Khóa K₁ và ampe kế A₁ nằm trên mạch chính, nối tiếp với nguồn",
+          "relation": "series",
+          "of": [
+            "N1",
+            "K1",
+            "A1"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Đo cường độ khi nối tiếp",
+      "text": "Đóng khóa K₁ rồi đọc ampe kế.",
+      "hint": "Bấm vào khóa K₁ để đóng mạch. Số chỉ hiện trên mặt ampe kế.",
+      "goals": [
+        {
+          "label": "Khóa K₁ đóng",
+          "parameters": {
+            "K1.closed": 1
+          }
+        },
+        {
+          "label": "R₁ nối tiếp với R₂",
+          "relation": "series",
+          "of": [
+            "R1",
+            "R2"
+          ]
+        },
+        {
+          "label": "Khóa K₁ và ampe kế A₁ nằm trên mạch chính, nối tiếp với nguồn",
+          "relation": "series",
+          "of": [
+            "N1",
+            "K1",
+            "A1"
+          ]
+        },
+        {
+          "label": "Giữ nguồn 12 V (điện trở trong 0), R₁ = 10 Ω, R₂ = 20 Ω",
+          "parameters": {
+            "N1.U": 12,
+            "N1.r": 0,
+            "R1.R": 10,
+            "R2.R": 20
+          }
+        }
+      ],
+      "question": {
+        "prompt": "Số chỉ của ampe kế",
+        "unit": "A",
+        "read": "A1.I"
+      }
+    },
+    {
+      "title": "Mắc song song",
+      "text": "Mở khóa K₁. Mắc lại để R₁ và R₂ có chung hai điểm nối, ampe kế vẫn đo dòng điện của mạch chính.",
+      "hint": "Bỏ dây giữa R₁ và R₂. Nối hai đầu trái với nhau, hai đầu phải với nhau, rồi đưa đầu phải về cực âm của nguồn.",
+      "goals": [
+        {
+          "label": "Khóa K₁ mở trong khi nối dây",
+          "parameters": {
+            "K1.closed": 0
+          }
+        },
+        {
+          "label": "R₁ song song với R₂",
+          "relation": "parallel",
+          "of": [
+            "R1",
+            "R2"
+          ]
+        },
+        {
+          "label": "Khóa K₁ và ampe kế A₁ nằm trên mạch chính, nối tiếp với nguồn",
+          "relation": "series",
+          "of": [
+            "N1",
+            "K1",
+            "A1"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Đo cường độ khi song song",
+      "text": "Đóng khóa K₁ rồi đọc ampe kế.",
+      "hint": "Ampe kế phải nằm trước chỗ mạch rẽ nhánh thì mới đo được cường độ của cả mạch.",
+      "goals": [
+        {
+          "label": "Khóa K₁ đóng",
+          "parameters": {
+            "K1.closed": 1
+          }
+        },
+        {
+          "label": "R₁ song song với R₂",
+          "relation": "parallel",
+          "of": [
+            "R1",
+            "R2"
+          ]
+        },
+        {
+          "label": "Khóa K₁ và ampe kế A₁ nằm trên mạch chính, nối tiếp với nguồn",
+          "relation": "series",
+          "of": [
+            "N1",
+            "K1",
+            "A1"
+          ]
+        },
+        {
+          "label": "Giữ nguồn 12 V (điện trở trong 0), R₁ = 10 Ω, R₂ = 20 Ω",
+          "parameters": {
+            "N1.U": 12,
+            "N1.r": 0,
+            "R1.R": 10,
+            "R2.R": 20
+          }
+        }
+      ],
+      "question": {
+        "prompt": "Số chỉ của ampe kế",
+        "unit": "A",
+        "read": "A1.I"
+      }
+    },
+    {
+      "title": "So sánh hai cách mắc",
+      "text": "Dùng hai số đã đọc ở bước 2 và bước 4.",
+      "hint": "Lấy cường độ khi mắc song song chia cho cường độ khi mắc nối tiếp.",
+      "question": {
+        "prompt": "Cường độ khi song song gấp mấy lần khi nối tiếp?",
+        "unit": "lần",
+        "value": 4.5
+      }
+    }
+  ]
+}

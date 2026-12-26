@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "id": "roi-co-luc-can",
+  "title": "Rơi có lực cản",
+  "description": "Cùng mô hình vật rơi nhưng có lực cản: tốc độ tiến tới một giới hạn, cơ năng giảm dần. Kéo hệ số cản ngay khi vật đang rơi.",
+  "model": { "id": "physics.falling-body", "version": "1.0.0" },
+  "parameters": { "h0": { "value": 100 }, "k": { "value": 0.1 } },
+  "controls": ["h0", "m", "k"],
+  "outputs": ["t", "h", "v", "W"]
+}

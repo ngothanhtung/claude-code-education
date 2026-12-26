@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "id": "dien-tro-song-song",
+  "title": "Hai điện trở song song",
+  "description": "Mô hình giải trực tiếp: không có thời gian, kết quả đổi ngay theo thông số.",
+  "model": { "id": "physics.resistors-parallel", "version": "1.0.0" },
+  "parameters": { "U": { "value": 12 } },
+  "controls": ["U", "R1", "R2"],
+  "outputs": ["R", "I", "I1", "I2", "P"]
+}
