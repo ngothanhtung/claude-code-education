@@ -47,8 +47,8 @@ export default function NguocChieuLesson() {
     drawNguoc(p, { S, vA, vB, lead, valid, t, met: sim.done, metAt: sim.doneAt, answerT });
 
   const SNum = <Num tone="t">{S} km</Num>;
-  const ANum = <Num tone="a">{vA} km/giờ</Num>;
-  const BNum = <Num tone="b">{vB} km/giờ</Num>;
+  const ANum = <Num tone="a">{vA} km/h</Num>;
+  const BNum = <Num tone="b">{vB} km/h</Num>;
   const problem =
     mode === 'lead' ? (
       <>
@@ -95,7 +95,7 @@ export default function NguocChieuLesson() {
     solution = (
       <>
         <Step>Tổng vận tốc của hai ô tô là:</Step>
-        <Calc tex={`${vA} + ${vB} = ${B(show, N(sum))}${U('km/giờ')}`} />
+        <Calc tex={`${vA} + ${vB} = ${B(show, N(sum))}${U('km/h')}`} />
         <Step>Thời gian để hai ô tô gặp nhau là:</Step>
         <Calc tex={`${S} \\chiaTH ${sum} ${eqT} ${B(show, N(answerT))}${U('giờ')}`} />
         <MinutesLine hours={answerT} show={show} />
@@ -119,7 +119,7 @@ export default function NguocChieuLesson() {
         <Step>Quãng đường còn lại là:</Step>
         <Calc tex={`${S} - ${B(show, N(d0))} = ${B(show, N(rem))}${U('km')}`} />
         <Step>Tổng vận tốc của hai ô tô là:</Step>
-        <Calc tex={`${vA} + ${vB} = ${B(show, N(sum))}${U('km/giờ')}`} />
+        <Calc tex={`${vA} + ${vB} = ${B(show, N(sum))}${U('km/h')}`} />
         <Step>Thời gian từ lúc ô tô xanh đi đến lúc gặp nhau là:</Step>
         <Calc tex={`${B(show, N(rem))} \\chiaTH ${B(show, N(sum))} ${eqT} ${B(show, N(answerT))}${U('giờ')}`} />
         <MinutesLine hours={answerT} show={show} />
@@ -160,9 +160,9 @@ export default function NguocChieuLesson() {
           <RangeField id="sS" label="Quãng đường AB" tone="t" min={50} max={300} step={10}
             value={S} display={`${S} km`} onChange={(v) => edit({ S: v })} />
           <RangeField id="sA" label="Vận tốc ô tô đỏ" tone="a" min={10} max={120} step={5}
-            value={vA} display={`${vA} km/giờ`} onChange={(v) => edit({ vA: v })} />
+            value={vA} display={`${vA} km/h`} onChange={(v) => edit({ vA: v })} />
           <RangeField id="sB" label="Vận tốc ô tô xanh" tone="b" min={10} max={120} step={5}
-            value={vB} display={`${vB} km/giờ`} onChange={(v) => edit({ vB: v })} />
+            value={vB} display={`${vB} km/h`} onChange={(v) => edit({ vB: v })} />
           <RangeField id="sD" label="Ô tô đỏ đi trước" tone="t" min={0.5} max={3} step={0.5}
             value={d} display={hm(d)} onChange={(v) => edit({ d: v })} hidden={mode !== 'lead'} />
         </>

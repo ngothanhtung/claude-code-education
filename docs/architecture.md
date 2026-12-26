@@ -207,4 +207,4 @@ Cảnh 3D chỉ vẽ lại khi có thay đổi. Havok chưa được dùng: linh
 
 - **Python Scientific Service.** Chưa cần: các mô hình phổ thông chạy được trong trình duyệt. Xem lại khi có mô hình đòi Cantera hoặc SciPy.
 - **Redis, S3.** Thêm khi bước 5–6 có nhu cầu cụ thể.
-- **44 bài học hiện có.** Giữ nguyên. Khi một mô hình đã kiểm định trùng nội dung bài, bài đó có thể chuyển sang dùng Core.
+- **63 bài học hiện có.** Giữ nguyên. Khi một mô hình đã kiểm định trùng nội dung bài, bài đó có thể chuyển sang dùng Core.

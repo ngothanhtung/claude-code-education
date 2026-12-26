@@ -2,7 +2,7 @@
 
 import type { ReactNode } from 'react';
 import type { Simulation } from '@/hooks/useSimulation';
-import { trailOf, type LessonSlug, lessonHref } from '@/lib/lessons';
+import { trailOf, type LessonSlug, lessonHref, sgkOf } from '@/lib/lessons';
 import { getLessonTheory } from '@/lib/lesson-theory';
 import FormulaDialog from './FormulaDialog';
 import ToolToggle from './ToolToggle';
@@ -48,8 +48,9 @@ type LessonLayoutProps = LessonBaseProps & LessonVisual;
 /** Khung chung của mọi bài: tiêu đề + đề bài + canvas + số liệu + điều chỉnh | vở bài giải + cần nhớ */
 export default function LessonLayout(props: LessonLayoutProps) {
   const { slug, sim, exercises: ex } = props;
-  const { lesson, topic, subject } = trailOf(slug);
+  const { lesson, topic, subject, grade } = trailOf(slug);
   const theory = getLessonTheory(slug);
+  const sgk = sgkOf(slug);
 
   return (
     <>
@@ -58,6 +59,7 @@ export default function LessonLayout(props: LessonLayoutProps) {
 
       <header className="masthead">
         <div>
+          {sgk && <span className="sgk-ref">{sgk.startsWith('Bài') ? `SGK ${subject.title} ${grade.no}: ${sgk}` : `${sgk}, không có trong mục lục SGK`}</span>}
           <h1>{lesson.title}</h1>
           {theory && <LessonTabs slug={slug} current="simulation" />}
         </div>

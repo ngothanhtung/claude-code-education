@@ -61,10 +61,10 @@ function drawDiagram(p: p5, s: CungScene, px: number, noseMoto: number, noseCar:
   p.textStyle(p.BOLD);
   p.fill(COL.bText);
   p.textAlign(p.LEFT, p.CENTER);
-  p.text(`Xe máy ${s.v1} km/giờ →`, X0, 318);
+  p.text(`Xe máy ${s.v1} km/h →`, X0, 318);
   p.fill(COL.aText);
   p.textAlign(p.RIGHT, p.CENTER);
-  p.text(`Ô tô ${s.v2} km/giờ →`, X1, 318);
+  p.text(`Ô tô ${s.v2} km/h →`, X1, 318);
 
   // thanh quãng đường đã đi: xe máy (trên) tính từ chỗ xuất phát, ô tô (dưới) từ A
   const yMoto = 350;

@@ -1,13 +1,22 @@
 import type { ReactNode } from 'react';
 import {
-  CarIcon, CylinderIcon, FuelIcon, GaugeIcon, HammerIcon, LightbulbIcon, MountainIcon, RulerIcon, WheatIcon, WineIcon, ZapIcon,
+  BoxIcon, CalculatorIcon, CarIcon, ChartPieIcon, CylinderIcon, DecimalsArrowRightIcon, FuelIcon, GaugeIcon, HammerIcon, LandPlotIcon,
+  LightbulbIcon, MountainIcon, PackageOpenIcon, PercentIcon, PizzaIcon, ShapesIcon, WheatIcon, WineIcon, ZapIcon,
 } from 'lucide-react';
 import type { TopicId } from '@/lib/lessons';
 
 /** Icon (lucide) cho từng chủ đề, dùng ở thẻ chủ đề */
 export const TOPIC_ICON: Record<TopicId, ReactNode> = {
+  'on-tap-bo-sung': <PizzaIcon />,
+  'so-thap-phan': <DecimalsArrowRightIcon />,
+  'don-vi-dien-tich': <LandPlotIcon />,
+  'phep-tinh-so-thap-phan': <CalculatorIcon />,
+  'hinh-phang': <ShapesIcon />,
+  'ti-so': <PercentIcon />,
+  'the-tich': <BoxIcon />,
+  'dien-tich-the-tich-hinh-khoi': <PackageOpenIcon />,
   'chuyen-dong': <CarIcon />,
-  'do-luong': <RulerIcon />,
+  'thong-ke-xac-suat': <ChartPieIcon />,
   'hinh-khoi': <CylinderIcon />,
   'nang-luong-co-hoc': <GaugeIcon />,
   'quang-hoc': <LightbulbIcon />,

@@ -62,6 +62,9 @@ export function Tex({ src, display = false }: { src: string; display?: boolean }
 /** Công thức (sau khi đổi \chia của cấp 2) có gạch phân số không */
 export const hasFrac = (src: string) => fracify(src).includes('\\frac');
 
+/** Nối tên quy tắc với nội dung: " = " trước phép tính bằng lời ("quãng đường : thời gian"), ": " trước công thức hoặc câu văn */
+export const ruleSep = (text: string) => (!text.startsWith('$') && / [×:+−] /.test(text) ? ' = ' : ': ');
+
 /** Chữ có lẫn công thức: "Tổng vận tốc là $v_1 + v_2$".
  *  bigFrac: phân số cỡ đầy đủ (\displaystyle) – dùng trong vở, nơi dòng có phân số cao 2 ô */
 export function Rich({ text, bigFrac = false }: { text: string; bigFrac?: boolean }) {
@@ -72,7 +75,7 @@ export function Rich({ text, bigFrac = false }: { text: string; bigFrac?: boolea
         part.startsWith('$') && part.endsWith('$') && part.length > 1 ? (
           <Tex key={i} src={bigFrac && hasFrac(part.slice(1, -1)) ? `\\displaystyle ${part.slice(1, -1)}` : part.slice(1, -1)} />
         ) : (
-          <Fragment key={i}>{part}</Fragment>
+          <Fragment key={i}>{part.replace(/(\d) (?=\d{3}(?!\d))/g, '$1\u00a0')}</Fragment>
         ),
       )}
     </>

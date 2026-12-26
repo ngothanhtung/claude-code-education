@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 **SimBook** (Simulation Book; Vietnamese tagline "Vở mô phỏng") — product name used in page titles (`%s – SimBook`), the sidebar header and the home page. Don't rename the `vo-mo-phong:*` localStorage keys (saved calculator/periodic-table state would be lost).
 
-Interactive simulations for Vietnamese classrooms, organised Grade → Subject → Topic → Lesson: Grade 5 Math (Chuyển động, Đo lường), Grade 9 Math (Hình khối trong thực tiễn, 3D), Grade 9 Physics (Năng lượng cơ học, Quang học, Điện học) and Grade 9 Chemistry (Kim loại và phi kim, Hydrocarbon và nhiên liệu, Ethylic alcohol và acetic acid, Lipid – carbohydrate – protein – polymer, Tài nguyên từ vỏ Trái Đất) — the last two part of KHTN 9 (Kết nối tri thức), built for teachers to project in class. Next.js 16 (App Router) + TypeScript + p5.js 1.x (2D scenes) + three.js / React Three Fiber (3D scenes, Toán 9). UI text is Vietnamese.
+Interactive simulations for Vietnamese classrooms, organised Grade → Subject → Topic → Lesson: Grade 5 Math (27 lessons in 10 topics following SGK Toán 5 Kết nối tri thức, from ôn tập phân số to thống kê, xác suất), Grade 9 Math (Hình khối trong thực tiễn, 3D), Grade 9 Physics (Năng lượng cơ học, Quang học, Điện học) and Grade 9 Chemistry (Kim loại và phi kim, Hydrocarbon và nhiên liệu, Ethylic alcohol và acetic acid, Lipid – carbohydrate – protein – polymer, Tài nguyên từ vỏ Trái Đất) — the last two part of KHTN 9 (Kết nối tri thức), built for teachers to project in class. Next.js 16 (App Router) + TypeScript + p5.js 1.x (2D scenes) + three.js / React Three Fiber (3D scenes, Toán 9). UI text is Vietnamese.
 
 ## Monorepo
 
@@ -46,7 +46,7 @@ Spec and roadmap: `docs/architecture.md` (read it before changing contracts). Or
 - `packages/sim-physics`, `packages/sim-chemistry` (`chemistry.titration`): models only. One-off events during a run are `actions` (pure `apply`), called with `sim.act(id, values)` and replayed; continuous flows are `live` parameters. `initialize/step/observe` are pure, state is JSON, randomness only from `context.random`. Every parameter declares `role: 'initial' | 'live'`. Every model ships tests against an analytic solution or conservation law, and states its validity range in the doc comment. Changing results → bump `version`.
 - `apps/web/src/lab`: internal `/playground` (not in the menu) running JSON experiments from `lab/experiments/*.json`; `lab/circuit/` = self-wired circuit bench (`physics.circuit`): `useCircuit` holds state and actions, `CircuitBoard` (SVG) and `Circuit3D` + `scene.ts` (Babylon) only draw and map the pointer to 800×500 board coordinates (`layout.ts` routes wires so they never look connected when they are not); `views.ts` maps model id → p5 drawing and must not compute physics.
 - 3D: lessons use three.js; virtual labs use Babylon.js on their own routes (never both on one page, readings only from Core, interactions only through `AssemblyAction`s). Labs are listed in `lib/labs.ts` (sidebar footer link, breadcrumb, `/phong-thi-nghiem` index); routes `/phong-thi-nghiem/<lab>/<experiment slug = JSON id>`, one `[lab]/[experiment]` page → `lab/LabRunner.tsx` picks the bench by model; add an experiment to `lib/labs.ts` and `lab/catalog.ts`. Shared 3D base: `lab/scene/LabScene.ts` + `useLabScene.tsx` (subclass it for a new lab). Progress is saved by `LabStore` in `lab/storage.ts`: localStorage first (`simbook:lab:<id>:bench|steps|sent`), then `PUT` to the API; dropped when the JSON changes. Step-by-step tasks are the `procedure` array in the experiment JSON, graded by `checkStep(step, bench, answer)` in sim-core with `assemblyBench` or `simulationBench` (relations such as `series`/`parallel` come from the model) and shown by `lab/ProcedurePanel.tsx`. Import Babylon from deep paths (`@babylonjs/core/Meshes/mesh`), load the scene with `next/dynamic`, and add a bare `import '…'` for modules used only as types (e.g. `instancedMesh`), otherwise their side effects are dropped. Scenes render on demand and must respect `prefers-reduced-motion`.
-- The 44 lessons still use `useSimulation` + analytic formulas; they are not migrated.
+- The 63 lessons still use `useSimulation` + analytic formulas; they are not migrated.
 
 ## Lessons (routes)
 
@@ -54,16 +54,35 @@ Spec and roadmap: `docs/architecture.md` (read it before changing contracts). Or
 | --- | --- |
 | `/` | Grade picker: one card per lớp (level, subjects with their topics, lesson counts) linking to the class page |
 | `/lop/[class]` | Subjects of one grade (`/lop/9`): grade tabs, one card per subject listing its topics (→ topic pages) |
-| `/lop/[class]/[subject]` | One subject (`/lop/9/vat-ly`): topic chips, then `TopicMasonry`: one shadcn `Card` per topic (icon, title → topic page, intro, "N bài" badge, compact lesson rows, "Xem chủ đề" footer) in a CSS-columns masonry (1 / 2 from 1000px / 3 from 1700px) |
+| `/lop/[class]/[subject]` | One subject (`/lop/9/vat-ly`): numbered contents (`TopicIndex`, anchors to the sections), then `TopicSections`: one full-width section per topic, top to bottom in order (number from `topicNo(id)`: SGK chủ đề number for Toán 5, else 1, 2, 3…; title → topic page), one lesson per row (thumbnail left, number + title + rule text, arrow; the summary is only on the topic page). Don't go back to masonry columns: they scramble the order |
 | `/lop/[class]/[subject]/chu-de/[topic]` | One topic (`/lop/9/vat-ly/chu-de/quang-hoc`; the `chu-de` segment is needed because a topic and a lesson can share a name, e.g. `vo-trai-dat`): sibling-topic tabs + lesson cards. Mismatched grade/subject/topic → 404 |
 | `/lop/5/toan/van-toc-quang-duong-thoi-gian` | Bài 1 – one car; choose the unknown (v, s or t); diagram split into hour chunks |
 | `/lop/5/toan/gio-den-noi` | Bài 2 – departure/arrival time with a rest stop; analog clock + time line |
 | `/lop/5/toan/hai-xe-chuyen-dong-nguoc-chieu` | Bài 3 – toward each other (tổng vận tốc); modes: same start / red car leaves first |
 | `/lop/5/toan/hai-xe-chuyen-dong-cung-chieu` | Bài 4 – chase (hiệu vận tốc); modes: motorbike leaves first / same start with a gap |
-| `/lop/5/toan/doi-don-vi-do` | Đo lường – unit conversion table (length, mass, area, volume); comma slides 1/2/3 digits per unit column |
-| `/lop/5/toan/dien-tich-tam-giac-hinh-thang` | Đo lường – triangle / trapezoid area via cut-and-rotate animation |
-| `/lop/5/toan/hinh-tron` | Đo lường – circle circumference (rolling) and area (16 sectors rearranged); given r or d |
-| `/lop/5/toan/the-tich-hinh-hop` | Đo lường – cuboid / cube volume by stacking 1 cm³ cubes layer by layer |
+| `/lop/5/toan/phan-so-thap-phan` | Ôn tập và bổ sung (SGK Bài 4) – fraction → decimal fraction |
+| `/lop/5/toan/cong-tru-phan-so` | Ôn tập và bổ sung (Bài 6) – add / subtract fractions with different denominators |
+| `/lop/5/toan/hon-so` | Ôn tập và bổ sung (Bài 7) – mixed numbers |
+| `/lop/5/toan/khai-niem-so-thap-phan` | Số thập phân (Bài 10) – 100-square grids, place-value table, reading |
+| `/lop/5/toan/so-sanh-so-thap-phan` | Số thập phân (Bài 11) – compare decimals |
+| `/lop/5/toan/lam-tron-so-thap-phan` | Số thập phân (Bài 13) – rounding on a number line |
+| `/lop/5/toan/doi-don-vi-do` | Đơn vị đo diện tích (Bài 12, 15, 16) – unit table; the comma slides by the digits of each column (ha → m² is 4) |
+| `/lop/5/toan/cong-tru-so-thap-phan` | Phép tính (Bài 19, 20) – column addition / subtraction (`column.ts`) |
+| `/lop/5/toan/nhan-so-thap-phan` | Phép tính (Bài 21) – product as an area of 1 dm² squares |
+| `/lop/5/toan/chia-so-thap-phan` | Phép tính (Bài 22) – long division step by step (`divide.ts`) |
+| `/lop/5/toan/nhan-chia-10-100-1000` | Phép tính (Bài 23) – × or : 10; 100; 1000 / 0,1; 0,01; 0,001 |
+| `/lop/5/toan/dien-tich-tam-giac-hinh-thang` | Hình phẳng (Bài 25, 26) – triangle / trapezoid area via cut-and-rotate animation |
+| `/lop/5/toan/hinh-tron` | Hình phẳng (Bài 27) – circle circumference (rolling) and area (16 sectors rearranged); given r or d |
+| `/lop/5/toan/ti-so-phan-tram` | Tỉ số (Bài 36, 40) – ratio and percentage |
+| `/lop/5/toan/ti-le-ban-do` | Tỉ số (Bài 37) – map scale, both directions |
+| `/lop/5/toan/tim-hai-so-tong-hieu-ti` | Tỉ số (Bài 38, 39) – two numbers from sum / difference and ratio |
+| `/lop/5/toan/gia-tri-phan-tram` | Tỉ số (Bài 41) – p% of a number, discount |
+| `/lop/5/toan/don-vi-do-the-tich` | Thể tích (Bài 45–47) – m³, dm³, cm³ |
+| `/lop/5/toan/dien-tich-xung-quanh-toan-phan` | Hình khối (Bài 49–51) – 3D box / cube unfolding into its net (`Scene.tsx`) |
+| `/lop/5/toan/the-tich-hinh-hop` | Hình khối (Bài 52, 53) – cuboid / cube volume by stacking 1 cm³ cubes layer by layer |
+| `/lop/5/toan/so-do-thoi-gian` | Chuyển động (Bài 56–58) – operations with time |
+| `/lop/5/toan/bieu-do-hinh-quat-tron` | Thống kê (Bài 64) – pie chart |
+| `/lop/5/toan/ti-so-lan-lap-lai` | Xác suất (Bài 65) – repeated random trials (`experiment.ts`) |
 | `/lop/9/toan/hinh-tru` | Toán 9 – cylinder in 3D: lateral surface unrolls into a rectangle (2πr × h), total area, volume, or water height from V |
 | `/lop/9/toan/hinh-non` | Toán 9 – cone in 3D: right triangle sweeps the cone (l), lateral surface unrolls into a sector, total area, volume (3 cones fill 1 cylinder) |
 | `/lop/9/vat-ly/dong-nang` | Lý 9 – kinetic energy: object (ball, iron ball, motorbike, car) pushes a wooden block; find Wđ, v or m (vehicles in km/h with conversion) |
@@ -125,7 +144,7 @@ src/
     media.ts              refractive indices (nước/thủy tinh/kim cương), refractionAngle, criticalAngle
     format.ts             Vietnamese number/time formatting (fmt, fmtG, hm, clockStr, isExact, round2, niceLength…)
     calc.ts               scientific calculator engine: token list (one token per key, DEL removes "sin("), own recursive-descent parser (no eval), deg/rad, implicit ×, auto-close ')', Ans/M, ᴇ (×10ⁿ); show() formats VN-style (comma, 10 000, a × 10ⁿ outside 10⁻³…10¹⁰), toFraction() for S⇔D; CalcError 'Lỗi cú pháp'/'Lỗi toán'
-    tex.ts                LaTeX builders: N (1{,}2, 10\,000), NS, T (\text), U "(km/giờ)", u, UN (m² → \text{m}^2), B (blank), H, D (degrees), SCI (a × 10^n), eq, ap
+    tex.ts                LaTeX builders: N (1{,}2, 10\,000), NS, T (\text), U "(km/h)", u, UN (m² → \text{m}^2), B (blank), H, D (degrees), SCI (a × 10^n), eq, ap
     draw/                 p5 drawing helpers – pure functions taking the p5 instance `p`
       colors.ts           COL (mirrors CSS tokens – keep in sync); `COL.track` = bar/box background, `COL.inkLine` = faint line (--ink-line). No hex literals for these in sketches
       scene.ts            road background + drawPaper (grid paper), road ticks, badges, tags, brackets, labelBox, segments
@@ -150,7 +169,7 @@ src/
     Controls.tsx          Num, RangeField, DecimalField (comma decimals), Segmented (mode/rate radios), PlaybackControls (+ PlayLabels: build with `playLabels(start, resume?, again?)` — "Tạm dừng" is shared; presets DRIVE_LABELS Toán 5 chuyển động, LIGHT_LABELS quang học, REACT_LABELS "Cho phản ứng" Hóa học, START_LABELS "Bắt đầu"), Readout
     Tex.tsx               KaTeX renderer: <Tex src/> and <Rich text="chữ $công thức$"/>; macros \blank, \chiaTH (lớp 5 ":"), \chia (cấp 2: every render runs `fracify` from `lib/tex-frac.ts`, turning `a \times b \chia c` into `\frac{a \times b}{c}`: numerator = the whole product before \chia, denominator = one factor after it, outer parentheses dropped; `hasFrac(src)`)
     Notebook.tsx          Notebook, Rules, and solution-line primitives: Step (string with $…$), Calc (tex), Summary (Tóm tắt/Giải), ConvLine, MinutesLine, Answer
-    Catalog.tsx           shared catalog blocks: CatalogHead (title/intro), Tabs (grade or topic pills), LessonCards, TopicMasonry (subject page; uses ui/card + ui/badge), Arrow, TeacherTip
+    Catalog.tsx           shared catalog blocks: CatalogHead (title/intro), Tabs (grade or topic pills), LessonCards, TopicIndex + TopicSections (subject page), Arrow, TeacherTip
     Molecule3D.tsx        rotatable 3D molecules (3Dmol.js, BSD-3, dynamic import so only chemistry pages load it). Props: `files` (chips), `value` (follows the lesson selector, e.g. alkane → propane), `groups` (side-by-side comparison of 2–4 molecules, cameras linked with linkViewer). Ball-and-stick (double/triple bonds) or space-filling; element letters stuck to each sphere: depth-tested labels (`inFront: false`) re-placed on every render via `setViewChangeCallback` at atom + radius × view direction (inverse of the view quaternion), so they follow the atom when rotating and hide behind nearer atoms (H letters omitted above 30 atoms, no letters on big lattices); plus a CPK colour legend, a full-name label on hover and click-to-pin (touch boards); `.mol3d-hover` live text repeats the pointed element, auto-spin, +/−; zoom scales with atom count; mouse wheel scrolls the page. Transparent viewer background (`.mol3d-view` paints a soft radial gradient); colour legend only when ≥ 2 elements; optional `title` / `actions` slots replace the "Mô hình 3D" heading (the periodic-table 3D panel uses them for an element tile + close button, panel tinted with the element's family colour `fam-*`). Placed via LessonLayout `media` prop (below the readout); hide it when it would give away the answer (hop-chat-huu-co "tìm công thức")
     ChemSteps.tsx         Hóa học notebook solutions: StoichSolution (n = m : M or V : 24,79 → PTHH → ratio → H% on products → m, V, Đáp số) with computeStoich + stoichReadout(st, show, givenName, nameOf?) (Số mol + two Khối lượng/Thể tích cells); MassSolution (industrial tấn/kg proportion: % content → equation → "cứ … tạo ra …" → H%) with computeMass; options: cond, reversible, equation override, eqLabel, given/lead
     Calculator.tsx        floating "Máy tính" popup (SHIFT second functions, memory, history, keyboard input, draggable, persisted in localStorage); open state lives in `tools-context.tsx` (ToolsProvider in app/layout.tsx mounts both popups once, lazily via next/dynamic; `useTool(id)`, `TOOLS` labels/icons), LessonLayout shows the quick toggles when the subject has `calculator: true` (Vật lý 9, Hóa học 9) / `periodicTable: true`. Both floating toggles live in `.tool-dock` (bottom-right flex row) as icon-only round buttons `<ToolToggle tool="calculator" />` (lucide CalculatorIcon / Grid3x3Icon, name in a shadcn Tooltip + aria-label, "Đóng …" while open); the focused popup is raised above the other. Root class `.calculator` (not `.calc`, which is the notebook formula line). Its root has `data-own-keys` so useSimulation ignores Space/R typed into it
@@ -189,7 +208,9 @@ src/
 - p5 is pinned to **1.x** (`p5@^1.11`); 2.x changed shape/text APIs used throughout `lib/draw`.
 - Design: Vietnamese school notebook (vở ô li) + purple ink (mực tím). Red = car A / ô tô, teal = car B / xe máy; each has a draw color and a darker text color for contrast.
 - Giờ đến nơi: the distance slider snaps to multiples of v/4 so travel time is always a multiple of 15 minutes.
-- Đổi đơn vị: conversions are done on digit strings (`lessons/lop-5/toan/do-luong/doi-don-vi-do/units.ts`), never floats; numbers ≥ 5 integer digits are grouped with spaces (10 000) as in SGK.
+- **Toán 5 follows SGK (Kết nối tri thức):** topics are the SGK chủ đề; each lesson has `sgk: 'Bài …'` in `lessons.ts` (`sgkOf(slug)`, shown above the title; `'Mở rộng'` = not an SGK lesson, the two hai-xe lessons). Problems are our own, never copied from the book. Speed is `km/h`. Numbers are grouped from 4 digits (1 000) and decimals handled as strings with `lib/num5.ts` (`f5`, `N5`, `S5`, `FR`, `readDecimal`…). Canvas helpers: `lib/draw/primary.ts` (tape, pie, number line, brace…); thumbnails: `thumbs-toan-5.tsx`. Every lesson added since 12/2026 has 5 exercises in `exercises.ts`; the 8 oldest still use `useParams`.
+- Exercise params may be strings, numbers, booleans or number arrays (`exerciseParamsSchema` in `packages/types`); anything else breaks the API seed.
+- Đổi đơn vị: conversions are done on digit strings (`lessons/lop-5/toan/don-vi-dien-tich/doi-don-vi-do/units.ts`), never floats. Area units are km², ha, m², dm², cm², mm² (no dam², hm²).
 - Products with 3,14 are cleaned with `Math.round(x * 1e4) / 1e4` and shown with `fmt(x, 4)` so exact answers like 19,625 are not rounded away.
 - Physics solutions start with `<Summary given find />` (Tóm tắt → Giải), use g = 10 (P = 10 · m), "·" for multiplication in formulas, 𝒫 for power, and `fmtG` for numbers ≥ 10 000 (space-grouped).
 - Physics `sim.t` units: seconds (fall, cranes) or animation phases (optics: 0..2 or 0..3). Optics lessons use `LIGHT_LABELS` ("Chiếu tia sáng"…). Điện học: phases 0..2 (close switch, then graph/result), days (điện năng), or magnet phases 0..3 (in, hold, out); keep meter readings clear of the top caption (y ≈ 34), i.e. meters at y ≥ 100 with readings above.

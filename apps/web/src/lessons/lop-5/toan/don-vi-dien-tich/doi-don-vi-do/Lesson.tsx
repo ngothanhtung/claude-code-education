@@ -25,12 +25,11 @@ export default function DoiDonViLesson() {
   const { params, edit } = useParams<Params>({ kind: 'dientich', ...KINDS.dientich.preset });
   const info = KINDS[params.kind];
   const { value, from, to } = params;
-  const k = info.k;
 
   const placement = place(value, info, from, to);
   const steps = Math.abs(to - from);
   const valid = steps > 0 && placement.fits;
-  const shift = k * (to - from);
+  const shift = placement.b1 - placement.b0; // số chữ số dấu phẩy phải chuyển (âm: sang trái)
   const result = shiftDecimal(value, shift);
 
   const sim = useSimulation({ total: Math.max(steps, 1), enabled: valid, defaultDuration: 6, resetOn: params });
@@ -39,7 +38,7 @@ export default function DoiDonViLesson() {
   const show = sim.revealed;
   const fromU = info.units[from];
   const toU = info.units[to];
-  const F = powerOf10(steps * k);
+  const F = powerOf10(Math.abs(shift));
   const down = to > from; // từ đơn vị lớn sang đơn vị bé
 
   const draw = (p: p5) =>
@@ -80,10 +79,9 @@ export default function DoiDonViLesson() {
   );
 
   const rules = [
-    { term: `Hai đơn vị ${info.name} liền nhau`, text: `hơn kém nhau ${powerOf10(k)} lần` },
-    { key: 'down', term: 'Đổi từ đơn vị lớn sang đơn vị bé', text: 'nhân, dấu phẩy dời sang phải' },
-    { key: 'up', term: 'Đổi từ đơn vị bé sang đơn vị lớn', text: 'chia, dấu phẩy dời sang trái' },
-    ...(params.kind === 'dientich' ? [{ term: 'Héc-ta', text: '$1\\,\\text{ha} = 1\\,\\text{hm}^2 = 10\\,000\\,\\text{m}^2$' }] : []),
+    { term: `Đơn vị ${info.name}`, text: info.relations },
+    { key: 'down', term: 'Đổi từ đơn vị lớn sang đơn vị bé', text: 'nhân, dấu phẩy chuyển sang phải' },
+    { key: 'up', term: 'Đổi từ đơn vị bé sang đơn vị lớn', text: 'chia, dấu phẩy chuyển sang trái' },
     ...(params.kind === 'thetich' ? [{ term: 'Lít', text: '$1\\,\\text{dm}^3 = 1\\,\\text{lít}$' }] : []),
   ];
 

@@ -7,11 +7,11 @@ import { fmtG, hm } from './format';
 
 /** Số → TeX: 1.2 → "1{,}2"; 10000 → "10\,000"; -3 → "-3" */
 export function N(x: number, d = 2): string {
-  return fmtG(x, d).replace(/−/g, '-').replace(/,/g, '{,}').replace(/ /g, '\\,');
+  return fmtG(x, d).replace(/−/g, '-').replace(/,/g, '{,}').replace(/[ \u00a0]/g, '\\,');
 }
 
 /** Chuỗi số đã định dạng kiểu Việt Nam ("35 000,5") → TeX */
-export const NS = (s: string) => s.replace(/,/g, '{,}').replace(/ /g, '\\,');
+export const NS = (s: string) => s.replace(/,/g, '{,}').replace(/[ \u00a0]/g, '\\,');
 
 /** Đơn vị có số mũ: "m²" → \text{m}^2, "cm³" → \text{cm}^3, "kg" → \text{kg} */
 export function UN(unit: string): string {

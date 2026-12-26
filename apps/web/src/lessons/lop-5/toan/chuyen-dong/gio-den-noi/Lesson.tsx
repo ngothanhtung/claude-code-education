@@ -52,7 +52,7 @@ export default function GioDenLesson() {
   const problem = (
     <p>
       Một ô tô khởi hành từ A lúc <Num tone="t">{clockStr(dep)}</Num> và đi đến B với vận tốc{' '}
-      <Num tone="a">{V} km/giờ</Num>. Quãng đường AB dài <Num tone="t">{fmt(S)} km</Num>.
+      <Num tone="a">{V} km/h</Num>. Quãng đường AB dài <Num tone="t">{fmt(S)} km</Num>.
       {rest > 0 && (
         <>
           {' '}Dọc đường ô tô nghỉ <Num tone="t">{rest} phút</Num>.
@@ -99,7 +99,7 @@ export default function GioDenLesson() {
           <RangeField id="sS" label="Quãng đường AB" tone="t" min={20} max={240} step={1}
             value={S} display={`${fmt(S)} km`} onChange={(v) => edit({ S: v })} />
           <RangeField id="sV" label="Vận tốc ô tô" tone="a" min={20} max={88} step={4}
-            value={V} display={`${V} km/giờ`} onChange={(v) => edit({ V: v })} />
+            value={V} display={`${V} km/h`} onChange={(v) => edit({ V: v })} />
           <RangeField id="sRest" label="Thời gian nghỉ" tone="t" min={0} max={60} step={5}
             value={rest} display={rest > 0 ? `${rest} phút` : 'không nghỉ'} onChange={(v) => edit({ rest: v })} />
         </>

@@ -1,8 +1,10 @@
 import type { ReactElement } from 'react';
 import type { LessonSlug } from '@/lib/lessons';
+import { THUMBS_TOAN_5 } from './thumbs-toan-5';
 
 /** Hình thu nhỏ (sơ đồ đặc trưng của từng dạng bài) cho trang mục lục */
 export const LESSON_THUMBS: Record<LessonSlug, ReactElement> = {
+  ...THUMBS_TOAN_5,
   'van-toc-quang-duong-thoi-gian': (
       <svg className="thumb" viewBox="0 0 240 120" role="img" aria-label="Sơ đồ quãng đường AB chia thành từng giờ bằng nhau">
         <rect x="28" y="56" width="61" height="8" fill="#E0443F" />
@@ -524,7 +526,7 @@ export const LESSON_THUMBS: Record<LessonSlug, ReactElement> = {
         <rect x="56" y="42" width="88" height="38" rx="4" fill="#CFE6F7" />
         <g fill="#4F7BFF" opacity="0.85"><path d="M70 104 q6 -16 12 0 z" /><path d="M94 104 q6 -18 12 0 z" /><path d="M118 104 q6 -16 12 0 z" /></g>
         <rect x="44" y="104" width="112" height="10" rx="3" fill="#3A3F4B" />
-        <text x="200" y="56" fontFamily="Be Vietnam Pro, sans-serif" fontSize="12" fontWeight="700" fill="#3B2A8C" textAnchor="middle">Q = n × Q(1 mol)</text>
+        <text x="200" y="56" fontFamily="Be Vietnam Pro, sans-serif" fontSize="12" fontWeight="700" fill="#3B2A8C" textAnchor="middle">Q (kJ)</text>
         <text x="200" y="80" fontFamily="Be Vietnam Pro, sans-serif" fontSize="11" fontWeight="700" fill="#5A6482" textAnchor="middle">CH₄ · C₄H₁₀ · C</text>
       </svg>
   ),

@@ -60,10 +60,10 @@ function drawDiagram(p: p5, s: NguocScene, px: number, noseA: number, noseB: num
   p.textStyle(p.BOLD);
   p.fill(COL.aText);
   p.textAlign(p.LEFT, p.CENTER);
-  p.text(`${s.vA} km/giờ  →`, X0, 322);
+  p.text(`${s.vA} km/h  →`, X0, 322);
   p.fill(COL.bText);
   p.textAlign(p.RIGHT, p.CENTER);
-  p.text(`←  ${s.vB} km/giờ`, X1, 322);
+  p.text(`←  ${s.vB} km/h`, X1, 322);
   p.fill(COL.ink);
   p.textAlign(p.CENTER, p.CENTER);
   p.text(`AB = ${s.S} km`, (X0 + X1) / 2, 322);

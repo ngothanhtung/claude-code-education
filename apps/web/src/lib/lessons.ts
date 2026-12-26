@@ -18,7 +18,11 @@ export const GRADES = [
 export type GradeId = (typeof GRADES)[number]['id'];
 
 export const SUBJECTS = [
-  { id: 'toan-5', slug: 'toan', grade: 'lop-5', title: 'Toán', note: '', calculator: false, periodicTable: false },
+  {
+    id: 'toan-5', slug: 'toan', grade: 'lop-5', title: 'Toán',
+    note: 'Theo mục lục SGK Toán 5, bộ Kết nối tri thức với cuộc sống. Mỗi bài ghi số bài tương ứng trong sách. Chủ đề 6 và 12 là phần ôn tập, chưa có mô phỏng.',
+    calculator: false, periodicTable: false,
+  },
   { id: 'toan-9', slug: 'toan', grade: 'lop-9', title: 'Toán', note: '', calculator: true, periodicTable: false },
   {
     id: 'vat-ly-9', slug: 'vat-ly', grade: 'lop-9', title: 'Vật lý',
@@ -42,16 +46,64 @@ export type SubjectId = (typeof SUBJECTS)[number]['id'];
 
 export const TOPICS = [
   {
-    id: 'chuyen-dong',
+    id: 'on-tap-bo-sung',
     subject: 'toan-5',
-    title: 'Chuyển động',
-    intro: 'Đổi số liệu bằng thanh trượt, cho xe chạy rồi đối chiếu với bài giải bên dưới.',
+    title: 'Ôn tập và bổ sung',
+    intro: 'Chia hình thành các phần bằng nhau để hiểu phân số thập phân, quy đồng mẫu số và hỗn số.',
   },
   {
-    id: 'do-luong',
+    id: 'so-thap-phan',
     subject: 'toan-5',
-    title: 'Đo lường',
-    intro: 'Đổi số liệu, xem hình minh họa cắt ghép hoặc xếp hình rồi đối chiếu với bài giải bên dưới.',
+    title: 'Số thập phân',
+    intro: 'Tô lưới 100 ô, đặt số vào bảng hàng và tia số để đọc, viết, so sánh và làm tròn số thập phân.',
+  },
+  {
+    id: 'don-vi-dien-tich',
+    subject: 'toan-5',
+    title: 'Một số đơn vị đo diện tích',
+    intro: 'Dời dấu phẩy trong bảng đơn vị để đổi số đo, từ ki-lô-mét vuông, héc-ta đến mi-li-mét vuông.',
+  },
+  {
+    id: 'phep-tinh-so-thap-phan',
+    subject: 'toan-5',
+    title: 'Các phép tính với số thập phân',
+    intro: 'Đặt tính từng cột, đếm ô vuông, dời dấu phẩy rồi đối chiếu với bài giải bên dưới.',
+  },
+  {
+    id: 'hinh-phang',
+    subject: 'toan-5',
+    title: 'Một số hình phẳng. Chu vi và diện tích',
+    intro: 'Cắt, xoay, lăn và ghép hình để thấy công thức tính chu vi, diện tích từ đâu mà có.',
+  },
+  {
+    id: 'ti-so',
+    subject: 'toan-5',
+    title: 'Tỉ số và các bài toán liên quan',
+    intro: 'Vẽ sơ đồ đoạn thẳng, tô lưới phần trăm, đo trên bản đồ rồi đối chiếu với bài giải bên dưới.',
+  },
+  {
+    id: 'the-tich',
+    subject: 'toan-5',
+    title: 'Thể tích. Đơn vị đo thể tích',
+    intro: 'Đếm và xếp các hình lập phương để hiểu thể tích, xăng-ti-mét khối, đề-xi-mét khối và mét khối.',
+  },
+  {
+    id: 'dien-tich-the-tich-hinh-khoi',
+    subject: 'toan-5',
+    title: 'Diện tích và thể tích của một số hình khối',
+    intro: 'Mở hộp ra thành hình khai triển, xếp đầy hộp bằng các hình lập phương nhỏ để tính diện tích và thể tích.',
+  },
+  {
+    id: 'chuyen-dong',
+    subject: 'toan-5',
+    title: 'Số đo thời gian. Vận tốc, quãng đường, thời gian',
+    intro: 'Tính với số đo thời gian, cho xe chạy rồi đối chiếu với bài giải bên dưới.',
+  },
+  {
+    id: 'thong-ke-xac-suat',
+    subject: 'toan-5',
+    title: 'Một số yếu tố thống kê và xác suất',
+    intro: 'Đọc biểu đồ hình quạt tròn, làm thí nghiệm nhiều lần rồi ghi lại kết quả.',
   },
   {
     id: 'hinh-khoi',
@@ -112,10 +164,221 @@ export const TOPICS = [
 export type TopicId = (typeof TOPICS)[number]['id'];
 
 export const LESSONS = [
-  // ---------------- Chuyển động ----------------
+  // ---------------- Toán 5: theo mục lục SGK Kết nối tri thức (sgk = bài tương ứng trong sách) ----------------
+  {
+    slug: 'phan-so-thap-phan',
+    topic: 'on-tap-bo-sung',
+    sgk: 'Bài 4',
+    nav: 'Phân số thập phân',
+    title: 'Phân số thập phân',
+    summary:
+      'Kẻ thêm các đường chia đều một hình để đổi phân số thành phân số có mẫu số 10 hoặc 100 mà phần tô màu không đổi.',
+    rule: { term: 'Phân số thập phân', text: 'phân số có mẫu số là 10; 100; 1 000;…' },
+  },
+  {
+    slug: 'cong-tru-phan-so',
+    topic: 'on-tap-bo-sung',
+    sgk: 'Bài 6',
+    nav: 'Cộng, trừ phân số',
+    title: 'Cộng, trừ hai phân số khác mẫu số',
+    summary:
+      'Chia hai hình thành các ô bằng nhau để quy đồng mẫu số, rồi gộp vào hoặc bớt đi các ô đã tô màu.',
+    rule: { term: 'Cộng, trừ hai phân số khác mẫu số', text: 'quy đồng mẫu số, rồi cộng, trừ hai tử số' },
+  },
+  {
+    slug: 'hon-so',
+    topic: 'on-tap-bo-sung',
+    sgk: 'Bài 7',
+    nav: 'Hỗn số',
+    title: 'Hỗn số',
+    summary:
+      'Tô màu từng hình tròn cho đến hết để thấy hỗn số gồm phần nguyên và phần phân số, và viết phân số thập phân thành hỗn số.',
+    rule: { term: 'Hỗn số', text: 'phần nguyên và phần phân số (phần phân số bé hơn 1)' },
+  },
+  {
+    slug: 'khai-niem-so-thap-phan',
+    topic: 'so-thap-phan',
+    sgk: 'Bài 10',
+    nav: 'Số thập phân',
+    title: 'Khái niệm số thập phân',
+    summary:
+      'Tô từng cột, từng ô của hình vuông chia 100 phần để thấy giá trị của chữ số ở hàng phần mười, phần trăm, phần nghìn.',
+    rule: { term: 'Số thập phân', text: 'phần nguyên và phần thập phân, phân cách bằng dấu phẩy' },
+  },
+  {
+    slug: 'so-sanh-so-thap-phan',
+    topic: 'so-thap-phan',
+    sgk: 'Bài 11',
+    nav: 'So sánh',
+    title: 'So sánh các số thập phân',
+    summary:
+      'Đặt hai số thẳng cột rồi so sánh lần lượt từ hàng cao đến hàng thấp, sau đó kiểm tra lại trên tia số.',
+    rule: { term: 'So sánh', text: 'phần nguyên trước, rồi lần lượt hàng phần mười, phần trăm,…' },
+  },
+  {
+    slug: 'lam-tron-so-thap-phan',
+    topic: 'so-thap-phan',
+    sgk: 'Bài 13',
+    nav: 'Làm tròn',
+    title: 'Làm tròn số thập phân',
+    summary:
+      'Xem số nằm gần mốc nào hơn trên tia số để làm tròn đến số tự nhiên gần nhất, đến hàng phần mười hoặc hàng phần trăm.',
+    rule: { term: 'Làm tròn', text: 'chữ số bên phải hàng làm tròn bé hơn 5 thì làm tròn xuống, còn lại làm tròn lên' },
+  },
+  {
+    slug: 'doi-don-vi-do',
+    topic: 'don-vi-dien-tich',
+    sgk: 'Bài 12, 15, 16',
+    nav: 'Đổi đơn vị',
+    title: 'Đổi đơn vị đo',
+    summary:
+      'Đổi số đo độ dài, khối lượng, diện tích, thể tích bằng bảng đơn vị. Dấu phẩy chuyển qua từng cột, mỗi cột có số chữ số đúng bằng quan hệ giữa hai đơn vị.',
+    rule: { term: 'Đơn vị đo diện tích', text: '$1\\,\\text{km}^2 = 100\\,\\text{ha}$; $1\\,\\text{ha} = 10\\,000\\,\\text{m}^2$' },
+  },
+  {
+    slug: 'cong-tru-so-thap-phan',
+    topic: 'phep-tinh-so-thap-phan',
+    sgk: 'Bài 19, 20',
+    nav: 'Cộng, trừ',
+    title: 'Phép cộng, phép trừ số thập phân',
+    summary:
+      'Đặt tính thẳng cột dấu phẩy, tính từng cột từ phải sang trái và xem chữ số nhớ được chuyển sang cột bên cạnh.',
+    rule: { term: 'Đặt tính', text: 'các chữ số cùng hàng thẳng cột, dấu phẩy thẳng cột dấu phẩy' },
+  },
+  {
+    slug: 'nhan-so-thap-phan',
+    topic: 'phep-tinh-so-thap-phan',
+    sgk: 'Bài 21',
+    nav: 'Nhân',
+    title: 'Phép nhân số thập phân',
+    summary:
+      'Đếm ô vuông 1 dm² trong hình chữ nhật có cạnh là số thập phân để thấy vì sao phải tách chữ số ở phần thập phân của tích.',
+    rule: { term: 'Số chữ số ở phần thập phân của tích', text: 'tổng số chữ số ở phần thập phân của hai thừa số' },
+  },
+  {
+    slug: 'chia-so-thap-phan',
+    topic: 'phep-tinh-so-thap-phan',
+    sgk: 'Bài 22',
+    nav: 'Chia',
+    title: 'Phép chia số thập phân',
+    summary:
+      'Đặt tính chia từng bước: lấy từng chữ số xuống, viết dấu phẩy vào thương đúng lúc, chuyển dấu phẩy khi số chia là số thập phân.',
+    rule: { term: 'Chia cho số thập phân', text: 'chuyển dấu phẩy ở hai số sang phải như nhau để số chia là số tự nhiên, rồi chia' },
+  },
+  {
+    slug: 'nhan-chia-10-100-1000',
+    topic: 'phep-tinh-so-thap-phan',
+    sgk: 'Bài 23',
+    nav: 'Nhân, chia với 10; 0,1',
+    title: 'Nhân, chia số thập phân với 10; 100; 1 000; … hoặc với 0,1; 0,01; 0,001; …',
+    summary:
+      'Dấu phẩy nhảy qua từng chữ số sang phải hoặc sang trái, tự thêm chữ số 0 khi thiếu.',
+    rule: { term: 'Nhân với 10; 100; 1 000', text: 'chuyển dấu phẩy sang bên phải một, hai, ba chữ số' },
+  },
+  {
+    slug: 'dien-tich-tam-giac-hinh-thang',
+    topic: 'hinh-phang',
+    sgk: 'Bài 25, 26',
+    nav: 'Tam giác, hình thang',
+    title: 'Diện tích hình tam giác, hình thang',
+    summary:
+      'Cắt và xoay các mảnh hình để thấy vì sao phải chia 2: tam giác ghép thành hình chữ nhật, hình thang ghép thành tam giác có đáy bằng tổng hai đáy.',
+    rule: { term: 'Diện tích hình thang', text: '(đáy lớn + đáy bé) × chiều cao : 2' },
+  },
+  {
+    slug: 'hinh-tron',
+    topic: 'hinh-phang',
+    sgk: 'Bài 27',
+    nav: 'Hình tròn',
+    title: 'Chu vi và diện tích hình tròn',
+    summary:
+      'Lăn hình tròn để trải chu vi ra thành đoạn thẳng dài hơn 3 lần đường kính. Cắt hình tròn thành 16 hình quạt rồi xếp lại thành gần một hình chữ nhật.',
+    rule: { term: 'Diện tích hình tròn', text: 'bán kính × bán kính × 3,14' },
+  },
+  {
+    slug: 'ti-so-phan-tram',
+    topic: 'ti-so',
+    sgk: 'Bài 36, 40',
+    nav: 'Tỉ số phần trăm',
+    title: 'Tỉ số. Tỉ số phần trăm',
+    summary:
+      'So sánh hai số bằng tỉ số, rồi tô lưới 100 ô để thấy tỉ số phần trăm của hai số.',
+    rule: { term: 'Tỉ số phần trăm của a và b', text: 'thương của a và b nhân nhẩm với 100, viết thêm kí hiệu %' },
+  },
+  {
+    slug: 'ti-le-ban-do',
+    topic: 'ti-so',
+    sgk: 'Bài 37',
+    nav: 'Tỉ lệ bản đồ',
+    title: 'Tỉ lệ bản đồ và ứng dụng',
+    summary:
+      'Đo từng xăng-ti-mét trên bản đồ, mỗi xăng-ti-mét ứng với một độ dài thật ngoài thực tế.',
+    rule: { term: 'Độ dài thật', text: 'độ dài trên bản đồ × số lần thu nhỏ' },
+  },
+  {
+    slug: 'tim-hai-so-tong-hieu-ti',
+    topic: 'ti-so',
+    sgk: 'Bài 38, 39',
+    nav: 'Tổng – tỉ, hiệu – tỉ',
+    title: 'Tìm hai số khi biết tổng (hiệu) và tỉ số của hai số đó',
+    summary:
+      'Vẽ sơ đồ đoạn thẳng gồm các phần bằng nhau, tìm giá trị một phần rồi tìm từng số.',
+    rule: { term: 'Tổng và tỉ số', text: 'tổng : tổng số phần bằng nhau × số phần của mỗi số' },
+  },
+  {
+    slug: 'gia-tri-phan-tram',
+    topic: 'ti-so',
+    sgk: 'Bài 41',
+    nav: 'Giá trị phần trăm',
+    title: 'Tìm giá trị phần trăm của một số',
+    summary:
+      'Chia một số thành 100 phần bằng nhau rồi lấy số phần cần tìm, áp dụng vào bài toán giảm giá.',
+    rule: { term: 'Tìm 30% của một số', text: 'số đó × 30 : 100' },
+  },
+  {
+    slug: 'don-vi-do-the-tich',
+    topic: 'the-tich',
+    sgk: 'Bài 45, 46, 47',
+    nav: 'cm³, dm³, m³',
+    title: 'Thể tích của một hình. Xăng-ti-mét khối, đề-xi-mét khối, mét khối',
+    summary:
+      'Đếm hình lập phương 1 cm³ để biết thể tích của một hình; xếp từng hàng, từng lớp để thấy 1 dm³ bằng 1 000 cm³.',
+    rule: { term: 'Đề-xi-mét khối', text: '$1\\,\\text{dm}^3 = 1\\,000\\,\\text{cm}^3$' },
+  },
+  {
+    slug: 'dien-tich-xung-quanh-toan-phan',
+    topic: 'dien-tich-the-tich-hinh-khoi',
+    sgk: 'Bài 49, 50, 51',
+    nav: 'Diện tích xung quanh',
+    title: 'Diện tích xung quanh, diện tích toàn phần của hình hộp chữ nhật, hình lập phương',
+    summary:
+      'Mở hộp 3D ra thành hình khai triển: bốn mặt bên ghép thành một hình chữ nhật dài bằng chu vi đáy.',
+    rule: { term: 'Diện tích xung quanh', text: 'chu vi mặt đáy × chiều cao' },
+  },
+  {
+    slug: 'the-tich-hinh-hop',
+    topic: 'dien-tich-the-tich-hinh-khoi',
+    sgk: 'Bài 52, 53',
+    nav: 'Thể tích',
+    title: 'Thể tích hình hộp chữ nhật, hình lập phương',
+    summary:
+      'Xếp từng hình lập phương 1 cm³ vào trong hộp, từng hàng, từng lớp, để thấy thể tích là chiều dài × chiều rộng × chiều cao.',
+    rule: { term: 'Thể tích hình hộp chữ nhật', text: 'chiều dài × chiều rộng × chiều cao' },
+  },
+  {
+    slug: 'so-do-thoi-gian',
+    topic: 'chuyen-dong',
+    sgk: 'Bài 56, 57, 58',
+    nav: 'Số đo thời gian',
+    title: 'Cộng, trừ, nhân, chia số đo thời gian',
+    summary:
+      'Đặt tính theo cột giờ và cột phút. Đủ 60 phút thì đổi thành 1 giờ, thiếu phút thì đổi 1 giờ thành 60 phút.',
+    rule: { term: 'Đổi đơn vị', text: '1 giờ = 60 phút, 1 phút = 60 giây' },
+  },
   {
     slug: 'van-toc-quang-duong-thoi-gian',
     topic: 'chuyen-dong',
+    sgk: 'Bài 59, 60',
     nav: 'Vận tốc',
     title: 'Vận tốc, quãng đường, thời gian',
     summary:
@@ -125,6 +388,7 @@ export const LESSONS = [
   {
     slug: 'gio-den-noi',
     topic: 'chuyen-dong',
+    sgk: 'Bài 57, 60',
     nav: 'Giờ đến nơi',
     title: 'Giờ khởi hành, giờ đến nơi',
     summary:
@@ -134,6 +398,7 @@ export const LESSONS = [
   {
     slug: 'hai-xe-chuyen-dong-nguoc-chieu',
     topic: 'chuyen-dong',
+    sgk: 'Mở rộng',
     nav: 'Ngược chiều',
     title: 'Hai xe chuyển động ngược chiều',
     summary:
@@ -143,49 +408,32 @@ export const LESSONS = [
   {
     slug: 'hai-xe-chuyen-dong-cung-chieu',
     topic: 'chuyen-dong',
+    sgk: 'Mở rộng',
     nav: 'Cùng chiều',
     title: 'Hai xe chuyển động cùng chiều',
     summary:
       'Ô tô đuổi theo xe máy: xe máy đi trước một khoảng thời gian, hoặc hai xe cùng xuất phát nhưng cách nhau một quãng. Sau bao lâu ô tô đuổi kịp, chỗ gặp cách A bao xa?',
     rule: { term: 'Thời gian đuổi kịp', text: 'khoảng cách : hiệu vận tốc' },
   },
-
-  // ---------------- Đo lường ----------------
   {
-    slug: 'doi-don-vi-do',
-    topic: 'do-luong',
-    nav: 'Đổi đơn vị',
-    title: 'Đổi đơn vị đo',
+    slug: 'bieu-do-hinh-quat-tron',
+    topic: 'thong-ke-xac-suat',
+    sgk: 'Bài 64',
+    nav: 'Biểu đồ quạt tròn',
+    title: 'Biểu đồ hình quạt tròn',
     summary:
-      'Đổi số đo độ dài, khối lượng, diện tích, thể tích bằng bảng đơn vị. Dấu phẩy dịch qua từng cột: mỗi đơn vị ứng với 1 chữ số (độ dài, khối lượng), 2 chữ số (diện tích) hay 3 chữ số (thể tích).',
-    rule: { term: 'Hai đơn vị diện tích liền nhau', text: 'hơn kém nhau 100 lần' },
+      'Đọc tỉ số phần trăm của từng phần trên biểu đồ rồi tính số học sinh ứng với mỗi phần.',
+    rule: { term: 'Cả hình tròn', text: '100%' },
   },
   {
-    slug: 'dien-tich-tam-giac-hinh-thang',
-    topic: 'do-luong',
-    nav: 'Tam giác, hình thang',
-    title: 'Diện tích hình tam giác, hình thang',
+    slug: 'ti-so-lan-lap-lai',
+    topic: 'thong-ke-xac-suat',
+    sgk: 'Bài 65',
+    nav: 'Số lần lặp lại',
+    title: 'Tỉ số của số lần lặp lại một sự kiện so với tổng số lần thực hiện',
     summary:
-      'Cắt và xoay các mảnh hình để thấy vì sao phải chia 2: tam giác ghép thành hình chữ nhật, hình thang ghép thành tam giác có đáy bằng tổng hai đáy.',
-    rule: { term: 'Diện tích hình thang', text: '(đáy lớn + đáy bé) × chiều cao : 2' },
-  },
-  {
-    slug: 'hinh-tron',
-    topic: 'do-luong',
-    nav: 'Hình tròn',
-    title: 'Chu vi và diện tích hình tròn',
-    summary:
-      'Lăn hình tròn để trải chu vi ra thành đoạn thẳng dài hơn 3 lần đường kính. Cắt hình tròn thành 16 hình quạt rồi xếp lại thành gần một hình chữ nhật.',
-    rule: { term: 'Diện tích hình tròn', text: 'bán kính × bán kính × 3,14' },
-  },
-  {
-    slug: 'the-tich-hinh-hop',
-    topic: 'do-luong',
-    nav: 'Thể tích',
-    title: 'Thể tích hình hộp chữ nhật, hình lập phương',
-    summary:
-      'Xếp từng hình lập phương 1 cm³ vào trong hộp, từng hàng, từng lớp, để thấy thể tích là chiều dài × chiều rộng × chiều cao.',
-    rule: { term: 'Thể tích hình hộp chữ nhật', text: 'chiều dài × chiều rộng × chiều cao' },
+      'Tung đồng xu hoặc lấy bóng nhiều lần, kiểm đếm bằng vạch rồi viết tỉ số mô tả số lần lặp lại của một khả năng.',
+    rule: { term: 'Tỉ số', text: 'số lần lặp lại của sự kiện : tổng số lần thực hiện' },
   },
 
   // ---------------- Toán 9: Hình khối trong thực tiễn ----------------
@@ -532,6 +780,7 @@ export const LESSONS = [
 ] as const satisfies readonly {
   slug: string;
   topic: TopicId;
+  sgk?: string;
   nav: string;
   title: string;
   summary: string;
@@ -545,6 +794,9 @@ export function getLesson(slug: LessonSlug) {
   if (!lesson) throw new Error(`Không tìm thấy bài: ${slug}`);
   return lesson;
 }
+
+/** Bài tương ứng trong SGK ("Bài 25, 26"), hoặc "Mở rộng" nếu không có trong mục lục sách; chỉ Toán 5 ghi mục này */
+export const sgkOf = (slug: LessonSlug) => (getLesson(slug) as { sgk?: string }).sgk;
 
 export function getTopic(id: TopicId) {
   const topic = TOPICS.find((t) => t.id === id);
@@ -566,6 +818,25 @@ export function getGrade(id: GradeId) {
 
 export const lessonsOf = (topic: TopicId) => LESSONS.filter((l) => l.topic === topic);
 export const topicsOf = (subject: SubjectId) => TOPICS.filter((t) => t.subject === subject);
+
+/** Số chủ đề trong SGK Toán 5 (chủ đề 6 và 12 là ôn tập, chưa có mô phỏng) */
+const SGK_TOPIC_NO: Partial<Record<TopicId, number>> = {
+  'on-tap-bo-sung': 1,
+  'so-thap-phan': 2,
+  'don-vi-dien-tich': 3,
+  'phep-tinh-so-thap-phan': 4,
+  'hinh-phang': 5,
+  'ti-so': 7,
+  'the-tich': 8,
+  'dien-tich-the-tich-hinh-khoi': 9,
+  'chuyen-dong': 10,
+  'thong-ke-xac-suat': 11,
+};
+
+/** Số thứ tự chủ đề trong môn: theo SGK nếu có, nếu không thì 1, 2, 3… */
+export const topicNo = (id: TopicId) =>
+  SGK_TOPIC_NO[id] ?? topicsOf(getTopic(id).subject).findIndex((t) => t.id === id) + 1;
+
 export const subjectsOf = (grade: GradeId) => SUBJECTS.filter((s) => s.grade === grade);
 
 /** Lớp, môn, chủ đề của một bài */

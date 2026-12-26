@@ -45,7 +45,7 @@ export function useExercises<P>(list: ExerciseList<P>, fix?: (p: P) => P): Exerc
 }
 
 /**
- * Số liệu của bài không có bộ bài tập soạn sẵn (Toán 5): một bộ mặc định, `edit(patch)` gộp phần thay đổi
+ * Số liệu của bài không có bộ bài tập soạn sẵn (8 bài Toán 5 đầu tiên): một bộ mặc định, `edit(patch)` gộp phần thay đổi
  * rồi chuẩn hóa bằng `fix`. Truyền `params` vào `useSimulation({ resetOn })` để mô phỏng tự về đầu.
  */
 export function useParams<P>(initial: P, fix?: (p: P) => P): { params: P; edit: (patch: Partial<P>) => void } {

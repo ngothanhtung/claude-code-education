@@ -19,6 +19,8 @@ const nextConfig: NextConfig = {
         moved(`/${slug}`, lessonHref(slug)),
         moved(`/${slug}/mo-phong`, simulationHref(slug)),
       ]),
+      // Chủ đề cũ của Toán 5, nay xếp theo mục lục SGK
+      moved('/lop/5/toan/chu-de/do-luong', '/lop/5/toan'),
       // Các bài đã tách
       moved('/dong-nang-the-nang-co-nang', lessonHref('co-nang')),
       moved('/cong-va-cong-suat', lessonHref('cong-suat')),

@@ -1,16 +1,20 @@
 import Link from 'next/link';
 import type { ReactNode } from 'react';
-import { TOPIC_ICON } from '@/components/topic-icons';
 import { LESSON_THUMBS } from '@/components/LessonThumbs';
-import { Rich } from '@/components/Tex';
-import { Badge } from '@/components/ui/badge';
-import { Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
-import { getTopic, lessonsOf, topicHref, type TopicId, lessonHref } from '@/lib/lessons';
+import { Rich, ruleSep } from '@/components/Tex';
+import { getTopic, lessonsOf, topicHref, type LessonSlug, type TopicId, lessonHref, sgkOf, topicNo } from '@/lib/lessons';
 import { getLessonTheory } from '@/lib/lesson-theory';
 
 /**
  * Khối dùng chung cho các trang mục lục: /lop/<số>, /lop/<số>/<môn>, /lop/<số>/<môn>/chu-de/<chủ đề>.
  */
+
+/** "SGK: Bài 25, 26" (môn bám mục lục sách) hoặc thứ tự trong chủ đề: "Bài 1" */
+function lessonNo(slug: LessonSlug, index: number) {
+  const sgk = sgkOf(slug);
+  if (!sgk) return `Bài ${index + 1}`;
+  return sgk.startsWith('Bài') ? `SGK: ${sgk}` : sgk;
+}
 
 export interface Tab {
   key: string;
@@ -52,12 +56,12 @@ export function LessonCards({ topic }: { topic: TopicId }) {
           <Link className="lesson-card" href={lessonHref(l.slug)}>
             {LESSON_THUMBS[l.slug]}
             <div>
-              <div className="lesson-no">Bài {i + 1}</div>
+              <div className="lesson-no">{lessonNo(l.slug, i)}</div>
               <h4 className="lesson-title">{l.title}</h4>
               <p>{l.summary}</p>
               <span className="lesson-rule">
                 <b>{l.rule.term}</b>
-                {l.rule.text.startsWith('$') ? ': ' : ' = '}
+                {ruleSep(l.rule.text)}
                 <Rich text={l.rule.text} />
               </span>
               <div className="lesson-open">
@@ -90,60 +94,75 @@ export function TeacherTip() {
   );
 }
 
-/**
- * Trang một môn: mỗi chủ đề là một Card (shadcn/ui) xếp kiểu masonry (cột CSS, thẻ cao thấp khác nhau theo số bài).
- * Thứ tự đọc: hết cột trái rồi sang cột phải.
- */
-export function TopicMasonry({ topics }: { topics: TopicId[] }) {
+/** Mục lục đầu trang môn: chủ đề đánh số, đọc hết cột trái rồi sang cột phải; bấm để cuộn tới chủ đề */
+export function TopicIndex({ topics }: { topics: TopicId[] }) {
   return (
-    <div className="topic-masonry">
+    <nav className="topic-index" aria-label="Mục lục chủ đề">
+      <ol>
+        {topics.map((id) => (
+          <li key={id}>
+            <a href={`#${id}`}>
+              <span className="topic-index-no">{topicNo(id)}</span>
+              <span className="topic-index-title">{getTopic(id).title}</span>
+              <span className="topic-index-count">{lessonsOf(id).length} bài</span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </nav>
+  );
+}
+
+/** Dòng ghi nhớ dưới tên bài: bỏ tên quy tắc khi tên bài đã nói rồi ("Hỗn số: …" dưới bài "Hỗn số") */
+function MiniRule({ title, term, text }: { title: string; term: string; text: string }) {
+  const sep = ruleSep(text);
+  if (sep === ': ' && title.toLowerCase().includes(term.toLowerCase())) {
+    return <Rich text={text.charAt(0).toUpperCase() + text.slice(1)} />;
+  }
+  return (
+    <>
+      <b>{term}</b>
+      {sep}
+      <Rich text={text} />
+    </>
+  );
+}
+
+/** Trang một môn: các chủ đề xếp từ trên xuống theo thứ tự, mỗi bài một dòng */
+export function TopicSections({ topics }: { topics: TopicId[] }) {
+  return (
+    <div className="topic-sections">
       {topics.map((id) => {
         const topic = getTopic(id);
         const lessons = lessonsOf(id);
         return (
-          <Card key={id} id={id} className="topic-card" aria-labelledby={`${id}-title`}>
-            <CardHeader className="topic-card-head">
-              <span className="topic-card-icon" aria-hidden="true">
-                {TOPIC_ICON[id]}
-              </span>
-              <CardTitle id={`${id}-title`} className="topic-card-title">
+          <section key={id} id={id} className="topic-section" aria-labelledby={`${id}-title`}>
+            <header className="topic-section-head">
+              <span className="topic-section-no" aria-hidden="true">{topicNo(id)}</span>
+              <h2 id={`${id}-title`}>
                 <Link href={topicHref(id)}>{topic.title}</Link>
-              </CardTitle>
-              <CardDescription className="topic-card-intro">{topic.intro}</CardDescription>
-              <CardAction className="topic-card-action">
-                <Badge variant="secondary" className="topic-card-count">
-                  {lessons.length} bài
-                </Badge>
-              </CardAction>
-            </CardHeader>
-            <CardContent className="topic-card-body">
-              <ol className="topic-card-lessons">
-                {lessons.map((l, i) => (
-                  <li key={l.slug}>
-                    <Link className="mini-lesson" href={lessonHref(l.slug)}>
-                      <span className="mini-thumb">{LESSON_THUMBS[l.slug]}</span>
-                      <span className="mini-text">
-                        <span className="lesson-no">Bài {i + 1}</span>
-                        <span className="mini-title">{l.title}</span>
-                        <span className="mini-summary">{l.summary}</span>
-                        <span className="mini-rule">
-                          <b>{l.rule.term}</b>
-                          {l.rule.text.startsWith('$') ? ': ' : ' = '}
-                          <Rich text={l.rule.text} />
-                        </span>
+              </h2>
+              <span className="topic-section-count">{lessons.length} bài</span>
+              <p>{topic.intro}</p>
+            </header>
+            <ol className="topic-section-lessons">
+              {lessons.map((l, i) => (
+                <li key={l.slug}>
+                  <Link className="mini-lesson" href={lessonHref(l.slug)}>
+                    <span className="mini-thumb">{LESSON_THUMBS[l.slug]}</span>
+                    <span className="mini-text">
+                      <span className="lesson-no">{lessonNo(l.slug, i)}</span>
+                      <span className="mini-title">{l.title}</span>
+                      <span className="mini-rule">
+                        <MiniRule title={l.title} term={l.rule.term} text={l.rule.text} />
                       </span>
-                    </Link>
-                  </li>
-                ))}
-              </ol>
-            </CardContent>
-            <CardFooter className="topic-card-foot">
-              <Link href={topicHref(id)}>
-                Xem chủ đề
-                <Arrow />
-              </Link>
-            </CardFooter>
-          </Card>
+                    </span>
+                    <Arrow />
+                  </Link>
+                </li>
+              ))}
+            </ol>
+          </section>
         );
       })}
     </div>

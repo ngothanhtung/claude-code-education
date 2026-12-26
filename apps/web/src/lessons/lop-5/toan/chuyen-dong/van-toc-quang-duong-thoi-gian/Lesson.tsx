@@ -45,7 +45,7 @@ export default function VanTocLesson() {
 
   const doneLabel =
     find === 'v'
-      ? `Vận tốc: ${isExact(V) ? '' : '≈ '}${fmt(V)} km/giờ`
+      ? `Vận tốc: ${isExact(V) ? '' : '≈ '}${fmt(V)} km/h`
       : find === 's'
         ? `Quãng đường AB: ${fmt(S)} km`
         : `Đến B sau ${hm(T)}`;
@@ -54,7 +54,7 @@ export default function VanTocLesson() {
     drawVanToc(p, { S, T, V, e, hideV, hideS, done: sim.done, doneAt: sim.doneAt, doneLabel });
 
   const SNum = <Num tone="t">{params.s} km</Num>;
-  const VNum = <Num tone="a">{params.v} km/giờ</Num>;
+  const VNum = <Num tone="a">{params.v} km/h</Num>;
   const TNum = <Num tone="t">{hm(params.t)}</Num>;
   const problem = (
     <p>
@@ -75,8 +75,8 @@ export default function VanTocLesson() {
       <>
         <ConvLine hours={params.t} />
         <Step>Vận tốc của ô tô là:</Step>
-        <Calc tex={`${params.s} \\chiaTH ${N(params.t)} ${show ? eq(isExact(V)) : '='} ${B(show, N(V))}${U('km/giờ')}`} />
-        <Answer show={show} items={[`$${ap(isExact(V))}${N(V)}${u('km/giờ')}$`]} />
+        <Calc tex={`${params.s} \\chiaTH ${N(params.t)} ${show ? eq(isExact(V)) : '='} ${B(show, N(V))}${U('km/h')}`} />
+        <Answer show={show} items={[`$${ap(isExact(V))}${N(V)}${u('km/h')}$`]} />
       </>
     );
   } else if (find === 's') {
@@ -114,7 +114,7 @@ export default function VanTocLesson() {
           tone: 'time',
         },
         { label: 'Quãng đường đã đi', value: `${fmt(V * e, 1)} km`, tone: 'a' },
-        { label: 'Vận tốc', value: hideV ? '? km/giờ' : `${fmt(V)} km/giờ`, tone: 'a' },
+        { label: 'Vận tốc', value: hideV ? '? km/h' : `${fmt(V)} km/h`, tone: 'a' },
         { label: 'Quãng đường AB', value: hideS ? '? km' : `${fmt(S, 1)} km` },
       ]}
       forms={formChoice({ legend: 'Cần tìm', options: FIND_OPTIONS, value: find, onChange: (f) => edit({ find: f }) })}
@@ -123,7 +123,7 @@ export default function VanTocLesson() {
           <RangeField id="sS" label="Quãng đường AB" tone="t" min={20} max={300} step={5}
             value={params.s} display={`${params.s} km`} onChange={(s) => edit({ s })} hidden={find === 's'} />
           <RangeField id="sV" label="Vận tốc ô tô" tone="a" min={10} max={120} step={5}
-            value={params.v} display={`${params.v} km/giờ`} onChange={(v) => edit({ v })} hidden={find === 'v'} />
+            value={params.v} display={`${params.v} km/h`} onChange={(v) => edit({ v })} hidden={find === 'v'} />
           <RangeField id="sT" label="Thời gian đi" tone="t" min={0.5} max={6} step={0.5}
             value={params.t} display={hm(params.t)} onChange={(t) => edit({ t })} hidden={find === 't'} />
         </>

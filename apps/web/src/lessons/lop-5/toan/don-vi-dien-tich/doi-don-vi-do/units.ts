@@ -11,8 +11,13 @@ export interface KindInfo {
   name: string;
   /** đơn vị từ lớn đến bé */
   units: readonly string[];
-  /** số chữ số ứng với mỗi đơn vị trong bảng (= số mũ của 10 giữa hai đơn vị liền nhau) */
-  k: 1 | 2 | 3;
+  /**
+   * Số chữ số (số ô) của mỗi đơn vị trong bảng. Trừ cột đầu, đó là số mũ của 10 giữa đơn vị đứng trước và đơn vị này:
+   * 1 km = 1 000 m → cột m có 3 ô; 1 ha = 10 000 m² → cột m² có 4 ô.
+   */
+  digits: readonly number[];
+  /** quan hệ giữa các đơn vị, in ở mục "Cần nhớ" (công thức) */
+  relations: string;
   /** đề mặc định khi chọn đại lượng này */
   preset: { value: string; from: number; to: number };
 }
@@ -21,32 +26,39 @@ export const KINDS: Record<Kind, KindInfo> = {
   dai: {
     label: 'Độ dài',
     name: 'độ dài',
-    units: ['km', 'hm', 'dam', 'm', 'dm', 'cm', 'mm'],
-    k: 1,
-    preset: { value: '2.5', from: 0, to: 3 },
+    units: ['km', 'm', 'dm', 'cm', 'mm'],
+    digits: [2, 3, 1, 1, 1],
+    relations: '$1\\,\\text{km} = 1\\,000\\,\\text{m}$; $1\\,\\text{m} = 10\\,\\text{dm} = 100\\,\\text{cm} = 1\\,000\\,\\text{mm}$',
+    preset: { value: '2.5', from: 0, to: 1 },
   },
   khoiluong: {
     label: 'Khối lượng',
     name: 'khối lượng',
-    units: ['tấn', 'tạ', 'yến', 'kg', 'hg', 'dag', 'g'],
-    k: 1,
+    units: ['tấn', 'tạ', 'yến', 'kg', 'g'],
+    digits: [2, 1, 1, 1, 3],
+    relations: '$1\\,\\text{tấn} = 10\\,\\text{tạ} = 100\\,\\text{yến} = 1\\,000\\,\\text{kg}$; $1\\,\\text{kg} = 1\\,000\\,\\text{g}$',
     preset: { value: '3.2', from: 0, to: 3 },
   },
   dientich: {
     label: 'Diện tích',
     name: 'diện tích',
-    units: ['km²', 'hm²', 'dam²', 'm²', 'dm²', 'cm²', 'mm²'],
-    k: 2,
-    preset: { value: '3.5', from: 3, to: 4 },
+    units: ['km²', 'ha', 'm²', 'dm²', 'cm²', 'mm²'],
+    digits: [2, 2, 4, 2, 2, 2],
+    relations: '$1\\,\\text{km}^2 = 100\\,\\text{ha}$; $1\\,\\text{ha} = 10\\,000\\,\\text{m}^2$; $1\\,\\text{m}^2 = 100\\,\\text{dm}^2$',
+    preset: { value: '3.5', from: 1, to: 2 },
   },
   thetich: {
     label: 'Thể tích',
     name: 'thể tích',
     units: ['m³', 'dm³', 'cm³'],
-    k: 3,
+    digits: [3, 3, 3],
+    relations: '$1\\,\\text{m}^3 = 1\\,000\\,\\text{dm}^3$; $1\\,\\text{dm}^3 = 1\\,000\\,\\text{cm}^3$',
     preset: { value: '1.25', from: 0, to: 1 },
   },
 };
+
+/** Ô đầu tiên bên phải đơn vị thứ u (vị trí dấu phẩy khi viết số đo theo đơn vị đó) */
+export const edgeOf = (kind: KindInfo, u: number) => kind.digits.slice(0, u + 1).reduce((a, b) => a + b, 0);
 
 /** Tách "3.5" thành phần nguyên và phần thập phân */
 export function splitDecimal(value: string) {
@@ -70,14 +82,14 @@ export function shiftDecimal(value: string, shift: number): string {
   return f ? `${i}.${f}` : i;
 }
 
-/** "35000.5" -> "35 000,5" (nhóm 3 chữ số khi phần nguyên từ 5 chữ số trở lên, như SGK) */
+/** "35000.5" -> "35 000,5" (nhóm 3 chữ số khi phần nguyên từ 4 chữ số trở lên, như SGK Toán 5) */
 export function viNumber(value: string): string {
   const { int, frac } = splitDecimal(value);
-  const grouped = int.length >= 5 ? int.replace(/\B(?=(\d{3})+(?!\d))/g, ' ') : int;
+  const grouped = int.length >= 4 ? int.replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0') : int;
   return frac ? `${grouped},${frac}` : grouped;
 }
 
-/** 10^n viết kiểu SGK: 100, 1000, 10 000… */
+/** 10^n viết kiểu SGK: 100, 1 000, 10 000… */
 export const powerOf10 = (n: number) => viNumber('1' + '0'.repeat(n));
 
 export interface Placement {
@@ -97,8 +109,8 @@ export interface Placement {
 /** Viết số vào bảng: chữ số hàng đơn vị nằm ở ô cuối cùng của đơn vị `from` */
 export function place(value: string, kind: KindInfo, from: number, to: number): Placement {
   const { int, frac } = splitDecimal(value);
-  const cells = kind.units.length * kind.k;
-  const ones = (from + 1) * kind.k - 1;
+  const cells = edgeOf(kind, kind.units.length - 1);
+  const ones = edgeOf(kind, from) - 1;
   const first = ones - int.length + 1;
   const last = ones + frac.length;
   return {
@@ -106,8 +118,8 @@ export function place(value: string, kind: KindInfo, from: number, to: number): 
     first,
     last,
     digits: int + frac,
-    b0: (from + 1) * kind.k,
-    b1: (to + 1) * kind.k,
+    b0: edgeOf(kind, from),
+    b1: edgeOf(kind, to),
     fits: first >= 0 && last <= cells - 1,
   };
 }

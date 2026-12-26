@@ -1,8 +1,8 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { CatalogHead, Tabs, TeacherTip, TopicMasonry } from '@/components/Catalog';
+import { CatalogHead, TeacherTip, TopicIndex, TopicSections } from '@/components/Catalog';
 import {
-  SUBJECTS, getGrade, gradeByNo, lessonsOf, subjectBySlug, topicHref, topicsOf,
+  SUBJECTS, getGrade, gradeByNo, subjectBySlug, topicsOf,
 } from '@/lib/lessons';
 
 type Props = { params: Promise<{ class: string; subject: string }> };
@@ -25,12 +25,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return { title: r ? `${r.subject.title} ${r.grade.no} – Các chủ đề` : 'Không tìm thấy môn' };
 }
 
-/** Một môn: các chủ đề dạng thẻ (shadcn Card) xếp masonry, mỗi thẻ liệt kê các bài */
+/** Một môn: mục lục đánh số, rồi từng chủ đề theo thứ tự với các bài bên trong */
 export default async function SubjectPage({ params }: Props) {
   const r = await resolve(params);
   if (!r) notFound();
   const { grade, subject } = r;
-  const topics = topicsOf(subject.id);
+  const topics = topicsOf(subject.id).map((t) => t.id);
 
   return (
     <main className="sheet">
@@ -38,11 +38,10 @@ export default async function SubjectPage({ params }: Props) {
         title={`${subject.title} ${grade.no}`}
         intro={subject.note || 'Chọn một chủ đề hoặc mở ngay một bài bên dưới.'}
       >
-        <Tabs label="Các chủ đề" variant="topic"
-          items={topics.map((t) => ({ key: t.id, label: `${t.title} (${lessonsOf(t.id).length})`, href: topicHref(t.id) }))} />
+        <TopicIndex topics={topics} />
       </CatalogHead>
 
-      <TopicMasonry topics={topics.map((t) => t.id)} />
+      <TopicSections topics={topics} />
 
       <TeacherTip />
     </main>

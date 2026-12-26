@@ -53,8 +53,8 @@ export default function CungChieuLesson() {
       t, met: sim.done, metAt: sim.doneAt,
     });
 
-  const V1 = <Num tone="b">{v1} km/giờ</Num>;
-  const V2 = <Num tone="a">{v2} km/giờ</Num>;
+  const V1 = <Num tone="b">{v1} km/h</Num>;
+  const V2 = <Num tone="a">{v2} km/h</Num>;
   const problem =
     mode === 'gap' ? (
       <>
@@ -105,7 +105,7 @@ export default function CungChieuLesson() {
           </>
         )}
         <Step>Hiệu vận tốc của hai xe là:</Step>
-        <Calc tex={`${v2} - ${v1} = ${B(show, N(dv))}${U('km/giờ')}`} />
+        <Calc tex={`${v2} - ${v1} = ${B(show, N(dv))}${U('km/h')}`} />
         <Step>Thời gian ô tô đuổi kịp xe máy là:</Step>
         <Calc
           tex={`${B(show || mode === 'gap', N(headStart))} \\chiaTH ${B(show, N(dv))} ${eqT} ${B(show, N(catchTime))}${U('giờ')}`}
@@ -126,7 +126,7 @@ export default function CungChieuLesson() {
       notice={
         valid
           ? null
-          : `Vận tốc ô tô (${v2} km/giờ) không lớn hơn vận tốc xe máy (${v1} km/giờ) nên ô tô không bao giờ đuổi kịp. Hãy tăng vận tốc ô tô hoặc giảm vận tốc xe máy.`
+          : `Vận tốc ô tô (${v2} km/h) không lớn hơn vận tốc xe máy (${v1} km/h) nên ô tô không bao giờ đuổi kịp. Hãy tăng vận tốc ô tô hoặc giảm vận tốc xe máy.`
       }
       draw={draw}
       canvasLabel="Hình mô phỏng: xe máy đi trước, ô tô đuổi theo cùng chiều. Bên dưới là sơ đồ đoạn thẳng."
@@ -145,13 +145,13 @@ export default function CungChieuLesson() {
       fields={
         <>
           <RangeField id="sV1" label="Vận tốc xe máy" tone="b" min={20} max={60} step={5}
-            value={v1} display={`${v1} km/giờ`} onChange={(v) => edit({ v1: v })} />
+            value={v1} display={`${v1} km/h`} onChange={(v) => edit({ v1: v })} />
           <RangeField id="sT0" label="Xe máy đi trước" tone="t" min={0.5} max={5} step={0.5}
             value={t0} display={hm(t0)} onChange={(v) => edit({ t0: v })} hidden={mode !== 'late'} />
           <RangeField id="sG" label="Quãng đường AB" tone="t" min={10} max={150} step={2}
             value={g} display={`${g} km`} onChange={(v) => edit({ g: v })} hidden={mode !== 'gap'} />
           <RangeField id="sV2" label="Vận tốc ô tô" tone="a" min={30} max={120} step={5}
-            value={v2} display={`${v2} km/giờ`} onChange={(v) => edit({ v2: v })} />
+            value={v2} display={`${v2} km/h`} onChange={(v) => edit({ v2: v })} />
         </>
       }
       solution={solution}

@@ -1,7 +1,8 @@
 import type p5 from 'p5';
 import { COL } from '@/lib/draw/colors';
+import { lerp } from '@/lib/draw/geometry';
 import { W, drawPaper } from '@/lib/draw/scene';
-import { powerOf10, viNumber, type KindInfo, type Placement } from './units';
+import { edgeOf, powerOf10, viNumber, type KindInfo, type Placement } from './units';
 
 const ARC_Y = 128; // đường cung "×10 / ×100…" giữa các đơn vị
 const HEAD_Y = 150; // hàng tên đơn vị
@@ -32,13 +33,18 @@ export function drawUnits(p: p5, s: UnitScene) {
   const cx = (c: number) => x0 + c * cw; // mép trái của ô c
   const dir = Math.sign(s.to - s.from);
   const steps = Math.abs(s.to - s.from);
-  const bt = pl.b0 + dir * kind.k * s.t; // vị trí dấu phẩy hiện tại (theo ô)
+  const edge = (u: number) => edgeOf(kind, u); // ranh giới bên phải của đơn vị u
+  const left = (u: number) => edge(u) - kind.digits[u];
+  // vị trí dấu phẩy hiện tại (theo ô): đi hết một cột đơn vị trong một nhịp
+  const hopNow = Math.min(Math.floor(s.t), Math.max(steps - 1, 0));
+  const uNow = s.from + dir * hopNow;
+  const bt = steps === 0 ? pl.b0 : lerp(edge(uNow), edge(uNow + dir), s.t - hopNow);
 
   // --- Cung "×10 / ×100 / ×1000" giữa hai đơn vị liền nhau ---
-  const factor = `×${powerOf10(kind.k)}`;
   for (let u = 0; u < n - 1; u++) {
-    const a = cx(u * kind.k + kind.k / 2);
-    const b = cx((u + 1) * kind.k + kind.k / 2);
+    const a = cx((left(u) + edge(u)) / 2);
+    const b = cx((left(u + 1) + edge(u + 1)) / 2);
+    const ratio = powerOf10(kind.digits[u + 1]);
     // đoạn này đã được dấu phẩy đi qua?
     const lo = Math.min(s.from, s.to);
     const hi = Math.max(s.from, s.to);
@@ -53,16 +59,16 @@ export function drawUnits(p: p5, s: UnitScene) {
     p.noStroke();
     p.fill(passed ? COL.ink : active ? COL.aText : COL.muted);
     p.textAlign(p.CENTER, p.BOTTOM);
-    p.textSize(kind.k === 1 && n === 7 ? 13 : 12);
+    p.textSize(13);
     p.textStyle(passed || active ? p.BOLD : p.NORMAL);
-    p.text(dir < 0 && inPath ? `:${powerOf10(kind.k)}` : factor, (a + b) / 2, ARC_Y - 12);
+    p.text(dir < 0 && inPath ? `:${ratio}` : `×${ratio}`, (a + b) / 2, ARC_Y - 12);
   }
   p.textStyle(p.NORMAL);
 
   // --- Hàng tên đơn vị ---
   for (let u = 0; u < n; u++) {
-    const x = cx(u * kind.k);
-    const w = kind.k * cw;
+    const x = cx(left(u));
+    const w = kind.digits[u] * cw;
     let bg = '#F4F6FB';
     if (s.valid && u === s.from) bg = '#FBE1E0';
     if (s.valid && u === s.to) bg = '#D6F1ED';
@@ -73,7 +79,7 @@ export function drawUnits(p: p5, s: UnitScene) {
     p.noStroke();
     p.fill(u === s.from ? COL.aText : u === s.to ? COL.bText : COL.text);
     p.textAlign(p.CENTER, p.CENTER);
-    p.textSize(n === 7 && kind.k === 2 ? 15 : 17);
+    p.textSize(17);
     p.textStyle(p.BOLD);
     p.text(kind.units[u], x + w / 2, HEAD_Y + HEAD_H / 2);
   }
@@ -83,8 +89,9 @@ export function drawUnits(p: p5, s: UnitScene) {
   p.stroke('#B9C4DA');
   p.strokeWeight(1.5);
   p.rect(cx(0), ROW_Y, N * cw, ROW_H);
+  const edges = new Set(kind.units.map((_, u) => edge(u)));
   for (let c = 1; c < N; c++) {
-    const unitEdge = c % kind.k === 0;
+    const unitEdge = edges.has(c);
     p.stroke(unitEdge ? '#B9C4DA' : '#E1E7F2');
     p.strokeWeight(unitEdge ? 1.5 : 1);
     p.line(cx(c), ROW_Y, cx(c), ROW_Y + ROW_H);
@@ -160,14 +167,15 @@ export function drawUnits(p: p5, s: UnitScene) {
     p.textSize(16);
     p.textStyle(p.NORMAL);
     p.fill(COL.muted);
+    const total = Math.abs(pl.b1 - pl.b0);
     const side = dir > 0 ? 'phải' : 'trái';
     p.text(
-      `Dời dấu phẩy sang ${side} ${steps} cột đơn vị, mỗi cột ${kind.k} chữ số: tất cả ${steps * kind.k} chữ số`,
+      `Chuyển dấu phẩy sang ${side} ${total} chữ số`,
       W / 2, 398,
     );
     p.text(
-      dir > 0 ? `Từ đơn vị lớn sang đơn vị bé: nhân với ${powerOf10(steps * kind.k)}` :
-        `Từ đơn vị bé sang đơn vị lớn: chia cho ${powerOf10(steps * kind.k)}`,
+      dir > 0 ? `Từ đơn vị lớn sang đơn vị bé: nhân với ${powerOf10(total)}` :
+        `Từ đơn vị bé sang đơn vị lớn: chia cho ${powerOf10(total)}`,
       W / 2, 426,
     );
   }

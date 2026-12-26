@@ -50,7 +50,7 @@ export function fmtG(n: number, d = 2): string {
   const s = fmt(n, d);
   const neg = s.startsWith('-');
   const [i, f] = s.replace('-', '').split(',');
-  const g = i.length >= 5 ? i.replace(/\B(?=(\d{3})+(?!\d))/g, ' ') : i;
+  const g = i.length >= 5 ? i.replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0') : i;
   return (neg ? '−' : '') + (f ? `${g},${f}` : g);
 }
 

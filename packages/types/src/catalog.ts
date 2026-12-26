@@ -12,7 +12,7 @@ export const ruleSchema = z.object({
 export type Rule = z.infer<typeof ruleSchema>;
 
 /** Bộ số liệu của một bài tập; mỗi bài học có cấu trúc riêng (type Params trong Lesson.tsx) */
-export const exerciseParamsSchema = z.record(z.string(), z.union([z.string(), z.number(), z.boolean()]));
+export const exerciseParamsSchema = z.record(z.string(), z.union([z.string(), z.number(), z.boolean(), z.array(z.number())]));
 export type ExerciseParams = z.infer<typeof exerciseParamsSchema>;
 
 /** File catalog.json do scripts/export-catalog.ts xuất từ web, seed của API đọc vào */

@@ -78,6 +78,15 @@ export function parseDecimal(raw: string, maxDigits = 9): string | null {
 export function DecimalField({ id, label, tone, value, onChange, hint, maxDigits = 9 }: DecimalFieldProps) {
   const [text, setText] = useState(value.replace('.', ','));
   const [invalid, setInvalid] = useState(false);
+  // Số liệu đổi từ bên ngoài (chọn bài tập khác): viết lại ô nhập; đang gõ thì giữ nguyên chữ của người dùng
+  const [seen, setSeen] = useState(value);
+  if (seen !== value) {
+    setSeen(value);
+    if (parseDecimal(text, maxDigits) !== value) {
+      setText(value.replace('.', ','));
+      setInvalid(false);
+    }
+  }
   return (
     <div className={`field field-${tone}`}>
       <div className="field-head">

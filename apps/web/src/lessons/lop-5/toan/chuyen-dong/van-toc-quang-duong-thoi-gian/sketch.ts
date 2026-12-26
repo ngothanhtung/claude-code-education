@@ -41,7 +41,7 @@ function drawDiagram(p: p5, s: VanTocScene, px: number, nose: number) {
   p.textStyle(p.BOLD);
   p.fill(COL.aText);
   p.textAlign(p.LEFT, p.CENTER);
-  p.text(`${s.hideV ? '?' : fmt(s.V)} km/giờ  →`, X0, 322);
+  p.text(`${s.hideV ? '?' : fmt(s.V)} km/h  →`, X0, 322);
 
   const yBar = LINE_Y - 30;
   const hoursStarted = Math.ceil(s.e - 1e-9);

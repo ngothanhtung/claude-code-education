@@ -4,7 +4,7 @@ import { Fragment, type ReactNode } from 'react';
 import type { Simulation } from '@/hooks/useSimulation';
 import { isExact, round2 } from '@/lib/format';
 import { H, N, T, eq } from '@/lib/tex';
-import { Rich, Tex, hasFrac } from './Tex';
+import { Rich, Tex, hasFrac, ruleSep } from './Tex';
 
 // ------------------------------------------------------------
 // Các dòng của bài giải trình bày như trong vở.
@@ -121,7 +121,7 @@ export function Rules({ items, active }: { items: RuleItem[]; active?: string })
       {items.map((r) => (
         <p key={r.key ?? r.term} className={r.key && r.key === active ? 'active' : undefined}>
           <b>{r.term}</b>
-          {r.text.startsWith('$') ? ': ' : ' = '}
+          {ruleSep(r.text)}
           <Rich text={r.text} />
         </p>
       ))}
