@@ -15,29 +15,24 @@ import {
   SidebarMenuSubItem,
   useSidebar,
 } from '@/components/ui/sidebar';
-import { REVIEW, examHref, examsOf, reviewHref, type Exam } from '@/lib/exams';
+import { REVIEW, reviewHref } from '@/lib/exams';
 import { lessonsOf, topicsOf, type SubjectId, type TopicId, lessonHref } from '@/lib/lessons';
 
-/** Ôn tập cuối học kì: môn có vài đề thì liệt kê, nhiều đề (Toán 5) thì chỉ dẫn tới trang danh sách */
-export function NavReview({ subject, review, exam }: { subject: SubjectId; review?: boolean; exam?: Exam }) {
-  const exams = examsOf(subject);
-  const items = exams.length <= 4
-    ? exams.map((e) => ({ href: examHref(e), label: e.nav, active: exam === e }))
-    : [{ href: reviewHref(subject), label: REVIEW[subject].title, active: !!review }];
+/** Ôn tập cuối học kì: một mục dẫn tới trang danh sách đề của môn */
+export function NavReview({ subject, review }: { subject: SubjectId; review?: boolean }) {
+  const { title } = REVIEW[subject];
   return (
     <SidebarGroup>
       <SidebarGroupLabel>Ôn tập</SidebarGroupLabel>
       <SidebarMenu>
-        {items.map((it) => (
-          <SidebarMenuItem key={it.href}>
-            <SidebarMenuButton asChild tooltip={it.label} isActive={it.active} className="h-auto min-h-8 font-medium">
-              <Link href={it.href} aria-current={it.active && (exam || exams.length > 4) ? 'page' : undefined}>
-                <ClipboardCheckIcon />
-                <span className="leading-snug">{it.label}</span>
-              </Link>
-            </SidebarMenuButton>
-          </SidebarMenuItem>
-        ))}
+        <SidebarMenuItem>
+          <SidebarMenuButton asChild tooltip={title} isActive={!!review} className="h-auto min-h-8 font-medium">
+            <Link href={reviewHref(subject)} aria-current={review ? 'page' : undefined}>
+              <ClipboardCheckIcon />
+              <span className="leading-snug">{title}</span>
+            </Link>
+          </SidebarMenuButton>
+        </SidebarMenuItem>
       </SidebarMenu>
     </SidebarGroup>
   );

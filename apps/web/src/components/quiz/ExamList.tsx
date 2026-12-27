@@ -2,8 +2,7 @@
 
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
-import { Arrow } from '@/components/Catalog';
-import { examHref, examKey, examsOf } from '@/lib/exams';
+import { TERM_NAME, examHref, examKey, examsOf, type Exam } from '@/lib/exams';
 import type { SubjectId } from '@/lib/lessons';
 
 /** Danh sách đề của môn; đề đã làm có ghi chú đọc từ bài làm lưu trên máy */
@@ -25,20 +24,26 @@ export default function ExamList({ subject }: { subject: SubjectId }) {
     setNotes(out);
   }, [subject]);
 
-  const many = exams.length > 4;
-  return (
-    <ol className={many ? 'exam-grid' : 'exam-list'}>
-      {exams.map((e) => (
+  const list = (items: Exam[], label: (e: Exam) => string) => (
+    <ol className="exam-grid">
+      {items.map((e) => (
         <li key={e.slug}>
           <Link href={examHref(e)}>
-            <b>{e.nav}</b>
-            {!many && <span>{e.scope}</span>}
-            {!many && <span className="exam-meta">24 câu · {e.minutes} phút{notes[e.slug] ? ` · ${notes[e.slug]}` : ''}</span>}
-            {many && <span className="exam-meta">{notes[e.slug] ?? 'Chưa làm'}</span>}
-            {!many && <Arrow />}
+            <b>{label(e)}</b>
+            <span className="exam-meta">{notes[e.slug] ?? 'Chưa làm'}</span>
           </Link>
         </li>
       ))}
     </ol>
   );
+
+  const terms = ([1, 2] as const).map((t) => ({ t, items: exams.filter((e) => e.term === t) })).filter((g) => g.items.length);
+  if (terms.length < 2) return list(exams, (e) => e.nav);
+  return terms.map(({ t, items }) => (
+    <section key={t} className="exam-term" aria-labelledby={`hoc-ki-${t}`}>
+      <h2 id={`hoc-ki-${t}`}>{TERM_NAME[t]}</h2>
+      <p>{items[0].scope}. Mỗi đề {items[0].minutes} phút.</p>
+      {list(items, (e) => e.nav.split(' – ')[1])}
+    </section>
+  ));
 }

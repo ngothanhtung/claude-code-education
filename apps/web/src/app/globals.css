@@ -4480,17 +4480,13 @@ kbd {
 .review-link:hover { background: var(--ink-dark); }
 .review-link svg { width: 18px; height: 18px; flex-shrink: 0; }
 
-.exam-grid,
-.exam-list {
+.exam-grid {
   list-style: none;
   display: grid;
   gap: 14px;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
 }
-.exam-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
-.exam-list { grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); }
-.exam-grid a,
-.exam-list a {
-  position: relative;
+.exam-grid a {
   display: grid;
   gap: 4px;
   height: 100%;
@@ -4502,20 +4498,12 @@ kbd {
   color: var(--text);
   text-decoration: none;
 }
-.exam-list a { padding: 20px 56px 20px 22px; gap: 8px; }
-.exam-grid a:hover,
-.exam-list a:hover { border-color: var(--ink); }
-.exam-grid b,
-.exam-list b { font-size: 20px; color: var(--ink); }
+.exam-grid a:hover { border-color: var(--ink); }
+.exam-grid b { font-size: 20px; color: var(--ink); }
 .exam-meta { font-size: 14px; color: var(--muted); }
-.exam-list svg {
-  position: absolute;
-  right: 20px;
-  top: 24px;
-  width: 20px;
-  height: 20px;
-  color: var(--ink);
-}
+.exam-term + .exam-term { margin-top: 32px; }
+.exam-term h2 { font-size: 24px; color: var(--ink); }
+.exam-term p { margin: 4px 0 14px; color: var(--muted); }
 
 .masthead:has(+ .quiz) .sgk-ref { max-width: none; }
 

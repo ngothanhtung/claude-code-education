@@ -175,7 +175,7 @@ export function AppSidebar(props: ComponentProps<typeof Sidebar>) {
             {here.lesson && <LessonSlot />}
             {here.subject ? (
               <>
-                {!here.lesson && <NavReview subject={here.subject} review={here.review} exam={here.exam} />}
+                {!here.lesson && <NavReview subject={here.subject} review={here.review} />}
                 <NavSubject subject={here.subject} topic={here.topic} lesson={here.lesson} closed={here.review} />
                 {here.lesson && <NavReview subject={here.subject} />}
               </>

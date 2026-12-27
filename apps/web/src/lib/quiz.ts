@@ -78,6 +78,13 @@ export function blankOk(b: Blank, raw: string | undefined): boolean {
   return readings(raw).some((x) => Math.abs(x - want) <= (b.lech ?? 0) + 1e-9);
 }
 
+/** Đáp án viết gọn từ chính câu hỏi (đề lớp 9; đề Toán 5 dùng đáp án của tác giả) */
+export function answerKey(q: Question): string[] {
+  if (q.k === 'chon') return [`${'ABCD'[q.dung]}. ${q.dap[q.dung]}`];
+  if (q.k === 'dung-sai') return q.y.map((y, i) => `${'abcd'[i]}) ${y.d ? 'Đúng' : 'Sai'}`);
+  return q.o.map((o) => `${o.nhan ? `${o.nhan} ` : ''}${o.dap}${o.donVi ? ` ${o.donVi}` : ''}`);
+}
+
 /** Đúng hay sai của từng ý trong câu */
 export function marks(q: Question, a: Answer | undefined): boolean[] {
   if (q.k === 'chon') return [a === q.dung];

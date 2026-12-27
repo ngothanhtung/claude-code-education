@@ -1,7 +1,8 @@
-import type { Exam } from '@/lib/exams';
+import { termSlug, type Exam } from '@/lib/exams';
 import type { SubjectId } from '@/lib/lessons';
-import type { Essay, ExamData, Method, Question } from '@/lib/quiz';
+import { answerKey, type Essay, type ExamData, type Method, type Question } from '@/lib/quiz';
 import { METHODS, type MethodId } from './phuong-phap-5';
+import { METHODS_9 } from './phuong-phap-9';
 import toan5 from './toan-5.json';
 import dapAn5 from './toan-5-dap-an.json';
 import toan9hk1 from './toan-9-hk1';
@@ -12,6 +13,14 @@ import hoaHoc9hk1 from './hoa-hoc-9-hk1';
 import hoaHoc9hk2 from './hoa-hoc-9-hk2';
 import sinhHoc9hk1 from './sinh-hoc-9-hk1';
 import sinhHoc9hk2 from './sinh-hoc-9-hk2';
+import toan9Them1 from './lop-9/toan-hk1';
+import toan9Them2 from './lop-9/toan-hk2';
+import vatLy9Them1 from './lop-9/vat-ly-hk1';
+import vatLy9Them2 from './lop-9/vat-ly-hk2';
+import hoaHoc9Them1 from './lop-9/hoa-hoc-hk1';
+import hoaHoc9Them2 from './lop-9/hoa-hoc-hk2';
+import sinhHoc9Them1 from './lop-9/sinh-hoc-hk1';
+import sinhHoc9Them2 from './lop-9/sinh-hoc-hk2';
 
 /** Nội dung mọi đề. Chỉ import từ Server Component để trình duyệt không phải tải cả bộ đề. */
 const HALF = { chon: 0.5, 'dung-sai': 0.5, dien: 0.5 };
@@ -28,6 +37,18 @@ const complete = <T,>(x: Raw<T>, da: string[]) => ({ ...x, pp: x.pp.map(method),
 /** Đáp án theo file Word của tác giả: giữ ý và cách trình bày, chỉ sửa lỗi gõ và chỗ sai */
 const DAP_AN: Record<string, { cau: string[][]; bai: string[][] }> = dapAn5;
 
+/** Lớp 9: phương pháp giải lấy theo bài học của câu, đáp án sinh từ chính câu hỏi */
+const lop9 = (hk1: ExamData[], hk2: ExamData[]): Record<string, ExamData> => {
+  const full = (d: ExamData): ExamData => ({
+    ...d,
+    cau: d.cau.map((c) => {
+      const pp = c.bai && METHODS_9[c.bai];
+      return { ...c, da: answerKey(c), ...(pp ? { pp: [pp] } : {}) };
+    }),
+  });
+  return Object.fromEntries([hk1, hk2].flatMap((list, t) => list.map((d, i) => [termSlug(t + 1, i + 1), full(d)])));
+};
+
 const DATA: Record<SubjectId, Record<string, ExamData>> = {
   'toan-5': Object.fromEntries(
     Object.entries(toan5 as unknown as Record<string, RawExam>).map(([slug, d]) => [slug, {
@@ -36,10 +57,10 @@ const DATA: Record<SubjectId, Record<string, ExamData>> = {
       diem: HALF,
     }]),
   ),
-  'toan-9': { 'hoc-ki-1': toan9hk1, 'hoc-ki-2': toan9hk2 },
-  'vat-ly-9': { 'hoc-ki-1': vatLy9hk1, 'hoc-ki-2': vatLy9hk2 },
-  'hoa-hoc-9': { 'hoc-ki-1': hoaHoc9hk1, 'hoc-ki-2': hoaHoc9hk2 },
-  'sinh-hoc-9': { 'hoc-ki-1': sinhHoc9hk1, 'hoc-ki-2': sinhHoc9hk2 },
+  'toan-9': lop9([toan9hk1, ...toan9Them1], [toan9hk2, ...toan9Them2]),
+  'vat-ly-9': lop9([vatLy9hk1, ...vatLy9Them1], [vatLy9hk2, ...vatLy9Them2]),
+  'hoa-hoc-9': lop9([hoaHoc9hk1, ...hoaHoc9Them1], [hoaHoc9hk2, ...hoaHoc9Them2]),
+  'sinh-hoc-9': lop9([sinhHoc9hk1, ...sinhHoc9Them1], [sinhHoc9hk2, ...sinhHoc9Them2]),
 };
 
 export const examData = (e: Exam): ExamData => DATA[e.subject][e.slug];

@@ -11,17 +11,33 @@ export interface Exam {
   /** tên ngắn cho breadcrumb, sidebar */
   nav: string;
   scope: string;
+  /** học kì, để chia nhóm trong danh sách */
+  term: 1 | 2;
   minutes: number;
 }
 
-const HK = (subject: SubjectId, minutes: number, one: string, two: string): Exam[] => [
-  { subject, minutes, slug: 'hoc-ki-1', nav: 'Cuối học kì I', title: 'Ôn tập cuối học kì I', scope: one },
-  { subject, minutes, slug: 'hoc-ki-2', nav: 'Cuối học kì II', title: 'Ôn tập cuối học kì II', scope: two },
-];
+/** Số đề mỗi học kì của một môn lớp 9 */
+const PER_TERM = 5;
+export const TERM_NAME = { 1: 'Học kì I', 2: 'Học kì II' } as const;
+
+/** Đề 1 giữ địa chỉ cũ `hoc-ki-1`, `hoc-ki-2`; các đề sau là `hoc-ki-1-de-2`… */
+export const termSlug = (term: number, no: number) => `hoc-ki-${term}${no > 1 ? `-de-${no}` : ''}`;
+
+const HK = (subject: SubjectId, minutes: number, one: string, two: string): Exam[] =>
+  ([1, 2] as const).flatMap((term) => Array.from({ length: PER_TERM }, (_, i): Exam => ({
+    subject,
+    minutes,
+    term,
+    slug: termSlug(term, i + 1),
+    nav: `HK ${term === 1 ? 'I' : 'II'} – Đề ${i + 1}`,
+    title: `Đề ${i + 1} – Ôn tập cuối ${term === 1 ? 'học kì I' : 'học kì II'}`,
+    scope: term === 1 ? one : two,
+  })));
 
 export const EXAMS: Exam[] = [
   ...Array.from({ length: 36 }, (_, i): Exam => ({
     subject: 'toan-5',
+    term: 1,
     slug: `de-${i + 1}`,
     nav: `Đề ${i + 1}`,
     title: `Đề ${i + 1} – Ôn tập cuối học kì 1`,
@@ -45,10 +61,10 @@ export const REVIEW: Record<SubjectId, { title: string; intro: string; source?: 
     intro: 'Mỗi đề có 8 câu trắc nghiệm (4 điểm) máy chấm ngay và 3 bài tự luận (6 điểm) có lời giải để đối chiếu.',
     source: 'Nguồn: 36 đề hướng dẫn ôn tập, kiểm tra cuối kì môn Toán lớp 5, Tập 1 (tác giả Lê Thị Nương).',
   },
-  'toan-9': { title: 'Ôn tập cuối học kì – Toán 9', intro: 'Hai đề trắc nghiệm, mỗi đề 24 câu với ba dạng: chọn đáp án đúng, đúng hay sai, trả lời ngắn.' },
-  'vat-ly-9': { title: 'Ôn tập cuối học kì – Vật lý 9', intro: 'Hai đề trắc nghiệm, mỗi đề 24 câu với ba dạng: chọn đáp án đúng, đúng hay sai, trả lời ngắn.' },
-  'hoa-hoc-9': { title: 'Ôn tập cuối học kì – Hóa học 9', intro: 'Hai đề trắc nghiệm, mỗi đề 24 câu với ba dạng: chọn đáp án đúng, đúng hay sai, trả lời ngắn.' },
-  'sinh-hoc-9': { title: 'Ôn tập cuối học kì – Sinh học 9', intro: 'Hai đề trắc nghiệm, mỗi đề 24 câu với ba dạng: chọn đáp án đúng, đúng hay sai, trả lời ngắn.' },
+  'toan-9': { title: '10 đề ôn tập cuối học kì', intro: 'Mỗi học kì có 5 đề trắc nghiệm. Mỗi đề 24 câu với ba dạng: chọn đáp án đúng, đúng hay sai, trả lời ngắn. Câu nào cũng có đáp án, cách giải và phương pháp giải.' },
+  'vat-ly-9': { title: '10 đề ôn tập cuối học kì', intro: 'Mỗi học kì có 5 đề trắc nghiệm. Mỗi đề 24 câu với ba dạng: chọn đáp án đúng, đúng hay sai, trả lời ngắn. Câu nào cũng có đáp án, cách giải và phương pháp giải.' },
+  'hoa-hoc-9': { title: '10 đề ôn tập cuối học kì', intro: 'Mỗi học kì có 5 đề trắc nghiệm. Mỗi đề 24 câu với ba dạng: chọn đáp án đúng, đúng hay sai, trả lời ngắn. Câu nào cũng có đáp án, cách giải và phương pháp giải.' },
+  'sinh-hoc-9': { title: '10 đề ôn tập cuối học kì', intro: 'Mỗi học kì có 5 đề trắc nghiệm. Mỗi đề 24 câu với ba dạng: chọn đáp án đúng, đúng hay sai, trả lời ngắn. Câu nào cũng có đáp án, cách giải và phương pháp giải.' },
 };
 
 export const examsOf = (subject: SubjectId) => EXAMS.filter((e) => e.subject === subject);
