@@ -18,10 +18,6 @@
     "db:seed": "pnpm build:types && pnpm --filter @simbook/api seed",
     "infra:up": "docker compose up -d --wait",
     "infra:down": "docker compose down",
-    "firebase:config": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/export-firebase.ts",
-    "build:static": "pnpm firebase:config && turbo run build:static",
-    "preview:static": "firebase emulators:start --only hosting",
-    "deploy:web": "pnpm build:static && firebase deploy --only hosting",
     "catalog:export": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/export-catalog.ts",
     "catalog:check": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/export-catalog.ts --check"
   },

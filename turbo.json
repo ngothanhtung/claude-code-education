@@ -8,10 +8,6 @@
       "env": ["NEXT_PUBLIC_*"],
       "outputs": ["dist/**", ".next/**", "!.next/cache/**", "!.next/dev/**"]
     },
-    "build:static": {
-      "dependsOn": ["^build"],
-      "cache": false
-    },
     "dev": {
       "dependsOn": ["^build"],
       "cache": false,

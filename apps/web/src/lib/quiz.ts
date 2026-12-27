@@ -23,6 +23,8 @@ interface Base {
   giai?: string;
   /** phương pháp giải, xem được như gợi ý khi luyện tập */
   pp?: Method[];
+  /** đáp án theo bản của tác giả đề, mỗi phần tử một dòng */
+  da?: string[];
 }
 
 /** Chọn một trong các phương án; `dung` là thứ tự (từ 0) của phương án đúng */
@@ -37,7 +39,7 @@ export type Question = ChoiceQuestion | TrueFalseQuestion | FillQuestion;
 export type QuestionKind = Question['k'];
 
 /** Bài tự luận: học sinh làm ra giấy rồi so với lời giải */
-export interface Essay { q: string; hinh?: Figure[]; pp?: Method[]; giai: string[] }
+export interface Essay { q: string; hinh?: Figure[]; pp?: Method[]; giai: string[]; da?: string[] }
 
 export interface ExamData {
   cau: Question[];
@@ -114,7 +116,7 @@ export function score(exam: ExamData, answers: Record<number, Answer>) {
  */
 export function revision(exam: ExamData): string {
   let h = 5381;
-  const text = JSON.stringify(exam.cau, (k, v) => (k === 'pp' || k === 'giai' || k === 'vi' ? undefined : v));
+  const text = JSON.stringify(exam.cau, (k, v) => (k === 'pp' || k === 'giai' || k === 'vi' || k === 'da' ? undefined : v));
   for (const c of text) h = ((h * 33) ^ c.charCodeAt(0)) >>> 0;
   return h.toString(36);
 }

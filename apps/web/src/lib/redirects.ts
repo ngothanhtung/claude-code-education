@@ -9,7 +9,6 @@ export interface Redirect {
 
 /**
  * Đường dẫn cũ, giữ cho liên kết giáo viên đã lưu; nay theo mẫu /lop/<số>/<môn>/<bài>.
- * Nguồn chung: next.config.ts dùng khi chạy máy chủ Next, scripts/export-firebase.ts ghi vào firebase.json cho bản tĩnh.
  */
 export function redirects(): Redirect[] {
   const moved = (source: string, destination: string): Redirect => ({ source, destination, permanent: true });

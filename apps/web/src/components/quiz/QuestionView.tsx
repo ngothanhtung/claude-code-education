@@ -4,9 +4,10 @@ import Link from 'next/link';
 import { CheckIcon, XIcon } from 'lucide-react';
 import { Rich } from '@/components/Tex';
 import { getLesson, lessonHref } from '@/lib/lessons';
-import { blankOk, fraction, type Answer, type Figure, type Method, type Question } from '@/lib/quiz';
+import { blankOk, fraction, type Answer, type Figure, type Question } from '@/lib/quiz';
+import Verdict, { praise } from './Verdict';
 
-const LETTER = ['A', 'B', 'C', 'D'];
+export const LETTER = ['A', 'B', 'C', 'D'];
 
 /** Đoạn văn nhiều dòng, có công thức */
 export function Lines({ text }: { text: string }) {
@@ -25,22 +26,6 @@ export function Figures({ list }: { list?: Figure[] }) {
   );
 }
 
-/** Phương pháp giải: bấm để xem như gợi ý; `open` = mở sẵn khi đã chấm */
-export function Methods({ list, open }: { list?: Method[]; open?: boolean }) {
-  if (!list?.length) return null;
-  return (
-    <details className="quiz-method" open={open}>
-      <summary>Phương pháp giải</summary>
-      {list.map((m, i) => (
-        <div key={i}>
-          <h4>{m.y && `${m.y}) `}{m.ten}</h4>
-          <Lines text={m.cach} />
-        </div>
-      ))}
-    </details>
-  );
-}
-
 function Mark({ ok }: { ok: boolean }) {
   return ok
     ? <CheckIcon className="quiz-mark is-ok" aria-label="đúng" />
@@ -48,18 +33,19 @@ function Mark({ ok }: { ok: boolean }) {
 }
 
 /** Một câu trắc nghiệm. `graded`: hiện đáp án và khóa lựa chọn */
-export default function QuestionView({ id, q, answer, graded, locked, hint, onAnswer }: {
+export default function QuestionView({ id, q, answer, graded, fresh, locked, onAnswer }: {
   id: string;
   q: Question;
   answer: Answer | undefined;
   graded: boolean;
+  /** vừa bấm Kiểm tra (không phải xem lại) */
+  fresh: boolean;
   locked: boolean;
-  /** cho xem phương pháp trước khi chấm (luyện tập) */
-  hint: boolean;
   onAnswer: (a: Answer) => void;
 }) {
   const list = Array.isArray(answer) ? answer : [];
   const f = graded ? fraction(q, answer) : 0;
+  const parts = q.k === 'dung-sai' ? q.y.length : q.k === 'dien' ? q.o.length : 1;
 
   /** đổi một ý, giữ các ý khác */
   function put<T extends boolean | string>(i: number, v: T, n: number, empty: T | null) {
@@ -98,7 +84,7 @@ export default function QuestionView({ id, q, answer, graded, locked, hint, onAn
                 {graded && (
                   <p className="quiz-why">
                     <Mark ok={list[i] === y.d} />
-                    <span><b>{y.d ? 'Đúng' : 'Sai'}.</b> {y.vi && <Rich text={y.vi} />}</span>
+                    <span><b>{y.d ? 'Đúng' : 'Sai'}</b></span>
                   </p>
                 )}
               </div>
@@ -149,23 +135,14 @@ export default function QuestionView({ id, q, answer, graded, locked, hint, onAn
       )}
 
       {graded && (
-        <div className={`quiz-explain ${f === 1 ? 'is-ok' : 'is-bad'}`} role="status">
-          <p className="quiz-verdict">
-            {f === 1 ? 'Đúng rồi!' : f > 0 ? `Đúng ${Math.round(f * (q.k === 'dung-sai' ? q.y.length : q.k === 'dien' ? q.o.length : 1))} ý, xem lại các ý còn lại.`
-              : answer === undefined ? 'Chưa trả lời.' : 'Chưa đúng.'}
-            {q.k === 'chon' && f < 1 && <> Đáp án đúng là <b>{LETTER[q.dung]}</b>.</>}
-          </p>
-          {q.giai && (
-            <>
-              <h4>Cách làm</h4>
-              <Lines text={q.giai} />
-            </>
-          )}
-          {q.bai && <p className="quiz-lesson">Ôn lại bài: <Link href={lessonHref(q.bai)}>{getLesson(q.bai).title}</Link></p>}
-        </div>
+        <Verdict kind={f === 1 ? 'ok' : f > 0 ? 'half' : 'bad'} fresh={fresh}
+          title={f === 1 ? praise(id + q.q)
+            : f > 0 ? `Đúng ${Math.round(f * parts)}/${parts} ý, xem lại các ý còn lại.`
+              : answer === undefined ? 'Chưa trả lời.' : 'Chưa đúng.'}>
+          {q.k === 'chon' && f < 1 && <p>Đáp án đúng là <b>{LETTER[q.dung]}</b>.</p>}
+          {q.bai && <p className="quiz-lesson">{f === 1 ? 'Bài học: ' : 'Ôn lại bài: '}<Link href={lessonHref(q.bai)}>{getLesson(q.bai).title}</Link></p>}
+        </Verdict>
       )}
-
-      {(hint || graded) && <Methods list={q.pp} open={graded} />}
     </div>
   );
 }

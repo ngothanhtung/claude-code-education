@@ -14,8 +14,7 @@ dist/
 .turbo/
 coverage/
 
-# firebase
-.firebase/
+# logs
 *-debug.log
 
 # env

@@ -3,6 +3,7 @@ import type { SubjectId } from '@/lib/lessons';
 import type { Essay, ExamData, Method, Question } from '@/lib/quiz';
 import { METHODS, type MethodId } from './phuong-phap-5';
 import toan5 from './toan-5.json';
+import dapAn5 from './toan-5-dap-an.json';
 import toan9hk1 from './toan-9-hk1';
 import toan9hk2 from './toan-9-hk2';
 import vatLy9hk1 from './vat-ly-9-hk1';
@@ -23,13 +24,15 @@ const method = (ref: string): Method => {
   const [id, y] = ref.split(':').reverse();
   return { ...METHODS[id as MethodId], ...(y ? { y } : {}) };
 };
-const withMethods = <T,>(x: Raw<T>) => ({ ...x, pp: x.pp.map(method) }) as T;
+const complete = <T,>(x: Raw<T>, da: string[]) => ({ ...x, pp: x.pp.map(method), da }) as T;
+/** Đáp án theo file Word của tác giả: giữ ý và cách trình bày, chỉ sửa lỗi gõ và chỗ sai */
+const DAP_AN: Record<string, { cau: string[][]; bai: string[][] }> = dapAn5;
 
 const DATA: Record<SubjectId, Record<string, ExamData>> = {
   'toan-5': Object.fromEntries(
     Object.entries(toan5 as unknown as Record<string, RawExam>).map(([slug, d]) => [slug, {
-      cau: d.cau.map((c) => withMethods<Question>(c)),
-      bai: d.bai.map((b) => withMethods<Essay>(b)),
+      cau: d.cau.map((c, i) => complete<Question>(c, DAP_AN[slug].cau[i])),
+      bai: d.bai.map((b, i) => complete<Essay>(b, DAP_AN[slug].bai[i])),
       diem: HALF,
     }]),
   ),

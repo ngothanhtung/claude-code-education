@@ -5,13 +5,13 @@ import type { Answer } from '@/lib/quiz';
 
 export type QuizMode = 'luyen-tap' | 'thi-thu';
 
-interface Practice { answers: Record<number, Answer>; checked: number[]; opened: number[] }
+interface Practice { answers: Record<number, Answer>; checked: number[] }
 /** `end`: mốc hết giờ (ms); `done`: đã nộp bài */
 interface Trial { answers: Record<number, Answer>; end: number | null; done: boolean }
 
 interface Saved { rev: string; mode: QuizMode; practice: Practice; trial: Trial }
 
-const PRACTICE: Practice = { answers: {}, checked: [], opened: [] };
+const PRACTICE: Practice = { answers: {}, checked: [] };
 const TRIAL: Trial = { answers: {}, end: null, done: false };
 
 /**
@@ -78,12 +78,6 @@ export function useQuiz(key: string, rev: string, minutes: number) {
     return { ...s, practice: { ...s.practice, answers, checked: s.practice.checked.filter((x) => x !== i) } };
   }), []);
 
-  /** Mở hoặc đóng lời giải bài tự luận */
-  const toggleEssay = useCallback((i: number) => setSaved((s) => {
-    const { opened } = s.practice;
-    return { ...s, practice: { ...s.practice, opened: opened.includes(i) ? opened.filter((x) => x !== i) : [...opened, i] } };
-  }), []);
-
   const resetPractice = useCallback(() => setSaved((s) => ({ ...s, practice: PRACTICE })), []);
   const start = useCallback(() => {
     const t = Date.now();
@@ -96,6 +90,6 @@ export function useQuiz(key: string, rev: string, minutes: number) {
   return {
     ready, mode, practice, trial, running,
     left: trial.end === null ? minutes * 60 : Math.max(0, Math.ceil((trial.end - now) / 1000)),
-    setMode, answer, check, retry, toggleEssay, resetPractice, start, submit, resetTrial,
+    setMode, answer, check, retry, resetPractice, start, submit, resetTrial,
   };
 }

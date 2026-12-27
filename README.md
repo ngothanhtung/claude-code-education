@@ -41,19 +41,14 @@ Web chạy được khi không có API: `pnpm dev:web`.
 | `pnpm catalog:export` | Cập nhật `catalog.json` sau khi sửa bài học, rồi chạy `pnpm db:seed` |
 | `pnpm infra:down` | Tắt Postgres, giữ dữ liệu |
 
-## Đưa web lên Firebase Hosting
+## Đưa web lên Vercel
 
-Bản này chỉ có web, dạng file tĩnh, không có API: bài làm lưu trong trình duyệt của từng máy.
+Chỉ có web, chưa có API. Khi tạo project trên Vercel, điền:
 
-```bash
-npm install -g firebase-tools   # nếu chưa có
-firebase login                  # một lần
-pnpm build:static               # tạo apps/web/out và firebase.json
-pnpm preview:static             # xem thử: http://localhost:5010
-pnpm deploy:web                 # build lại rồi đưa lên mạng
-```
-
-`firebase.json` do `scripts/export-firebase.ts` sinh ra, không sửa bằng tay. Mã dự án nằm ở `.firebaserc`.
+- Root Directory: `apps/web`
+- Build Command: `cd ../.. && pnpm turbo run build --filter=@simbook/web` (build các gói trong `packages/` trước)
+- Node.js: 24.x
+- Biến môi trường `NEXT_PUBLIC_NO_API` = `1`, điền trước lần build đầu: bài thí nghiệm chỉ lưu trên trình duyệt, web không gọi API
 
 ## API
 

@@ -6,7 +6,7 @@ import type { LabProgress, LabProgressDto } from '@simbook/types';
  */
 export type SyncState = 'idle' | 'saved' | 'offline' | 'local';
 
-/** Bản web tĩnh không có API (`pnpm build:static`): bài chỉ lưu trong trình duyệt, không gửi đi đâu */
+/** Bản web triển khai không kèm API: bài chỉ lưu trong trình duyệt, không gửi đi đâu */
 const NO_API = process.env.NEXT_PUBLIC_NO_API === '1';
 
 /** Chờ sau thay đổi cuối cùng, và chờ trước khi thử lại, mili giây */

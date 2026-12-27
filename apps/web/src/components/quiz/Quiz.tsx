@@ -1,26 +1,24 @@
 'use client';
 
 import Link from 'next/link';
-import { Fragment, useEffect, useRef, useState } from 'react';
-import { ArrowLeftIcon, ArrowRightIcon, RotateCcwIcon, TimerIcon } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { ArrowLeftIcon, ArrowRightIcon, BookOpenIcon, CircleCheckIcon, LightbulbIcon, RotateCcwIcon, TimerIcon } from 'lucide-react';
 import { Segmented } from '@/components/Controls';
 import ToolToggle from '@/components/ToolToggle';
-import { Rich } from '@/components/Tex';
-import { datTinh } from '@/lib/dat-tinh';
 import { fmt } from '@/lib/format';
 import { examKey, reviewHref, type Exam } from '@/lib/exams';
 import { getLesson, getSubject, getTopic, lessonHref, topicNo, type LessonSlug, type TopicId } from '@/lib/lessons';
 import { KIND_NAME, fraction, isComplete, score, type ExamData, type QuestionKind } from '@/lib/quiz';
-import DatTinh from './DatTinh';
-import QuestionView, { Figures, Lines, Methods } from './QuestionView';
+import HelpDialog, { type HelpKind } from './HelpDialog';
+import QuestionView, { Figures, Lines } from './QuestionView';
 import { useQuiz } from './useQuiz';
 
 const clock = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
 
 /**
  * Làm một đề ôn tập: mỗi lần một câu, chữ lớn để chiếu lên bảng.
- * Luyện tập: bấm "Kiểm tra" là biết đúng sai và cách làm. Thi thử: tính giờ, nộp bài mới chấm.
- * Bài tự luận (nếu có) đứng sau các câu trắc nghiệm, xem lời giải để đối chiếu.
+ * Luyện tập: bấm "Kiểm tra" là biết đúng sai. Thi thử: tính giờ, nộp bài mới chấm.
+ * Bài tự luận (nếu có) đứng sau các câu trắc nghiệm. Cách giải và phương pháp mở ở tấm trượt từ cạnh dưới, bấm từ cột bên phải.
  */
 export default function Quiz({ exam, data, rev, source }: { exam: Exam; data: ExamData; rev: string; source?: string }) {
   const quiz = useQuiz(examKey(exam), rev, exam.minutes);
@@ -28,6 +26,9 @@ export default function Quiz({ exam, data, rev, source }: { exam: Exam; data: Ex
   const [at, setAt] = useState(0);
   const [topic, setTopic] = useState<TopicId | 'all'>('all');
   const [asking, setAsking] = useState(false);
+  /** câu vừa bấm Kiểm tra, để chỉ chúc mừng một lần */
+  const [fresh, setFresh] = useState<number | null>(null);
+  const [help, setHelp] = useState<HelpKind | null>(null);
   const card = useRef<HTMLElement>(null);
   const subject = getSubject(exam.subject);
 
@@ -59,18 +60,7 @@ export default function Quiz({ exam, data, rev, source }: { exam: Exam; data: Ex
   const prev = shown[pos - 1];
   const next = shown[pos + 1];
 
-  // phím ← → chuyển câu, trừ khi đang gõ chữ hoặc đang ở trong công cụ khác
-  useEffect(() => {
-    if (waiting) return;
-    const onKey = (e: KeyboardEvent) => {
-      const el = e.target as HTMLElement;
-      if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || el.closest?.('input, textarea, select, [data-own-keys]')) return;
-      const to = e.key === 'ArrowLeft' ? prev : e.key === 'ArrowRight' ? next : undefined;
-      if (to !== undefined) setAt(to);
-    };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [prev, next, waiting]);
+  useEffect(() => () => setFresh(null), [cur]);
 
   const kinds = (['chon', 'dung-sai', 'dien'] as QuestionKind[]).filter((k) => cau.some((c) => c.k === k));
   const byKind = kinds.length > 1 && !essays.length;
@@ -101,7 +91,9 @@ export default function Quiz({ exam, data, rev, source }: { exam: Exam; data: Ex
     card.current?.scrollIntoView({ block: 'start' });
   }
 
-  const showEssay = inTrial ? trial.done : practice.opened.includes(cur);
+  // đang thi thử thì chưa cho xem
+  const canHelp = !inTrial || trial.done;
+  const name = q ? `Câu ${cur + 1}` : `Bài ${cur - cau.length + 1}`;
 
   return (
     <>
@@ -128,39 +120,22 @@ export default function Quiz({ exam, data, rev, source }: { exam: Exam; data: Ex
           ) : (
             <>
               <div className="quiz-card-head">
-                <h2>{q ? `Câu ${cur + 1}` : `Bài ${cur - cau.length + 1}`}</h2>
+                <h2>{name}</h2>
                 <span>
                   {q ? `${KIND_NAME[q.k]} · ${fmt(data.diem[q.k], 2)} điểm` : 'Tự luận · làm ra giấy'}
                 </span>
               </div>
 
               {q && (
-                <QuestionView key={`${mode}-${cur}`} id={`${mode}-${cur}`} q={q} answer={answers[cur]} graded={graded(cur)}
-                  locked={!quiz.ready || graded(cur)} hint={!inTrial} onAnswer={(a) => quiz.answer(cur, a)} />
+                <QuestionView key={`${mode}-${cur}`} id={`${mode}-${cur}`} q={q} answer={answers[cur]} graded={graded(cur)} fresh={!inTrial && fresh === cur}
+                  locked={!quiz.ready || graded(cur)} onAnswer={(a) => quiz.answer(cur, a)} />
               )}
 
               {essay && (
                 <div className="quiz-body">
                   <div className="quiz-q"><Lines text={essay.q} /></div>
                   <Figures list={essay.hinh} />
-                  {showEssay && (
-                    <div className="quiz-solution" role="status">
-                      <h3>Lời giải</h3>
-                      {essay.giai.map((l, i) => {
-                        const w = datTinh(l);
-                        return (
-                          <Fragment key={i}>
-                            <p className={/^Đáp số/.test(l) || w ? 'is-answer' : /^([\d($=]|S = )/.test(l) ? 'is-calc' : undefined}>
-                              <Rich text={l} />
-                            </p>
-                            {w && <DatTinh w={w} />}
-                          </Fragment>
-                        );
-                      })}
-                    </div>
-                  )}
-                  {(!inTrial || trial.done) && <Methods key={cur} list={essay.pp} open={showEssay} />}
-                  {inTrial && !trial.done && <p className="quiz-note">Lời giải hiện ra sau khi nộp bài.</p>}
+                  {inTrial && !trial.done && <p className="quiz-note">Cách giải xem được sau khi nộp bài.</p>}
                 </div>
               )}
 
@@ -171,19 +146,9 @@ export default function Quiz({ exam, data, rev, source }: { exam: Exam; data: Ex
                 {!inTrial && q && (graded(cur)
                   ? <button key="retry" type="button" className="btn btn-secondary" onClick={() => quiz.retry(cur)}><RotateCcwIcon /> Làm lại câu này</button>
                   : (
-                    <>
-                      <button key="check" type="button" className="btn btn-primary" disabled={!quiz.ready || !isComplete(q, answers[cur])}
-                        onClick={() => quiz.check(cur)}>Kiểm tra</button>
-                      {!isComplete(q, answers[cur]) && (
-                        <button key="show" type="button" className="btn btn-secondary" disabled={!quiz.ready} onClick={() => quiz.check(cur)}>Xem cách giải</button>
-                      )}
-                    </>
+                    <button key="check" type="button" className="btn btn-primary" disabled={!quiz.ready || !isComplete(q, answers[cur])}
+                      onClick={() => { setFresh(cur); quiz.check(cur); }}>Kiểm tra</button>
                   ))}
-                {!inTrial && essay && (
-                  <button type="button" className="btn btn-primary" aria-expanded={showEssay} onClick={() => quiz.toggleEssay(cur)}>
-                    {showEssay ? 'Ẩn lời giải' : 'Xem lời giải'}
-                  </button>
-                )}
                 <button type="button" className="btn btn-secondary" disabled={next === undefined} onClick={() => go(next)}>
                   Câu sau <ArrowRightIcon />
                 </button>
@@ -192,80 +157,101 @@ export default function Quiz({ exam, data, rev, source }: { exam: Exam; data: Ex
           )}
         </section>
 
-        <aside className="quiz-side" aria-label="Cách làm và danh sách câu">
-          <Segmented name="quiz-mode" legend="Cách làm" className="mode"
-            options={[{ value: 'luyen-tap', label: 'Luyện tập' }, { value: 'thi-thu', label: 'Thi thử' }]}
-            value={mode} onChange={(m) => { quiz.setMode(m); setAt(0); setAsking(false); }} />
+        <aside className="quiz-aside">
+          <section className="quiz-side" aria-label="Cách làm và danh sách câu">
+            <div className="quiz-side-head">
+              <Segmented name="quiz-mode" legend="Cách làm" className="mode"
+                options={[{ value: 'luyen-tap', label: 'Luyện tập' }, { value: 'thi-thu', label: 'Thi thử' }]}
+                value={mode} onChange={(m) => { quiz.setMode(m); setAt(0); setAsking(false); }} />
+            </div>
 
-          {inTrial && !waiting && !trial.done && (
-            <p className={`quiz-clock${quiz.left <= 300 ? ' is-late' : ''}`}>
-              <TimerIcon aria-hidden="true" />
-              <span role="timer" aria-label="Thời gian còn lại">{clock(quiz.left)}</span>
-            </p>
-          )}
+            {inTrial && !waiting && !trial.done && (
+              <p className={`quiz-clock${quiz.left <= 300 ? ' is-late' : ''}`}>
+                <TimerIcon aria-hidden="true" />
+                <span role="timer" aria-label="Thời gian còn lại">{clock(quiz.left)}</span>
+              </p>
+            )}
 
-          {canFilter && (
-            <label className="quiz-filter">
-              <span>Chủ đề</span>
-              <select value={topic} onChange={(e) => {
-                const t = e.target.value as TopicId | 'all';
-                setTopic(t);
-                setAt(cau.findIndex((_, i) => t === 'all' || topicOf(i) === t));
-              }}>
-                <option value="all">Tất cả ({cau.length} câu)</option>
-                {topics.map((t) => (
-                  <option key={t} value={t}>{getTopic(t).title} ({cau.filter((_, i) => topicOf(i) === t).length} câu)</option>
-                ))}
-              </select>
-            </label>
-          )}
+            {canFilter && (
+              <label className="quiz-filter">
+                <span>Chủ đề</span>
+                <select value={topic} onChange={(e) => {
+                  const t = e.target.value as TopicId | 'all';
+                  setTopic(t);
+                  setAt(cau.findIndex((_, i) => t === 'all' || topicOf(i) === t));
+                }}>
+                  <option value="all">Tất cả ({cau.length} câu)</option>
+                  {topics.map((t) => (
+                    <option key={t} value={t}>{getTopic(t).title} ({cau.filter((_, i) => topicOf(i) === t).length} câu)</option>
+                  ))}
+                </select>
+              </label>
+            )}
 
-          {!waiting && groups.map((g) => g.items.length > 0 && (
-            <div key={g.name} className="quiz-group">
-              <h3>{g.name}</h3>
-              <div className="quiz-grid">
-                {g.items.map((i) => {
-                  const { cls, say } = cell(i);
-                  const name = i < cau.length ? `Câu ${i + 1}` : `Bài ${i - cau.length + 1}`;
-                  return (
-                    <button key={i} type="button" className={`quiz-cell${cls}`} aria-current={i === cur ? 'step' : undefined}
-                      aria-label={name + say} onClick={() => go(i)}>
-                      {i < cau.length ? i + 1 : name}
-                    </button>
-                  );
-                })}
+            {!waiting && groups.map((g) => g.items.length > 0 && (
+              <div key={g.name} className="quiz-group">
+                <h3>{g.name}</h3>
+                <div className="quiz-grid">
+                  {g.items.map((i) => {
+                    const { cls, say } = cell(i);
+                    const name = i < cau.length ? `Câu ${i + 1}` : `Bài ${i - cau.length + 1}`;
+                    return (
+                      <button key={i} type="button" className={`quiz-cell${cls}`} aria-current={i === cur ? 'step' : undefined}
+                        aria-label={name + say} onClick={() => go(i)}>
+                        {i < cau.length ? i + 1 : name}
+                      </button>
+                    );
+                  })}
+                </div>
               </div>
-            </div>
-          ))}
+            ))}
 
-          {!inTrial && (
-            <div className="quiz-sum">
-              <p>Đã kiểm tra <b>{practice.checked.length}/{cau.length}</b> câu, đúng <b>{checkedOk}</b> câu.</p>
-              <button type="button" className="btn btn-secondary" onClick={() => { quiz.resetPractice(); setAt(shown[0]); }}
-                disabled={!Object.keys(practice.answers).length && !practice.opened.length}>
-                <RotateCcwIcon /> Làm lại cả đề
-              </button>
-            </div>
+            {!inTrial && (
+              <div className="quiz-sum">
+                <p>Đã kiểm tra <b>{practice.checked.length}/{cau.length}</b> câu, đúng <b>{checkedOk}</b> câu.</p>
+                <button type="button" className="btn btn-secondary" onClick={() => { quiz.resetPractice(); setAt(shown[0]); }}
+                  disabled={!Object.keys(practice.answers).length}>
+                  <RotateCcwIcon /> Làm lại cả đề
+                </button>
+              </div>
+            )}
+            {inTrial && !waiting && !trial.done && (
+              <div className="quiz-sum">
+                <p aria-live="polite">{asking ? <>Còn <b>{cau.length - done}</b> câu chưa trả lời xong. Vẫn nộp bài?</> : <>Đã trả lời <b>{done}/{cau.length}</b> câu.</>}</p>
+                <button type="button" className="btn btn-primary" onClick={submit}>{asking ? 'Vẫn nộp bài' : 'Nộp bài'}</button>
+                {asking && <button type="button" className="btn btn-secondary" onClick={() => setAsking(false)}>Làm tiếp</button>}
+              </div>
+            )}
+            {inTrial && trial.done && (
+              <div className="quiz-sum">
+                <button type="button" className="btn btn-primary" onClick={() => { quiz.resetTrial(); setAt(0); }}>
+                  <RotateCcwIcon /> Thi lại
+                </button>
+              </div>
+            )}
+          </section>
+
+          {canHelp && (
+            <section className="quiz-side" aria-labelledby="quiz-help-title">
+              <div className="quiz-side-head">
+                <h2 id="quiz-help-title">Hướng dẫn giải</h2>
+                <span>{name}</span>
+              </div>
+              <div className="quiz-help">
+                {(q ?? essay)?.da && (
+                  <button type="button" className="btn btn-secondary" aria-haspopup="dialog" onClick={() => setHelp('da')}><CircleCheckIcon /> Đáp án đúng</button>
+                )}
+                <button type="button" className="btn btn-secondary" aria-haspopup="dialog" onClick={() => setHelp('giai')}><BookOpenIcon /> Xem cách giải</button>
+                {(q ?? essay)?.pp && (
+                  <button type="button" className="btn btn-secondary" aria-haspopup="dialog" onClick={() => setHelp('pp')}><LightbulbIcon /> Phương pháp giải</button>
+                )}
+              </div>
+            </section>
           )}
-          {inTrial && !waiting && !trial.done && (
-            <div className="quiz-sum">
-              <p aria-live="polite">{asking ? <>Còn <b>{cau.length - done}</b> câu chưa trả lời xong. Vẫn nộp bài?</> : <>Đã trả lời <b>{done}/{cau.length}</b> câu.</>}</p>
-              <button type="button" className="btn btn-primary" onClick={submit}>{asking ? 'Vẫn nộp bài' : 'Nộp bài'}</button>
-              {asking && <button type="button" className="btn btn-secondary" onClick={() => setAsking(false)}>Làm tiếp</button>}
-            </div>
-          )}
-          {inTrial && trial.done && (
-            <div className="quiz-sum">
-              <button type="button" className="btn btn-primary" onClick={() => { quiz.resetTrial(); setAt(0); }}>
-                <RotateCcwIcon /> Thi lại
-              </button>
-            </div>
-          )}
-          <p className="quiz-note">
-            Phím <kbd>←</kbd> <kbd>→</kbd> để chuyển câu. Bài làm được giữ lại trên máy này.
-          </p>
         </aside>
       </main>
+
+      {help && canHelp && <HelpDialog kind={help} name={name} q={q} essay={essay} source={source} onClose={() => setHelp(null)} />}
 
       <p className="footnote quiz-foot">
         {source && <>{source} </>}
@@ -304,7 +290,7 @@ function Result({ data, answers, onPick }: { data: ExamData; answers: Parameters
           })}
         </ul>
       )}
-      {data.bai && <p>Phần tự luận (6 điểm): mở từng bài để so với lời giải rồi tự chấm.</p>}
+      {data.bai && <p>Phần tự luận (6 điểm): mở từng bài, bấm Xem cách giải để so rồi tự chấm.</p>}
       {weak.size > 0 && (
         <>
           <h3>Nên ôn lại</h3>
