@@ -36,6 +36,7 @@ const ANSWER: Record<NonNullable<StepReport['answer']>, string | null> = {
 const SAVED: Record<SyncState, string> = {
   idle: 'Bài làm được lưu tự động.',
   saved: 'Đã lưu bài làm.',
+  local: 'Bài làm được lưu trên máy này.',
   offline: 'Chưa kết nối được máy chủ. Bài đang lưu tạm trên máy này và sẽ được gửi sau.',
 };
 function SaveStatus({ store }: { store: LabStore }) {

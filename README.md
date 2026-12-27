@@ -13,7 +13,6 @@ Monorepo pnpm + Turborepo:
 | `packages/sim-physics` | Mô hình vật lý, kiểm định bằng nghiệm giải tích |
 | `packages/sim-chemistry` | Mô hình hóa học: chuẩn độ acid yếu bằng base mạnh |
 | `scripts` | Xuất danh mục bài học từ web sang API |
-| `legacy` | Bản HTML gốc, chỉ để tham khảo |
 
 Kiến trúc và lộ trình: [docs/architecture.md](docs/architecture.md).
 
@@ -41,6 +40,20 @@ Web chạy được khi không có API: `pnpm dev:web`.
 | `pnpm --filter @simbook/api test:unit` | Kiểm thử không cần Postgres |
 | `pnpm catalog:export` | Cập nhật `catalog.json` sau khi sửa bài học, rồi chạy `pnpm db:seed` |
 | `pnpm infra:down` | Tắt Postgres, giữ dữ liệu |
+
+## Đưa web lên Firebase Hosting
+
+Bản này chỉ có web, dạng file tĩnh, không có API: bài làm lưu trong trình duyệt của từng máy.
+
+```bash
+npm install -g firebase-tools   # nếu chưa có
+firebase login                  # một lần
+pnpm build:static               # tạo apps/web/out và firebase.json
+pnpm preview:static             # xem thử: http://localhost:5010
+pnpm deploy:web                 # build lại rồi đưa lên mạng
+```
+
+`firebase.json` do `scripts/export-firebase.ts` sinh ra, không sửa bằng tay. Mã dự án nằm ở `.firebaserc`.
 
 ## API
 

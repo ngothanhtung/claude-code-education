@@ -4,7 +4,10 @@ import type { LabProgress, LabProgressDto } from '@simbook/types';
  * Lưu bài đang làm. Mỗi thay đổi ghi ngay vào trình duyệt, rồi gửi lên cơ sở dữ liệu khi tay nghỉ một chút. Mất mạng
  * hoặc API tắt thì vẫn làm thí nghiệm bình thường, bài được gửi sau.
  */
-export type SyncState = 'idle' | 'saved' | 'offline';
+export type SyncState = 'idle' | 'saved' | 'offline' | 'local';
+
+/** Bản web tĩnh không có API (`pnpm build:static`): bài chỉ lưu trong trình duyệt, không gửi đi đâu */
+const NO_API = process.env.NEXT_PUBLIC_NO_API === '1';
 
 /** Chờ sau thay đổi cuối cùng, và chờ trước khi thử lại, mili giây */
 const QUIET = 1500;
@@ -22,7 +25,7 @@ export class LabStore {
   private readonly url: string;
   private timer: ReturnType<typeof setTimeout> | undefined;
   private sending = false;
-  private current: SyncState = 'idle';
+  private current: SyncState = NO_API ? 'local' : 'idle';
   private readonly listeners = new Set<() => void>();
 
   constructor(private readonly definition: { id: string }) {
@@ -47,6 +50,7 @@ export class LabStore {
 
   /** Mở trang: gửi phần chưa gửi. Trình duyệt chưa có bài thì lấy từ máy chủ; trả về true nếu có bài vừa lấy về. */
   async open(): Promise<boolean> {
+    if (NO_API) return false;
     if (this.payload()) {
       void this.send();
       return false;
@@ -70,6 +74,7 @@ export class LabStore {
 
   /** Gửi ngay phần chưa gửi. `leaving`: trang sắp đóng, yêu cầu vẫn được gửi nốt. */
   readonly send = async (leaving = false): Promise<void> => {
+    if (NO_API) return;
     clearTimeout(this.timer);
     this.timer = undefined;
     const body = this.payload();
