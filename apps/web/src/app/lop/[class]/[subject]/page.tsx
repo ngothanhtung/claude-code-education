@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { CatalogHead, TeacherTip, TopicIndex, TopicSections } from '@/components/Catalog';
+import { Arrow, CatalogHead, TeacherTip, TopicIndex, TopicSections } from '@/components/Catalog';
+import Link from 'next/link';
+import { REVIEW, reviewHref } from '@/lib/exams';
 import {
   SUBJECTS, getGrade, gradeByNo, subjectBySlug, topicsOf,
 } from '@/lib/lessons';
@@ -39,6 +41,10 @@ export default async function SubjectPage({ params }: Props) {
         intro={subject.note || 'Chọn một chủ đề hoặc mở ngay một bài bên dưới.'}
       >
         <TopicIndex topics={topics} />
+        <Link className="review-link" href={reviewHref(subject.id)}>
+          <b>{REVIEW[subject.id].title}</b>
+          <Arrow />
+        </Link>
       </CatalogHead>
 
       <TopicSections topics={topics} />

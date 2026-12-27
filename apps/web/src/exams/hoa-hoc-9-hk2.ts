@@ -1,0 +1,90 @@
+import { chon, dethi, dungSai, ngan } from '@/lib/quiz';
+
+const R = String.raw;
+
+/** Hóa học 9, cuối học kì II: Bài 26–35. Khí đo ở đkc: V = n × 24,79 */
+const de = dethi(96, [
+  chon('ethylic-alcohol', 'Công thức cấu tạo thu gọn của ethylic alcohol là:',
+    ['CH₃–CH₂–OH', 'CH₃–O–CH₃', 'CH₃–COOH', 'CH₃–CH₃'],
+    'Phân tử có nhóm –OH liên kết với gốc C₂H₅–.'),
+  chon('ethylic-alcohol', 'Cho mẩu sodium vào ethylic alcohol, khí thoát ra là:',
+    ['H₂', 'O₂', 'CO₂', 'CH₄'],
+    R`$2\text{C}_2\text{H}_5\text{OH} + 2\text{Na} \rightarrow 2\text{C}_2\text{H}_5\text{ONa} + \text{H}_2$.`),
+  chon('ethylic-alcohol', 'Cồn 70° có nghĩa là:',
+    ['trong 100 mL cồn có 70 mL ethylic alcohol', 'trong 100 g cồn có 70 g ethylic alcohol', 'cồn sôi ở 70 °C', 'trong 100 mL cồn có 70 mL nước'],
+    'Độ cồn là số mililít ethylic alcohol có trong 100 mL dung dịch ở 20 °C.'),
+  chon('acetic-acid', 'Giấm ăn là dung dịch của chất nào, nồng độ khoảng 2% đến 5%?',
+    ['Acetic acid', 'Ethylic alcohol', 'Hydrochloric acid', 'Glucose'],
+    'Vị chua của giấm là do acetic acid CH₃COOH.'),
+  chon('acetic-acid', 'Acetic acid không tác dụng với chất nào?',
+    ['Cu', 'Mg', 'CaCO₃', 'NaOH'],
+    'Cu đứng sau H trong dãy hoạt động hóa học.'),
+  chon('acetic-acid', 'Đun nóng acetic acid với ethylic alcohol có H₂SO₄ đặc, thu được chất lỏng mùi thơm là:',
+    ['ethyl acetate', 'glycerol', 'ethylene', 'sodium acetate'],
+    R`$\text{CH}_3\text{COOH} + \text{C}_2\text{H}_5\text{OH} \rightleftharpoons \text{CH}_3\text{COOC}_2\text{H}_5 + \text{H}_2\text{O}$.`),
+  chon('lipid', 'Chất béo là ester của:',
+    ['glycerol và acid béo', 'ethylic alcohol và acetic acid', 'glycerol và acetic acid', 'glucose và acid béo'],
+    'Công thức chung của chất béo là (RCOO)₃C₃H₅.'),
+  chon('lipid', 'Đun chất béo với dung dịch NaOH thu được:',
+    ['glycerol và muối sodium của acid béo', 'glycerol và acid béo', 'ethylic alcohol và muối', 'glucose và nước'],
+    'Đây là phản ứng xà phòng hóa. Muối sodium của acid béo là thành phần chính của xà phòng.'),
+  chon('glucose-saccharose', 'Công thức phân tử của glucose là:',
+    ['C₆H₁₂O₆', 'C₁₂H₂₂O₁₁', 'C₂H₄O₂', 'C₂H₆O'],
+    'C₁₂H₂₂O₁₁ là công thức của saccharose.'),
+  chon('glucose-saccharose', 'Dung dịch chất nào tham gia phản ứng tráng bạc?',
+    ['Glucose', 'Saccharose', 'Ethylic alcohol', 'Hồ tinh bột'],
+    'Glucose tác dụng với AgNO₃ trong dung dịch NH₃ tạo lớp bạc sáng.'),
+  chon('tinh-bot-cellulose', 'Nhỏ dung dịch iodine vào lát chuối xanh thấy xuất hiện màu xanh tím vì chuối xanh chứa nhiều:',
+    ['tinh bột', 'glucose', 'cellulose', 'protein'],
+    'Tinh bột tạo màu xanh tím với iodine, đây là cách nhận biết tinh bột.'),
+  chon('protein', 'Lòng trắng trứng đông lại khi đun nóng là do:',
+    ['protein bị đông tụ', 'protein bị thủy phân hoàn toàn', 'chất béo bị đông đặc', 'tinh bột bị hồ hóa'],
+    'Nhiệt, acid, base có thể làm protein đông tụ.'),
+  chon('protein', 'Phân tử protein gồm nhiều đơn vị nào liên kết với nhau?',
+    ['Amino acid', 'Glucose', 'Acid béo', 'Ethylene'],
+    'Các amino acid nối với nhau bằng liên kết peptide.'),
+  chon('polymer', 'Polymer nào là polymer thiên nhiên?',
+    ['Cellulose', 'Polyethylene (PE)', 'Poly(vinyl chloride) (PVC)', 'Polypropylene (PP)'],
+    'PE, PVC, PP là polymer tổng hợp.'),
+  chon('vo-trai-dat', 'Nguyên tố nào chiếm phần trăm khối lượng lớn nhất trong vỏ Trái Đất?',
+    ['Oxygen', 'Silicon', 'Aluminium', 'Iron'],
+    'Oxygen chiếm gần một nửa khối lượng vỏ Trái Đất, tiếp theo là silicon.'),
+  chon('da-voi-silicate', 'Nung đá vôi CaCO₃ ở nhiệt độ cao thu được:',
+    ['CaO và CO₂', 'Ca và CO₂', 'Ca(OH)₂ và CO₂', 'CaO và CO'],
+    R`$\text{CaCO}_3 \rightarrow \text{CaO} + \text{CO}_2$, CaO là vôi sống.`),
+
+  dungSai('acetic-acid', 'Xét tính chất của acetic acid CH₃COOH.', [
+    ['Dung dịch acetic acid làm quỳ tím hóa đỏ', true, 'Acetic acid có tính chất chung của acid.'],
+    ['Nhỏ giấm vào vỏ trứng (chứa CaCO₃) thấy sủi bọt khí CO₂', true, 'Acetic acid tác dụng với muối carbonate giải phóng CO₂.'],
+    ['Phản ứng của acetic acid với ethylic alcohol xảy ra hoàn toàn', false, 'Phản ứng ester hóa là phản ứng thuận nghịch.'],
+    ['H₂SO₄ đặc là chất xúc tác của phản ứng ester hóa', true, 'H₂SO₄ đặc còn hút nước, giúp tạo nhiều ester hơn.'],
+  ]),
+  dungSai('tinh-bot-cellulose', 'So sánh tinh bột và cellulose.', [
+    ['Công thức chung của cả hai là (C₆H₁₀O₅)ₙ', true, 'Hai chất khác nhau về số mắt xích và cấu trúc mạch.'],
+    ['Thủy phân hoàn toàn cả hai chất đều thu được glucose', true, R`$(\text{C}_6\text{H}_{10}\text{O}_5)_n + n\text{H}_2\text{O} \rightarrow n\text{C}_6\text{H}_{12}\text{O}_6$.`],
+    ['Cả hai đều tạo màu xanh tím với iodine', false, 'Chỉ tinh bột tạo màu xanh tím.'],
+    ['Cơ thể người tiêu hóa cellulose thành glucose như tinh bột', false, 'Người không có enzyme phân giải cellulose, nhưng chất xơ này có ích cho tiêu hóa.'],
+  ]),
+  dungSai('nhien-lieu-hoa-thach', 'Nói về nhiên liệu hóa thạch và chu trình carbon.', [
+    ['Than đá, dầu mỏ và khí thiên nhiên là nhiên liệu hóa thạch', true, 'Chúng hình thành từ xác sinh vật bị chôn vùi.'],
+    ['Nhiên liệu hóa thạch được tái tạo sau vài năm', false, 'Quá trình hình thành mất hàng triệu năm.'],
+    ['Đốt nhiều nhiên liệu hóa thạch làm tăng lượng CO₂ trong khí quyển', true, 'CO₂ tăng làm tăng hiệu ứng nhà kính.'],
+    ['Cây xanh lấy CO₂ từ khí quyển qua quang hợp', true, 'Carbon đi từ khí quyển vào sinh vật.'],
+  ]),
+
+  ngan('acetic-acid', 'Cần bao nhiêu mL dung dịch NaOH 1 M để trung hòa hết 12 g acetic acid? (C = 12; H = 1; O = 16)', '200', 'mL',
+    R`$n_{\text{CH}_3\text{COOH}} = \frac{12}{60} = 0{,}2$ (mol), $n_{\text{NaOH}} = 0{,}2$ (mol).
+$V = \frac{0{,}2}{1} = 0{,}2$ (L) = 200 (mL).`),
+  ngan('ethylic-alcohol', 'Đốt cháy hoàn toàn 9,2 g ethylic alcohol. Tính thể tích khí CO₂ thu được ở đkc. (C = 12; H = 1; O = 16; làm tròn đến hàng phần trăm.)', '9,92', 'L',
+    R`$n_{\text{C}_2\text{H}_5\text{OH}} = \frac{9{,}2}{46} = 0{,}2$ (mol), $n_{\text{CO}_2} = 2 \times 0{,}2 = 0{,}4$ (mol).
+$V = 0{,}4 \times 24{,}79 = 9{,}916 \approx 9{,}92$ (L).`, 0.005),
+  ngan('polymer', 'Một đoạn mạch polyethylene (–CH₂–CH₂–)ₙ có khối lượng phân tử 42 000 amu. Tính số mắt xích n. (C = 12; H = 1)', '1500', '',
+    R`Mỗi mắt xích C₂H₄ có khối lượng 28 amu: $n = \frac{42\,000}{28} = 1500$.`),
+  ngan('tinh-bot-cellulose', 'Từ 162 kg tinh bột, qua thủy phân rồi lên men, thu được bao nhiêu kg ethylic alcohol? Biết hiệu suất cả quá trình là 75%. (C = 12; H = 1; O = 16)', '69', 'kg',
+    R`Theo sơ đồ (C₆H₁₀O₅)ₙ → nC₆H₁₂O₆ → 2nC₂H₅OH, 162 kg tinh bột tạo tối đa $2 \times 46 = 92$ (kg).
+Thực tế thu được $92 \times 75\% = 69$ (kg).`),
+  ngan('protein', 'Glycine H₂N–CH₂–COOH là một amino acid. Tính phần trăm khối lượng nitrogen trong glycine. (C = 12; H = 1; O = 16; N = 14; làm tròn đến hàng phần mười.)', '18,7', '%',
+    R`Phân tử C₂H₅NO₂ có khối lượng 75 amu: $\frac{14}{75} \times 100\% \approx 18{,}7\%$.`),
+]);
+
+export default de;

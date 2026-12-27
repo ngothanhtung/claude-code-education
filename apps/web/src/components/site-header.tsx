@@ -6,7 +6,8 @@ import { ChevronLeftIcon, ChevronRightIcon, HouseIcon } from 'lucide-react';
 import { SidebarTrigger } from '@/components/ui/sidebar';
 import { classHref, getGrade, getLesson, getSubject, getTopic, subjectHref, topicHref, lessonHref } from '@/lib/lessons';
 import { experimentHref, LABS_HREF, locateLab } from '@/lib/labs';
-import { locate, neighbours } from '@/lib/locate';
+import { examHref, reviewHref } from '@/lib/exams';
+import { examNeighbours, locate, neighbours } from '@/lib/locate';
 
 /**
  * Thanh trên cùng, dính khi cuộn, có ở mọi trang. Trả lời "đang ở đâu": đường dẫn từ lớp tới bài,
@@ -21,11 +22,25 @@ export function SiteHeader() {
   if (here.subject) crumbs.push({ label: getSubject(here.subject).title, href: subjectHref(here.subject) });
   if (here.topic) crumbs.push({ label: getTopic(here.topic).title, href: topicHref(here.topic) });
   if (here.lesson) crumbs.push({ label: getLesson(here.lesson).nav, href: lessonHref(here.lesson) });
+  if (here.subject && here.review) crumbs.push({ label: 'Ôn tập cuối kì', href: reviewHref(here.subject) });
+  if (here.exam) crumbs.push({ label: here.exam.nav, href: examHref(here.exam) });
   if (inLab) crumbs.push({ label: 'Phòng thí nghiệm', href: LABS_HREF });
   if (inLab?.lab && inLab.experiment) {
     crumbs.push({ label: `${inLab.lab.title}: ${inLab.experiment.title}`, href: experimentHref(inLab.lab.slug, inLab.experiment.slug) });
   }
-  const { prev, next } = here.lesson ? neighbours(here.lesson) : {};
+  const steps = (() => {
+    if (here.lesson) {
+      const { prev, next } = neighbours(here.lesson);
+      const step = (l?: typeof prev) => l && { href: lessonHref(l.slug), nav: l.nav, title: l.title };
+      return { what: 'Bài', prev: step(prev), next: step(next) };
+    }
+    if (here.exam) {
+      const { prev, next } = examNeighbours(here.exam);
+      const step = (e?: typeof prev) => e && { href: examHref(e), nav: e.nav, title: e.nav };
+      return { what: 'Đề', prev: step(prev), next: step(next) };
+    }
+    return null;
+  })();
 
   return (
     <header data-slot="site-header" className="site-header">
@@ -45,17 +60,17 @@ export function SiteHeader() {
           ))}
         </ol>
       </nav>
-      {here.lesson && (
-        <nav className="site-steps" aria-label="Bài trước, bài sau">
-          {prev && (
-            <Link href={lessonHref(prev.slug)} title={`Bài trước: ${prev.title}`} aria-label={`Bài trước: ${prev.title}`}>
+      {steps && (
+        <nav className="site-steps" aria-label={`${steps.what} trước, ${steps.what.toLowerCase()} sau`}>
+          {steps.prev && (
+            <Link href={steps.prev.href} title={`${steps.what} trước: ${steps.prev.title}`} aria-label={`${steps.what} trước: ${steps.prev.title}`}>
               <ChevronLeftIcon size={16} />
-              <span>{prev.nav}</span>
+              <span>{steps.prev.nav}</span>
             </Link>
           )}
-          {next && (
-            <Link href={lessonHref(next.slug)} title={`Bài sau: ${next.title}`} aria-label={`Bài sau: ${next.title}`}>
-              <span>{next.nav}</span>
+          {steps.next && (
+            <Link href={steps.next.href} title={`${steps.what} sau: ${steps.next.title}`} aria-label={`${steps.what} sau: ${steps.next.title}`}>
+              <span>{steps.next.nav}</span>
               <ChevronRightIcon size={16} />
             </Link>
           )}

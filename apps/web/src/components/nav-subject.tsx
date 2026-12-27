@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { ChevronRightIcon } from 'lucide-react';
+import { ChevronRightIcon, ClipboardCheckIcon } from 'lucide-react';
 import { TOPIC_ICON } from '@/components/topic-icons';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
 import {
@@ -15,20 +15,46 @@ import {
   SidebarMenuSubItem,
   useSidebar,
 } from '@/components/ui/sidebar';
+import { REVIEW, examHref, examsOf, reviewHref, type Exam } from '@/lib/exams';
 import { lessonsOf, topicsOf, type SubjectId, type TopicId, lessonHref } from '@/lib/lessons';
+
+/** Ôn tập cuối học kì: môn có vài đề thì liệt kê, nhiều đề (Toán 5) thì chỉ dẫn tới trang danh sách */
+export function NavReview({ subject, review, exam }: { subject: SubjectId; review?: boolean; exam?: Exam }) {
+  const exams = examsOf(subject);
+  const items = exams.length <= 4
+    ? exams.map((e) => ({ href: examHref(e), label: e.nav, active: exam === e }))
+    : [{ href: reviewHref(subject), label: REVIEW[subject].title, active: !!review }];
+  return (
+    <SidebarGroup>
+      <SidebarGroupLabel>Ôn tập</SidebarGroupLabel>
+      <SidebarMenu>
+        {items.map((it) => (
+          <SidebarMenuItem key={it.href}>
+            <SidebarMenuButton asChild tooltip={it.label} isActive={it.active} className="h-auto min-h-8 font-medium">
+              <Link href={it.href} aria-current={it.active && (exam || exams.length > 4) ? 'page' : undefined}>
+                <ClipboardCheckIcon />
+                <span className="leading-snug">{it.label}</span>
+              </Link>
+            </SidebarMenuButton>
+          </SidebarMenuItem>
+        ))}
+      </SidebarMenu>
+    </SidebarGroup>
+  );
+}
 
 /**
  * Các bài học của môn đang xem, chỉ hai tầng: chủ đề (thu gọn được) → bài học.
  */
-export function NavSubject({ subject, topic, lesson }: { subject: SubjectId; topic?: TopicId; lesson?: string }) {
+export function NavSubject({ subject, topic, lesson, closed }: { subject: SubjectId; topic?: TopicId; lesson?: string; closed?: boolean }) {
   const { state, isMobile, setOpen } = useSidebar();
   return (
     <SidebarGroup>
       <SidebarGroupLabel>Các bài học</SidebarGroupLabel>
       <SidebarMenu>
         {topicsOf(subject).map((t) => {
-          // trang môn: mở hết; trang chủ đề, trang bài: chỉ mở chủ đề đang xem
-          const open = !topic || topic === t.id;
+          // trang môn: mở hết; trang chủ đề, trang bài: chỉ mở chủ đề đang xem; trang ôn tập: gập hết
+          const open = !closed && (!topic || topic === t.id);
           return (
             <Collapsible key={`${t.id}-${open}`} asChild defaultOpen={open} className="group/collapsible">
               <SidebarMenuItem>

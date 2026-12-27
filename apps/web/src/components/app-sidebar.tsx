@@ -5,7 +5,7 @@ import { usePathname, useRouter } from 'next/navigation';
 import { useEffect, useMemo, useState, type ComponentProps, type ReactNode } from 'react';
 import { BackpackIcon, BookOpenIcon, ExternalLinkIcon, FlaskConicalIcon, GraduationCapIcon, SearchIcon } from 'lucide-react';
 import { NavMain, type NavItem } from '@/components/nav-main';
-import { NavSubject } from '@/components/nav-subject';
+import { NavReview, NavSubject } from '@/components/nav-subject';
 import { LessonSlot } from '@/components/LessonSidebar';
 import { SUBJECT_ICON } from '@/components/subject-icons';
 import { SubjectSwitcher } from '@/components/subject-switcher';
@@ -35,7 +35,7 @@ import { locate } from '@/lib/locate';
  *  1. Logo, ô tìm bài
  *  2. Ô đổi môn (SubjectSwitcher)
  *  3. Bài đang mở: bài tập 1…5 và dạng đề (LessonSlot, do trang bài học vẽ vào)
- *  4. Các bài học của môn: chủ đề → bài (NavSubject). Ngoài trang chủ và trang lớp thì là lớp → môn (NavMain)
+ *  4. Các bài học của môn: chủ đề → bài (NavSubject), và đề ôn tập cuối kì (NavReview). Ngoài trang chủ và trang lớp thì là lớp → môn (NavMain)
  *  5. Đáy: Phòng thí nghiệm, rồi công cụ (Bảng tuần hoàn, Máy tính) mở trong tab mới
  */
 
@@ -174,7 +174,11 @@ export function AppSidebar(props: ComponentProps<typeof Sidebar>) {
           <>
             {here.lesson && <LessonSlot />}
             {here.subject ? (
-              <NavSubject subject={here.subject} topic={here.topic} lesson={here.lesson} />
+              <>
+                {!here.lesson && <NavReview subject={here.subject} review={here.review} exam={here.exam} />}
+                <NavSubject subject={here.subject} topic={here.topic} lesson={here.lesson} closed={here.review} />
+                {here.lesson && <NavReview subject={here.subject} />}
+              </>
             ) : (
               <NavMain key={here.grade ?? 'home'} label="Lớp và môn học" items={content} />
             )}

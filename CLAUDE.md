@@ -56,6 +56,7 @@ Spec and roadmap: `docs/architecture.md` (read it before changing contracts). Or
 | `/lop/[class]` | Subjects of one grade (`/lop/9`): grade tabs, one card per subject listing its topics (→ topic pages) |
 | `/lop/[class]/[subject]` | One subject (`/lop/9/vat-ly`): numbered contents (`TopicIndex`, anchors to the sections), then `TopicSections`: one full-width section per topic, top to bottom in order (number from `topicNo(id)`: SGK chủ đề number for Toán 5, else 1, 2, 3…; title → topic page), one lesson per row (thumbnail left, number + title + rule text, arrow; the summary is only on the topic page). Don't go back to masonry columns: they scramble the order |
 | `/lop/[class]/[subject]/chu-de/[topic]` | One topic (`/lop/9/vat-ly/chu-de/quang-hoc`; the `chu-de` segment is needed because a topic and a lesson can share a name, e.g. `vo-trai-dat`): sibling-topic tabs + lesson cards. Mismatched grade/subject/topic → 404 |
+| `/lop/[class]/[subject]/on-tap`, `/on-tap/[exam]` | End-of-term review: Toán 5 has 36 exams (`de-1`…`de-36`, học kì 1), each Grade 9 subject has `hoc-ki-1` and `hoc-ki-2`. See "Review exams" below |
 | `/lop/5/toan/van-toc-quang-duong-thoi-gian` | Bài 1 – one car; choose the unknown (v, s or t); diagram split into hour chunks |
 | `/lop/5/toan/gio-den-noi` | Bài 2 – departure/arrival time with a rest stop; analog clock + time line |
 | `/lop/5/toan/hai-xe-chuyen-dong-nguoc-chieu` | Bài 3 – toward each other (tổng vận tốc); modes: same start / red car leaves first |
@@ -210,6 +211,14 @@ src/
     sketch.ts             draw<Name>(p, scene) – stateless drawing from a plain scene object
     exercises.ts          Vật lý 9: `EXERCISES: Params[]`, the 5 preset exercises (data only)
 ```
+
+### Review exams (`/on-tap`)
+
+- `lib/exams.ts` = registry (slug, title, minutes, `examHref`, `reviewHref`; safe for client code); content in `src/exams/` is imported only by Server Components through `examData(exam)`, so a page ships just its own exam. Not part of the API catalog.
+- `lib/quiz.ts` = types and pure grading. Kinds: `chon` (4 options), `dung-sai` (statements), `dien` (blanks: numbers accept `1,5`, `1.5`, `1 050`; `chon` = pick a sign; `lech` = tolerance). Points per question come from `diem[kind]`, split evenly over its parts.
+- Grade 9 files (`toan-9-hk1.ts`…): 16 `chon` + 3 `dungSai` + 5 `ngan` = 10 points. Write the correct option FIRST; `dethi(seed, …)` shuffles, so never mention option letters in explanations. TeX in `R` templates, chemical formulas in prose with Unicode subscripts. Recompute every answer independently before committing. Term split follows the SGK order (Toán Bài 1–17 / 18–32, Lý 2–10 / 11–17, Hóa 18–25 / 26–35, Sinh 36–41 / 42–51).
+- `toan-5.json` + `public/exams/toan-5/` come from the teacher's Word file of 36 exams (credit in `REVIEW['toan-5'].source`, keep it); it also has `bai` (essays with `giai` lines, no auto grading).
+- `components/quiz/`: `useQuiz` (practice and timed trial kept apart, saved in `simbook:on-tap:<subject>:<slug>`, dropped when `revision` changes), `Quiz`, `QuestionView`, `ExamList`. Sidebar group "Ôn tập" = `NavReview`.
 
 ### Conventions
 
