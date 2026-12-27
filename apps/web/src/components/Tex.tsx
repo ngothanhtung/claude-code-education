@@ -59,8 +59,8 @@ export function Tex({ src, display = false }: { src: string; display?: boolean }
   return <span className="tex" dangerouslySetInnerHTML={{ __html: render(src, display) }} />;
 }
 
-/** Công thức (sau khi đổi \chia của cấp 2) có gạch phân số không */
-export const hasFrac = (src: string) => fracify(src).includes('\\frac');
+/** Công thức (sau khi đổi \chia của cấp 2) có gạch phân số hoặc dấu ngoặc hệ phương trình không (dòng cao 2 ô) */
+export const hasFrac = (src: string) => /\\frac|\\begin\{cases\}/.test(fracify(src));
 
 /** Nối tên quy tắc với nội dung: " = " trước phép tính bằng lời ("quãng đường : thời gian"), ": " trước công thức hoặc câu văn */
 export const ruleSep = (text: string) => (!text.startsWith('$') && / [×:+−] /.test(text) ? ' = ' : ': ');

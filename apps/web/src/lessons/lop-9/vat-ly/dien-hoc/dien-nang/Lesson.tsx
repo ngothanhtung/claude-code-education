@@ -51,9 +51,10 @@ export default function DienNangLesson() {
   const solution = (
     <>
       <Summary
+        split
         given={[
-          `${PS} = ${N(q.P)}${u('W')};\\ \\text{mỗi ngày dùng}\\ ${N(q.hours)}${u('giờ')};\\ ${q.days}${u('ngày')}`,
-          `\\text{giá điện:}\\ ${N(q.price)}${u('đồng mỗi kWh')}`,
+          `${PS} = ${N(q.P)}${u('W')};\\ ${N(q.hours)}${u('giờ mỗi ngày')};\\ ${q.days}${u('ngày')}`,
+          `${N(q.price)}${u('đồng')}/\\text{kWh}`,
         ]}
         find={['A', '\\text{Tiền điện}']}
       />

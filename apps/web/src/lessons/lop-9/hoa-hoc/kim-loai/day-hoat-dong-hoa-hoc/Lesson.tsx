@@ -11,7 +11,7 @@ import {
   f4,
 } from '@/lib/chem';
 import { fmt } from '@/lib/format';
-import { B, N, T, u } from '@/lib/tex';
+import { B, N, u } from '@/lib/tex';
 import { EXERCISES } from './exercises';
 import { drawSeries } from './sketch';
 
@@ -120,7 +120,7 @@ export default function DayHoatDongLesson() {
   ) : (
     <>
       <Step>{reason}</Step>
-      <Calc tex={`\\Rightarrow ${B(show, T('không xảy ra phản ứng, không có hiện tượng gì'))}`} />
+      <Step>{show ? 'Không xảy ra phản ứng, không có hiện tượng gì.' : <span className="blank">?</span>}</Step>
       <Answer show={show} items={['không xảy ra phản ứng']} />
     </>
   );

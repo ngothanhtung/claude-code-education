@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import {
-  BoxIcon, CalculatorIcon, CarIcon, ChartPieIcon, CylinderIcon, DecimalsArrowRightIcon, FuelIcon, GaugeIcon, HammerIcon, LandPlotIcon,
-  LightbulbIcon, MountainIcon, PackageOpenIcon, PercentIcon, PizzaIcon, ShapesIcon, WheatIcon, WineIcon, ZapIcon,
+  BoxIcon, CalculatorIcon, CarIcon, ChartColumnIcon, ChartPieIcon, ChartSplineIcon, CircleDotIcon, CylinderIcon, DecimalsArrowRightIcon, DicesIcon, FuelIcon, GaugeIcon, HammerIcon, LandPlotIcon,
+  LightbulbIcon, MagnetIcon, MountainIcon, PackageOpenIcon, PentagonIcon, PercentIcon, PizzaIcon, RadicalIcon, ScaleIcon, ShapesIcon, TriangleRightIcon, VariableIcon, WheatIcon, WindIcon, WineIcon, ZapIcon,
 } from 'lucide-react';
 import type { TopicId } from '@/lib/lessons';
 
@@ -17,10 +17,21 @@ export const TOPIC_ICON: Record<TopicId, ReactNode> = {
   'dien-tich-the-tich-hinh-khoi': <PackageOpenIcon />,
   'chuyen-dong': <CarIcon />,
   'thong-ke-xac-suat': <ChartPieIcon />,
+  'phuong-trinh-bac-nhat-hai-an': <VariableIcon />,
+  'phuong-trinh-bat-phuong-trinh': <ScaleIcon />,
+  'can-bac-hai-can-bac-ba': <RadicalIcon />,
+  'he-thuc-luong': <TriangleRightIcon />,
+  'duong-tron': <CircleDotIcon />,
+  'ham-so-phuong-trinh-bac-hai': <ChartSplineIcon />,
+  'tan-so': <ChartColumnIcon />,
+  'xac-suat': <DicesIcon />,
+  'ngoai-tiep-noi-tiep': <PentagonIcon />,
   'hinh-khoi': <CylinderIcon />,
   'nang-luong-co-hoc': <GaugeIcon />,
   'quang-hoc': <LightbulbIcon />,
   'dien-hoc': <ZapIcon />,
+  'dien-tu': <MagnetIcon />,
+  'nang-luong-cuoc-song': <WindIcon />,
   'kim-loai': <HammerIcon />,
   hydrocarbon: <FuelIcon />,
   'ruou-axit': <WineIcon />,

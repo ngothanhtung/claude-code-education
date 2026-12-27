@@ -76,11 +76,11 @@ export default function CamUngLesson() {
     <>
       <Step>Dòng điện cảm ứng xuất hiện khi số đường sức từ xuyên qua tiết diện cuộn dây dẫn kín biến thiên.</Step>
       <Step>Khi đưa nam châm vào: số đường sức từ qua cuộn dây tăng</Step>
-      <Calc tex={`\\Rightarrow ${B(show, '\\text{có dòng điện cảm ứng, kim điện kế lệch}')}`} />
+      <Step>{show ? 'Có dòng điện cảm ứng, kim điện kế lệch.' : blank}</Step>
       <Step>Khi giữ yên nam châm: số đường sức từ không đổi</Step>
-      <Calc tex={`\\Rightarrow ${B(show, '\\text{không có dòng điện cảm ứng, kim chỉ số 0}')}`} />
+      <Step>{show ? 'Không có dòng điện cảm ứng, kim chỉ số 0.' : blank}</Step>
       <Step>Khi kéo nam châm ra: số đường sức từ giảm</Step>
-      <Calc tex={`\\Rightarrow ${B(show, '\\text{có dòng điện cảm ứng ngược chiều lúc đưa vào}')}`} />
+      <Step>{show ? 'Có dòng điện cảm ứng, ngược chiều với lúc đưa vào.' : blank}</Step>
       <Step>{show ? 'Di chuyển nam châm càng nhanh, cuộn dây càng nhiều vòng thì dòng điện cảm ứng càng mạnh.' : blank}</Step>
       <Answer
         show={show}

@@ -1,7 +1,9 @@
 'use client';
 
 import { Fragment, useState, type ReactNode } from 'react';
+import type { Exercises } from '@/hooks/useExercises';
 import type { Simulation } from '@/hooks/useSimulation';
+import { fmtG } from '@/lib/format';
 
 /** Màu theo vai trò: t = mực tím (số liệu chung), a = xe đỏ, b = xe xanh */
 export type Tone = 't' | 'a' | 'b';
@@ -45,6 +47,30 @@ export function RangeField({ id, label, tone, min, max, step, value, display, on
         onChange={(e) => onChange(Number(e.target.value))}
       />
     </div>
+  );
+}
+
+type NumberKey<P> = { [K in keyof P]: P[K] extends number ? K : never }[keyof P] & string;
+
+/** Thanh trượt nối thẳng với một số liệu của bài (`ex.params[k]`); `nonZero` bỏ qua giá trị 0 */
+export function ParamField<P>({ ex, k, label, tone = 't', min, max, step = 1, unit = '', nonZero = false }: {
+  ex: Pick<Exercises<P>, 'params' | 'edit'>;
+  k: NumberKey<P>;
+  label: string;
+  tone?: Tone;
+  min: number;
+  max: number;
+  step?: number;
+  unit?: string;
+  nonZero?: boolean;
+}) {
+  const value = ex.params[k] as number;
+  const gap = unit === '' || unit === '%' || unit === '°' ? '' : ' ';
+  return (
+    <RangeField
+      id={k} label={label} tone={tone} min={min} max={max} step={step} value={value} display={`${fmtG(value)}${gap}${unit}`}
+      onChange={(x) => ex.edit({ [k]: nonZero && x === 0 ? (value > 0 ? -step : step) : x } as unknown as Partial<P>)}
+    />
   );
 }
 

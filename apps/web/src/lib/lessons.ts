@@ -23,17 +23,21 @@ export const SUBJECTS = [
     note: 'Theo mục lục SGK Toán 5, bộ Kết nối tri thức với cuộc sống. Mỗi bài ghi số bài tương ứng trong sách. Chủ đề 6 và 12 là phần ôn tập, chưa có mô phỏng.',
     calculator: false, periodicTable: false,
   },
-  { id: 'toan-9', slug: 'toan', grade: 'lop-9', title: 'Toán', note: '', calculator: true, periodicTable: false },
+  {
+    id: 'toan-9', slug: 'toan', grade: 'lop-9', title: 'Toán',
+    note: 'Theo mục lục SGK Toán 9, bộ Kết nối tri thức với cuộc sống. Mỗi bài ghi số bài tương ứng trong sách.',
+    calculator: true, periodicTable: false,
+  },
   {
     id: 'vat-ly-9', slug: 'vat-ly', grade: 'lop-9', title: 'Vật lý',
-    note: 'Phần Vật lý của môn Khoa học tự nhiên 9.',
+    note: 'Phần Vật lý trong SGK Khoa học tự nhiên 9, bộ Kết nối tri thức với cuộc sống (chương 1 đến 5). Mỗi bài ghi số bài tương ứng trong sách.',
     /** Hiện nút "Máy tính" (máy tính khoa học nổi) trong mọi bài của môn */
     calculator: true,
     periodicTable: false,
   },
   {
     id: 'hoa-hoc-9', slug: 'hoa-hoc', grade: 'lop-9', title: 'Hóa học',
-    note: 'Phần Hóa học của môn Khoa học tự nhiên 9 (Kết nối tri thức): kim loại, phi kim, hydrocarbon và nhiên liệu.',
+    note: 'Phần Hóa học trong SGK Khoa học tự nhiên 9, bộ Kết nối tri thức với cuộc sống (chương 6 đến 10). Mỗi bài ghi số bài tương ứng trong sách.',
     calculator: true,
     /** Hiện nút "Bảng tuần hoàn" (tra cứu nguyên tố, tính khối lượng mol) */
     periodicTable: true,
@@ -106,9 +110,63 @@ export const TOPICS = [
     intro: 'Đọc biểu đồ hình quạt tròn, làm thí nghiệm nhiều lần rồi ghi lại kết quả.',
   },
   {
+    id: 'phuong-trinh-bac-nhat-hai-an',
+    subject: 'toan-9',
+    title: 'Phương trình và hệ hai phương trình bậc nhất hai ẩn',
+    intro: 'Vẽ các đường thẳng nghiệm, tìm điểm chung của chúng rồi đối chiếu với bài giải bên dưới.',
+  },
+  {
+    id: 'phuong-trinh-bat-phuong-trinh',
+    subject: 'toan-9',
+    title: 'Phương trình và bất phương trình bậc nhất một ẩn',
+    intro: 'Thử các số trên trục số, xem đồ thị cắt nhau ở đâu rồi đối chiếu với bài giải bên dưới.',
+  },
+  {
+    id: 'can-bac-hai-can-bac-ba',
+    subject: 'toan-9',
+    title: 'Căn bậc hai và căn bậc ba',
+    intro: 'Tìm cạnh hình vuông từ diện tích, cạnh hình lập phương từ thể tích và biến đổi biểu thức chứa căn bằng hình.',
+  },
+  {
+    id: 'he-thuc-luong',
+    subject: 'toan-9',
+    title: 'Hệ thức lượng trong tam giác vuông',
+    intro: 'Đổi cạnh và góc của tam giác vuông, đo chiều cao gián tiếp rồi đối chiếu với bài giải bên dưới.',
+  },
+  {
+    id: 'duong-tron',
+    subject: 'toan-9',
+    title: 'Đường tròn',
+    intro: 'Di chuyển điểm, đường thẳng và đường tròn để thấy vị trí tương đối; tính độ dài cung và diện tích hình quạt.',
+  },
+  {
+    id: 'ham-so-phuong-trinh-bac-hai',
+    subject: 'toan-9',
+    title: 'Hàm số y = ax² (a ≠ 0). Phương trình bậc hai một ẩn',
+    intro: 'Vẽ parabol, tìm chỗ parabol cắt trục Ox rồi đối chiếu với cách giải bằng công thức nghiệm.',
+  },
+  {
+    id: 'tan-so',
+    subject: 'toan-9',
+    title: 'Tần số và tần số tương đối',
+    intro: 'Đếm từng số liệu, dựng bảng và biểu đồ rồi đối chiếu với bài giải bên dưới.',
+  },
+  {
+    id: 'xac-suat',
+    subject: 'toan-9',
+    title: 'Xác suất của biến cố trong một số mô hình xác suất đơn giản',
+    intro: 'Liệt kê mọi kết quả có thể của phép thử, đếm kết quả thuận lợi rồi tính xác suất.',
+  },
+  {
+    id: 'ngoai-tiep-noi-tiep',
+    subject: 'toan-9',
+    title: 'Đường tròn ngoại tiếp và đường tròn nội tiếp',
+    intro: 'Di chuyển đỉnh trên đường tròn, dựng đường tròn ngoại tiếp, nội tiếp và quay đa giác đều.',
+  },
+  {
     id: 'hinh-khoi',
     subject: 'toan-9',
-    title: 'Hình khối trong thực tiễn',
+    title: 'Một số hình khối trong thực tiễn',
     intro: 'Xoay hình 3D, đổi kích thước, xem mặt xung quanh trải phẳng hoặc đổ nước rồi đối chiếu với bài giải bên dưới.',
   },
   {
@@ -120,25 +178,37 @@ export const TOPICS = [
   {
     id: 'quang-hoc',
     subject: 'vat-ly-9',
-    title: 'Quang học',
+    title: 'Ánh sáng',
     intro: 'Đổi góc tới, môi trường, vị trí vật; xem đường truyền tia sáng rồi đối chiếu với bài giải bên dưới.',
   },
   {
     id: 'dien-hoc',
     subject: 'vat-ly-9',
-    title: 'Điện học',
+    title: 'Điện',
     intro: 'Đổi hiệu điện thế, điện trở, cách mắc; quan sát dòng điện trong mạch rồi đối chiếu với bài giải bên dưới.',
+  },
+  {
+    id: 'dien-tu',
+    subject: 'vat-ly-9',
+    title: 'Điện từ',
+    intro: 'Di chuyển nam châm, quay khung dây, đổi tần số; quan sát dòng điện xoay chiều rồi đối chiếu với bài giải bên dưới.',
+  },
+  {
+    id: 'nang-luong-cuoc-song',
+    subject: 'vat-ly-9',
+    title: 'Năng lượng với cuộc sống',
+    intro: 'Theo dõi năng lượng từ Mặt Trời, nhiên liệu hóa thạch, gió và nước chuyển thành điện năng rồi đối chiếu với bài giải bên dưới.',
   },
   {
     id: 'kim-loai',
     subject: 'hoa-hoc-9',
-    title: 'Kim loại và phi kim',
+    title: 'Kim loại. Sự khác nhau cơ bản giữa phi kim và kim loại',
     intro: 'Chọn kim loại, dung dịch, khối lượng; quan sát phản ứng trong ống nghiệm rồi đối chiếu với bài giải bên dưới.',
   },
   {
     id: 'hydrocarbon',
     subject: 'hoa-hoc-9',
-    title: 'Hydrocarbon và nhiên liệu',
+    title: 'Chất hữu cơ. Hydrocarbon và nguồn nhiên liệu',
     intro: 'Quan sát mô hình phân tử và phương trình hóa học động, đổi lượng chất rồi đối chiếu với bài giải bên dưới.',
   },
   {
@@ -156,7 +226,7 @@ export const TOPICS = [
   {
     id: 'vo-trai-dat',
     subject: 'hoa-hoc-9',
-    title: 'Tài nguyên từ vỏ Trái Đất',
+    title: 'Khai thác tài nguyên từ vỏ Trái Đất',
     intro: 'Khoáng vật, đá vôi, silicate và nhiên liệu hóa thạch: tính lượng kim loại, sản phẩm và khí CO₂ thải ra.',
   },
 ] as const satisfies readonly { id: string; subject: SubjectId; title: string; intro: string }[];
@@ -436,10 +506,301 @@ export const LESSONS = [
     rule: { term: 'Tỉ số', text: 'số lần lặp lại của sự kiện : tổng số lần thực hiện' },
   },
 
-  // ---------------- Toán 9: Hình khối trong thực tiễn ----------------
+  // ---------------- Toán 9: theo mục lục SGK Kết nối tri thức (sgk = bài tương ứng trong sách) ----------------
+  {
+    slug: 'khai-niem-he-phuong-trinh',
+    topic: 'phuong-trinh-bac-nhat-hai-an',
+    sgk: 'Bài 1',
+    nav: 'Khái niệm hệ phương trình',
+    title: 'Khái niệm phương trình và hệ hai phương trình bậc nhất hai ẩn',
+    summary:
+      'Vẽ đường thẳng biểu diễn các nghiệm, đặt cặp số đã cho lên mặt phẳng tọa độ để xem cặp số đó có là nghiệm hay không.',
+    rule: { term: 'Nghiệm của hệ', text: 'cặp số là nghiệm chung của cả hai phương trình' },
+  },
+  {
+    slug: 'giai-he-phuong-trinh',
+    topic: 'phuong-trinh-bac-nhat-hai-an',
+    sgk: 'Bài 2',
+    nav: 'Giải hệ phương trình',
+    title: 'Giải hệ hai phương trình bậc nhất hai ẩn',
+    summary:
+      'Giải bằng phương pháp thế hoặc cộng đại số, so nghiệm với giao điểm của hai đường thẳng.',
+    rule: { term: 'Cộng đại số', text: 'cộng hoặc trừ từng vế để khử một ẩn' },
+  },
+  {
+    slug: 'lap-he-phuong-trinh',
+    topic: 'phuong-trinh-bac-nhat-hai-an',
+    sgk: 'Bài 3',
+    nav: 'Lập hệ phương trình',
+    title: 'Giải bài toán bằng cách lập hệ phương trình',
+    summary:
+      'Lập bảng tóm tắt theo hai ẩn, đọc từng hàng thành một phương trình rồi giải hệ.',
+    rule: { term: 'Lập hệ', text: 'chọn hai ẩn, mỗi điều kiện của đề cho một phương trình' },
+  },
+  {
+    slug: 'phuong-trinh-quy-ve-bac-nhat',
+    topic: 'phuong-trinh-bat-phuong-trinh',
+    sgk: 'Bài 4',
+    nav: 'Phương trình quy về bậc nhất',
+    title: 'Phương trình quy về phương trình bậc nhất một ẩn',
+    summary:
+      'Giải phương trình tích và phương trình chứa ẩn ở mẫu, xem nghiệm trên đồ thị và các giá trị phải loại.',
+    rule: { term: 'Phương trình tích', text: '$A \\times B = 0$ khi $A = 0$ hoặc $B = 0$' },
+  },
+  {
+    slug: 'bat-dang-thuc',
+    topic: 'phuong-trinh-bat-phuong-trinh',
+    sgk: 'Bài 5',
+    nav: 'Bất đẳng thức',
+    title: 'Bất đẳng thức và tính chất',
+    summary:
+      'Cộng hoặc nhân hai số trên trục số với cùng một số để thấy khi nào thứ tự giữ nguyên, khi nào đảo lại.',
+    rule: { term: 'Nhân với số âm', text: 'bất đẳng thức đổi chiều' },
+  },
+  {
+    slug: 'bat-phuong-trinh-bac-nhat',
+    topic: 'phuong-trinh-bat-phuong-trinh',
+    sgk: 'Bài 6',
+    nav: 'Bất phương trình',
+    title: 'Bất phương trình bậc nhất một ẩn',
+    summary:
+      'Thử từng số nguyên trên trục số để thấy tập nghiệm, rồi giải bằng quy tắc chuyển vế và quy tắc nhân.',
+    rule: { term: 'Nhân với số âm', text: 'đổi chiều của bất phương trình' },
+  },
+  {
+    slug: 'can-bac-hai',
+    topic: 'can-bac-hai-can-bac-ba',
+    sgk: 'Bài 7',
+    nav: 'Căn bậc hai',
+    title: 'Căn bậc hai và căn thức bậc hai',
+    summary:
+      'Tìm cạnh của hình vuông khi biết diện tích; tìm điều kiện xác định và tính giá trị của căn thức bậc hai.',
+    rule: { term: 'Căn bậc hai của a', text: 'số $x$ sao cho $x^2 = a$ (với $a \\ge 0$)' },
+  },
+  {
+    slug: 'khai-can-nhan-chia',
+    topic: 'can-bac-hai-can-bac-ba',
+    sgk: 'Bài 8',
+    nav: 'Khai căn với nhân, chia',
+    title: 'Khai căn bậc hai với phép nhân và phép chia',
+    summary:
+      'Xếp các hình vuông có cạnh là căn bậc hai để thấy quy tắc khai căn của một tích, một thương.',
+    rule: { term: 'Khai căn một tích', text: '$\\sqrt{a \\times b} = \\sqrt{a} \\times \\sqrt{b}$ với $a, b \\ge 0$' },
+  },
+  {
+    slug: 'bien-doi-can-thuc',
+    topic: 'can-bac-hai-can-bac-ba',
+    sgk: 'Bài 9',
+    nav: 'Biến đổi, rút gọn',
+    title: 'Biến đổi đơn giản và rút gọn biểu thức chứa căn thức bậc hai',
+    summary:
+      'Đưa thừa số ra ngoài dấu căn, trục căn thức ở mẫu và rút gọn bằng cách ghép các đoạn bằng nhau.',
+    rule: { term: 'Đưa thừa số ra ngoài dấu căn', text: '$\\sqrt{a^2 \\times b} = a\\sqrt{b}$ với $a, b \\ge 0$' },
+  },
+  {
+    slug: 'can-bac-ba',
+    topic: 'can-bac-hai-can-bac-ba',
+    sgk: 'Bài 10',
+    nav: 'Căn bậc ba',
+    title: 'Căn bậc ba và căn thức bậc ba',
+    summary:
+      'Xếp hình lập phương theo từng lớp để tìm cạnh từ thể tích; tính giá trị của căn thức bậc ba.',
+    rule: { term: 'Căn bậc ba của a', text: 'số $x$ sao cho $x^3 = a$' },
+  },
+  {
+    slug: 'ti-so-luong-giac',
+    topic: 'he-thuc-luong',
+    sgk: 'Bài 11',
+    nav: 'Tỉ số lượng giác',
+    title: 'Tỉ số lượng giác của góc nhọn',
+    summary:
+      'Đổi hai cạnh góc vuông, đọc sin, côsin, tang, côtang và tìm số đo góc nhọn.',
+    rule: { term: 'Tang của góc nhọn', text: '$\\tan\\alpha$ là tỉ số của cạnh đối và cạnh kề' },
+  },
+  {
+    slug: 'he-thuc-canh-goc',
+    topic: 'he-thuc-luong',
+    sgk: 'Bài 12',
+    nav: 'Hệ thức cạnh và góc',
+    title: 'Một số hệ thức giữa cạnh, góc trong tam giác vuông và ứng dụng',
+    summary:
+      'Tính chiều cao của tháp từ góc nhìn, tính độ cao mà chiếc thang chạm tới trên tường.',
+    rule: { term: 'Cạnh góc vuông', text: 'cạnh huyền nhân sin góc đối, hoặc cạnh góc vuông kia nhân tang góc đối' },
+  },
+  {
+    slug: 'mo-dau-duong-tron',
+    topic: 'duong-tron',
+    sgk: 'Bài 13',
+    nav: 'Mở đầu về đường tròn',
+    title: 'Mở đầu về đường tròn',
+    summary:
+      'Xét một điểm nằm trong, nằm trên hay nằm ngoài đường tròn và tìm các điểm đối xứng trên đường tròn.',
+    rule: { term: 'Điểm nằm trên đường tròn', text: 'khoảng cách từ điểm đó đến tâm bằng bán kính' },
+  },
+  {
+    slug: 'cung-va-day',
+    topic: 'duong-tron',
+    sgk: 'Bài 14',
+    nav: 'Cung và dây',
+    title: 'Cung và dây của một đường tròn',
+    summary:
+      'Đổi góc ở tâm để đọc số đo cung nhỏ, cung lớn; tính độ dài dây từ khoảng cách đến tâm.',
+    rule: { term: 'Số đo cung nhỏ', text: 'bằng số đo góc ở tâm chắn cung đó' },
+  },
+  {
+    slug: 'do-dai-cung-hinh-quat',
+    topic: 'duong-tron',
+    sgk: 'Bài 15',
+    nav: 'Cung, hình quạt, vành khuyên',
+    title: 'Độ dài của cung tròn. Diện tích hình quạt tròn và hình vành khuyên',
+    summary:
+      'Quét bán kính theo góc ở tâm để thấy cung và hình quạt là một phần của đường tròn, hình tròn.',
+    rule: { term: 'Độ dài cung n°', text: '$l = \\frac{n}{180} \\times \\pi \\times R$' },
+  },
+  {
+    slug: 'duong-thang-duong-tron',
+    topic: 'duong-tron',
+    sgk: 'Bài 16',
+    nav: 'Đường thẳng và đường tròn',
+    title: 'Vị trí tương đối của đường thẳng và đường tròn',
+    summary:
+      'Đưa đường thẳng lại gần tâm để thấy lúc nào đường thẳng cắt, tiếp xúc hay không giao nhau với đường tròn; tính độ dài tiếp tuyến.',
+    rule: { term: 'Đường thẳng tiếp xúc với đường tròn', text: '$d = R$' },
+  },
+  {
+    slug: 'hai-duong-tron',
+    topic: 'duong-tron',
+    sgk: 'Bài 17',
+    nav: 'Hai đường tròn',
+    title: 'Vị trí tương đối của hai đường tròn',
+    summary:
+      'Kéo hai tâm lại gần nhau và so sánh khoảng cách hai tâm với tổng, hiệu hai bán kính.',
+    rule: { term: 'Hai đường tròn cắt nhau', text: '$R - r < OO\' < R + r$' },
+  },
+  {
+    slug: 'ham-so-bac-hai',
+    topic: 'ham-so-phuong-trinh-bac-hai',
+    sgk: 'Bài 18',
+    nav: 'Hàm số y = ax²',
+    title: 'Hàm số y = ax² (a ≠ 0)',
+    summary:
+      'Đánh dấu từng điểm rồi nối thành parabol; tìm hệ số a khi biết một điểm của đồ thị.',
+    rule: { term: 'Đồ thị y = ax²', text: 'parabol có đỉnh $O$, trục đối xứng $Oy$' },
+  },
+  {
+    slug: 'phuong-trinh-bac-hai',
+    topic: 'ham-so-phuong-trinh-bac-hai',
+    sgk: 'Bài 19',
+    nav: 'Phương trình bậc hai',
+    title: 'Phương trình bậc hai một ẩn',
+    summary:
+      'Tính biệt thức để biết số nghiệm, so nghiệm với các điểm parabol cắt trục Ox.',
+    rule: { term: 'Biệt thức', text: '$\\Delta = b^2 - 4ac$' },
+  },
+  {
+    slug: 'dinh-li-viete',
+    topic: 'ham-so-phuong-trinh-bac-hai',
+    sgk: 'Bài 20',
+    nav: 'Định lí Viète',
+    title: 'Định lí Viète và ứng dụng',
+    summary:
+      'Tính tổng và tích hai nghiệm mà không cần giải phương trình; tìm hai số khi biết tổng và tích.',
+    rule: { term: 'Định lí Viète', text: '$x_1 + x_2 = -\\frac{b}{a}$; $x_1x_2 = \\frac{c}{a}$' },
+  },
+  {
+    slug: 'lap-phuong-trinh',
+    topic: 'ham-so-phuong-trinh-bac-hai',
+    sgk: 'Bài 21',
+    nav: 'Lập phương trình',
+    title: 'Giải bài toán bằng cách lập phương trình',
+    summary:
+      'Đặt ẩn trên hình vẽ, lập phương trình bậc hai từ diện tích rồi chọn nghiệm phù hợp.',
+    rule: { term: 'Trả lời bài toán', text: 'chỉ nhận nghiệm thỏa mãn điều kiện của ẩn' },
+  },
+  {
+    slug: 'tan-so-tuong-doi',
+    topic: 'tan-so',
+    sgk: 'Bài 22, 23',
+    nav: 'Tần số, tần số tương đối',
+    title: 'Tần số và tần số tương đối. Bảng và biểu đồ',
+    summary:
+      'Đếm từng số liệu để lập bảng tần số, tính tần số tương đối và dựng biểu đồ cột.',
+    rule: { term: 'Tần số tương đối', text: '$f = \\frac{m}{n} \\times 100\\%$' },
+  },
+  {
+    slug: 'tan-so-ghep-nhom',
+    topic: 'tan-so',
+    sgk: 'Bài 24',
+    nav: 'Ghép nhóm',
+    title: 'Tần số, tần số tương đối ghép nhóm',
+    summary:
+      'Xếp số liệu vào từng nhóm, dựng biểu đồ cột và biểu đồ đoạn thẳng của số liệu ghép nhóm.',
+    rule: { term: 'Nhóm [a; b)', text: 'gồm các giá trị $x$ với $a \\le x < b$' },
+  },
+  {
+    slug: 'khong-gian-mau',
+    topic: 'xac-suat',
+    sgk: 'Bài 25',
+    nav: 'Không gian mẫu',
+    title: 'Phép thử ngẫu nhiên và không gian mẫu',
+    summary:
+      'Lập bảng để liệt kê mọi kết quả có thể của một phép thử gồm hai bước.',
+    rule: { term: 'Không gian mẫu', text: 'tập hợp tất cả các kết quả có thể của phép thử' },
+  },
+  {
+    slug: 'xac-suat-bien-co',
+    topic: 'xac-suat',
+    sgk: 'Bài 26',
+    nav: 'Xác suất của biến cố',
+    title: 'Xác suất của biến cố liên quan tới phép thử',
+    summary:
+      'Tô các kết quả thuận lợi trong bảng kết quả của hai con xúc xắc hoặc trong hộp thẻ rồi tính xác suất.',
+    rule: { term: 'Xác suất của biến cố E', text: '$P(E) = \\frac{n(E)}{n(\\Omega)}$' },
+  },
+  {
+    slug: 'goc-noi-tiep',
+    topic: 'ngoai-tiep-noi-tiep',
+    sgk: 'Bài 27',
+    nav: 'Góc nội tiếp',
+    title: 'Góc nội tiếp',
+    summary:
+      'Cho đỉnh chạy trên cung lớn để thấy góc nội tiếp không đổi và luôn bằng nửa góc ở tâm.',
+    rule: { term: 'Góc nội tiếp', text: 'bằng nửa số đo của cung bị chắn' },
+  },
+  {
+    slug: 'duong-tron-tam-giac',
+    topic: 'ngoai-tiep-noi-tiep',
+    sgk: 'Bài 28',
+    nav: 'Tam giác',
+    title: 'Đường tròn ngoại tiếp và đường tròn nội tiếp của một tam giác',
+    summary:
+      'Dựng hai đường tròn của tam giác vuông, tam giác đều và tính bán kính của chúng.',
+    rule: { term: 'Tam giác vuông', text: 'tâm đường tròn ngoại tiếp là trung điểm của cạnh huyền' },
+  },
+  {
+    slug: 'tu-giac-noi-tiep',
+    topic: 'ngoai-tiep-noi-tiep',
+    sgk: 'Bài 29',
+    nav: 'Tứ giác nội tiếp',
+    title: 'Tứ giác nội tiếp',
+    summary:
+      'Đổi hai góc của tứ giác nội tiếp để thấy tổng hai góc đối luôn bằng 180°; tính bán kính đường tròn ngoại tiếp hình chữ nhật.',
+    rule: { term: 'Tứ giác nội tiếp', text: 'tổng hai góc đối nhau bằng $180^\\circ$' },
+  },
+  {
+    slug: 'da-giac-deu',
+    topic: 'ngoai-tiep-noi-tiep',
+    sgk: 'Bài 30',
+    nav: 'Đa giác đều',
+    title: 'Đa giác đều',
+    summary:
+      'Tính góc của đa giác đều và quay đa giác quanh tâm để xem khi nào hình trùng với chính nó.',
+    rule: { term: 'Phép quay giữ nguyên đa giác đều n cạnh', text: 'góc quay là bội của $\\frac{360^\\circ}{n}$' },
+  },
   {
     slug: 'hinh-tru',
     topic: 'hinh-khoi',
+    sgk: 'Bài 31',
     nav: 'Hình trụ',
     title: 'Hình trụ',
     summary:
@@ -449,17 +810,29 @@ export const LESSONS = [
   {
     slug: 'hinh-non',
     topic: 'hinh-khoi',
+    sgk: 'Bài 31',
     nav: 'Hình nón',
     title: 'Hình nón',
     summary:
       'Quay tam giác vuông một vòng để tạo hình nón, trải mặt xung quanh thành hình quạt tròn, đổ ba lần nước từ hình nón cho đầy hình trụ cùng đáy, cùng chiều cao.',
     rule: { term: 'Thể tích hình nón', text: '$V = \\frac{1}{3} \\times \\pi \\times r^2 \\times h$' },
   },
+  {
+    slug: 'hinh-cau',
+    topic: 'hinh-khoi',
+    sgk: 'Bài 32',
+    nav: 'Hình cầu',
+    title: 'Hình cầu',
+    summary:
+      'So mặt cầu với bốn hình tròn lớn và so hình cầu với hình trụ vừa khít để thấy công thức tính diện tích, thể tích.',
+    rule: { term: 'Thể tích hình cầu', text: '$V = \\frac{4}{3} \\times \\pi \\times R^3$' },
+  },
 
   // ---------------- Vật lý 9: Năng lượng cơ học ----------------
   {
     slug: 'dong-nang',
     topic: 'nang-luong-co-hoc',
+    sgk: 'Bài 2',
     nav: 'Động năng',
     title: 'Động năng',
     summary:
@@ -469,6 +842,7 @@ export const LESSONS = [
   {
     slug: 'the-nang',
     topic: 'nang-luong-co-hoc',
+    sgk: 'Bài 2',
     nav: 'Thế năng',
     title: 'Thế năng trọng trường',
     summary:
@@ -478,6 +852,7 @@ export const LESSONS = [
   {
     slug: 'co-nang',
     topic: 'nang-luong-co-hoc',
+    sgk: 'Bài 3',
     nav: 'Cơ năng',
     title: 'Cơ năng, bảo toàn cơ năng',
     summary:
@@ -487,6 +862,7 @@ export const LESSONS = [
   {
     slug: 'cong-co-hoc',
     topic: 'nang-luong-co-hoc',
+    sgk: 'Bài 4',
     nav: 'Công',
     title: 'Công cơ học',
     summary:
@@ -496,26 +872,19 @@ export const LESSONS = [
   {
     slug: 'cong-suat',
     topic: 'nang-luong-co-hoc',
+    sgk: 'Bài 4',
     nav: 'Công suất',
     title: 'Công suất',
     summary:
       'Hai cần cẩu nâng hai kiện hàng cùng lúc. Máy nào thực hiện công nhiều hơn chưa chắc đã khỏe hơn: phải so sánh công thực hiện trong 1 giây.',
     rule: { term: 'Công suất', text: '$\\mathscr{P} = A \\chia t$' },
   },
-  {
-    slug: 'nha-may-thuy-dien',
-    topic: 'nang-luong-co-hoc',
-    nav: 'Thủy điện',
-    title: 'Ứng dụng: nhà máy thủy điện',
-    summary:
-      'Nước từ hồ chứa trên cao chảy xuống làm quay tuabin. Theo dõi thế năng của nước chuyển thành động năng rồi thành điện năng, và tính công suất điện.',
-    rule: { term: 'Hiệu suất', text: '$H = \\mathscr{P}_\\text{có ích} \\chia \\mathscr{P}_\\text{toàn phần}$' },
-  },
 
-  // ---------------- Vật lý 9: Quang học ----------------
+  // ---------------- Vật lý 9: Ánh sáng ----------------
   {
     slug: 'khuc-xa-anh-sang',
     topic: 'quang-hoc',
+    sgk: 'Bài 5',
     nav: 'Khúc xạ',
     title: 'Khúc xạ ánh sáng',
     summary:
@@ -525,6 +894,7 @@ export const LESSONS = [
   {
     slug: 'phan-xa-toan-phan',
     topic: 'quang-hoc',
+    sgk: 'Bài 6',
     nav: 'Phản xạ toàn phần',
     title: 'Phản xạ toàn phần',
     summary:
@@ -534,6 +904,7 @@ export const LESSONS = [
   {
     slug: 'lang-kinh',
     topic: 'quang-hoc',
+    sgk: 'Bài 7',
     nav: 'Lăng kính',
     title: 'Lăng kính',
     summary:
@@ -543,6 +914,7 @@ export const LESSONS = [
   {
     slug: 'thau-kinh',
     topic: 'quang-hoc',
+    sgk: 'Bài 8',
     nav: 'Thấu kính',
     title: 'Thấu kính hội tụ, thấu kính phân kỳ',
     summary:
@@ -550,19 +922,31 @@ export const LESSONS = [
     rule: { term: 'Tia qua quang tâm', text: 'truyền thẳng' },
   },
   {
-    slug: 'kinh-lup-do-tieu-cu',
+    slug: 'do-tieu-cu',
     topic: 'quang-hoc',
-    nav: 'Kính lúp, tiêu cự',
-    title: 'Kính lúp và đo tiêu cự thấu kính',
+    sgk: 'Bài 9',
+    nav: 'Đo tiêu cự',
+    title: 'Thực hành đo tiêu cự của thấu kính hội tụ',
     summary:
-      'Kính lúp cho ảnh ảo lớn hơn vật với số bội giác G = 25 : f. Trên băng quang học, dịch thấu kính và màn để tìm ảnh rõ nét bằng vật rồi tính tiêu cự.',
+      'Trên băng quang học, dịch thấu kính và màn để ảnh rõ nét, cao bằng vật, rồi tính tiêu cự. Đo ba lần và lấy giá trị trung bình.',
+    rule: { term: 'Tiêu cự', text: '$f = (d + d\') \\chia 4$' },
+  },
+  {
+    slug: 'kinh-lup',
+    topic: 'quang-hoc',
+    sgk: 'Bài 10',
+    nav: 'Kính lúp',
+    title: 'Kính lúp. Bài tập thấu kính',
+    summary:
+      'Đặt vật trong khoảng tiêu cự của kính lúp để có ảnh ảo lớn hơn vật, tính số bội giác; tìm tiêu cự của thấu kính khi biết ảnh thật cao gấp mấy lần vật.',
     rule: { term: 'Số bội giác kính lúp', text: '$G = 25 \\chia f$ ($f$ tính bằng cm)' },
   },
 
-  // ---------------- Vật lý 9: Điện học ----------------
+  // ---------------- Vật lý 9: Điện ----------------
   {
     slug: 'dien-tro-dinh-luat-om',
     topic: 'dien-hoc',
+    sgk: 'Bài 11',
     nav: 'Định luật Ohm',
     title: 'Điện trở, định luật Ohm',
     summary:
@@ -572,6 +956,7 @@ export const LESSONS = [
   {
     slug: 'mach-noi-tiep-song-song',
     topic: 'dien-hoc',
+    sgk: 'Bài 12',
     nav: 'Nối tiếp, song song',
     title: 'Đoạn mạch nối tiếp, đoạn mạch song song',
     summary:
@@ -581,6 +966,7 @@ export const LESSONS = [
   {
     slug: 'cong-suat-dien',
     topic: 'dien-hoc',
+    sgk: 'Bài 13',
     nav: 'Công suất điện',
     title: 'Công suất điện',
     summary:
@@ -590,26 +976,73 @@ export const LESSONS = [
   {
     slug: 'dien-nang',
     topic: 'dien-hoc',
+    sgk: 'Bài 13',
     nav: 'Điện năng',
     title: 'Điện năng, tiền điện',
     summary:
       'Ấm điện, nồi cơm điện, quạt, máy điều hòa dùng mỗi ngày. Công tơ điện đếm điện năng tiêu thụ theo kWh để tính tiền điện.',
     rule: { term: 'Điện năng', text: '$A = \\mathscr{P} \\times t$' },
   },
+
+  // ---------------- Vật lý 9: Điện từ ----------------
   {
     slug: 'cam-ung-dien-tu',
-    topic: 'dien-hoc',
+    topic: 'dien-tu',
+    sgk: 'Bài 14',
     nav: 'Cảm ứng điện từ',
     title: 'Cảm ứng điện từ, dòng điện xoay chiều',
     summary:
       'Đưa nam châm vào, giữ yên rồi kéo ra khỏi cuộn dây để thấy khi nào có dòng điện cảm ứng. Khung dây quay trong từ trường tạo ra dòng điện xoay chiều đổi chiều 2 lần mỗi vòng.',
     rule: { term: 'Tần số dòng điện', text: '$f = n$ (số vòng quay mỗi giây)' },
   },
+  {
+    slug: 'tac-dung-dong-dien-xoay-chieu',
+    topic: 'dien-tu',
+    sgk: 'Bài 15',
+    nav: 'Tác dụng của dòng xoay chiều',
+    title: 'Tác dụng của dòng điện xoay chiều',
+    summary:
+      'Đun nước bằng ấm điện để thấy tác dụng nhiệt; mắc hai đèn LED ngược chiều nhau để thấy dòng điện đổi chiều liên tục.',
+    rule: { term: 'Dòng điện xoay chiều', text: 'có tác dụng nhiệt, phát sáng, từ và sinh lí' },
+  },
+
+  // ---------------- Vật lý 9: Năng lượng với cuộc sống ----------------
+  {
+    slug: 'vong-nang-luong',
+    topic: 'nang-luong-cuoc-song',
+    sgk: 'Bài 16',
+    nav: 'Vòng năng lượng',
+    title: 'Vòng năng lượng trên Trái Đất. Năng lượng hóa thạch',
+    summary:
+      'Năng lượng Mặt Trời làm nước bay hơi, tạo gió, nuôi cây xanh và tích trữ trong than, dầu. Tính năng lượng cây nhận được và điện năng khi đốt nhiên liệu hóa thạch.',
+    rule: { term: 'Năng lượng hóa thạch', text: 'có nguồn gốc từ năng lượng Mặt Trời' },
+  },
+  {
+    slug: 'nang-luong-tai-tao',
+    topic: 'nang-luong-cuoc-song',
+    sgk: 'Bài 17',
+    nav: 'Pin mặt trời, tuabin gió',
+    title: 'Năng lượng tái tạo: năng lượng mặt trời, năng lượng gió',
+    summary:
+      'Lắp pin mặt trời trên mái nhà, cho gió thổi qua tuabin; tính công suất điện và điện năng sản xuất được.',
+    rule: { term: 'Năng lượng tái tạo', text: 'có sẵn trong thiên nhiên và được bổ sung liên tục' },
+  },
+  {
+    slug: 'nha-may-thuy-dien',
+    topic: 'nang-luong-cuoc-song',
+    sgk: 'Bài 17',
+    nav: 'Thủy điện',
+    title: 'Năng lượng tái tạo: nhà máy thủy điện',
+    summary:
+      'Nước từ hồ chứa trên cao chảy xuống làm quay tuabin. Theo dõi thế năng của nước chuyển thành động năng rồi thành điện năng, và tính công suất điện.',
+    rule: { term: 'Hiệu suất', text: '$H = \\mathscr{P}_\\text{có ích} \\chia \\mathscr{P}_\\text{toàn phần}$' },
+  },
 
   // ---------------- Hóa học 9: Kim loại và phi kim ----------------
   {
     slug: 'tinh-chat-kim-loai',
     topic: 'kim-loai',
+    sgk: 'Bài 18',
     nav: 'Tính chất kim loại',
     title: 'Tính chất hóa học chung của kim loại',
     summary:
@@ -619,6 +1052,7 @@ export const LESSONS = [
   {
     slug: 'day-hoat-dong-hoa-hoc',
     topic: 'kim-loai',
+    sgk: 'Bài 19',
     nav: 'Dãy hoạt động',
     title: 'Dãy hoạt động hóa học của kim loại',
     summary:
@@ -628,6 +1062,7 @@ export const LESSONS = [
   {
     slug: 'tach-kim-loai-hop-kim',
     topic: 'kim-loai',
+    sgk: 'Bài 20',
     nav: 'Tách kim loại, hợp kim',
     title: 'Tách kim loại và việc sử dụng hợp kim',
     summary:
@@ -637,6 +1072,7 @@ export const LESSONS = [
   {
     slug: 'kim-loai-va-phi-kim',
     topic: 'kim-loai',
+    sgk: 'Bài 21',
     nav: 'Kim loại và phi kim',
     title: 'Sự khác nhau cơ bản giữa kim loại và phi kim',
     summary:
@@ -648,6 +1084,7 @@ export const LESSONS = [
   {
     slug: 'hop-chat-huu-co',
     topic: 'hydrocarbon',
+    sgk: 'Bài 22',
     nav: 'Hợp chất hữu cơ',
     title: 'Giới thiệu về hợp chất hữu cơ',
     summary:
@@ -657,6 +1094,7 @@ export const LESSONS = [
   {
     slug: 'alkane',
     topic: 'hydrocarbon',
+    sgk: 'Bài 23',
     nav: 'Alkane',
     title: 'Alkane',
     summary:
@@ -666,6 +1104,7 @@ export const LESSONS = [
   {
     slug: 'alkene',
     topic: 'hydrocarbon',
+    sgk: 'Bài 24',
     nav: 'Alkene',
     title: 'Alkene',
     summary:
@@ -675,6 +1114,7 @@ export const LESSONS = [
   {
     slug: 'nguon-nhien-lieu',
     topic: 'hydrocarbon',
+    sgk: 'Bài 25',
     nav: 'Nguồn nhiên liệu',
     title: 'Nguồn nhiên liệu',
     summary:
@@ -686,6 +1126,7 @@ export const LESSONS = [
   {
     slug: 'ethylic-alcohol',
     topic: 'ruou-axit',
+    sgk: 'Bài 26',
     nav: 'Ethylic alcohol',
     title: 'Ethylic alcohol',
     summary:
@@ -695,6 +1136,7 @@ export const LESSONS = [
   {
     slug: 'acetic-acid',
     topic: 'ruou-axit',
+    sgk: 'Bài 27',
     nav: 'Acetic acid',
     title: 'Acetic acid',
     summary:
@@ -706,6 +1148,7 @@ export const LESSONS = [
   {
     slug: 'lipid',
     topic: 'hop-chat-thien-nhien',
+    sgk: 'Bài 28',
     nav: 'Lipid',
     title: 'Lipid',
     summary:
@@ -715,6 +1158,7 @@ export const LESSONS = [
   {
     slug: 'glucose-saccharose',
     topic: 'hop-chat-thien-nhien',
+    sgk: 'Bài 29',
     nav: 'Glucose, saccharose',
     title: 'Glucose và saccharose',
     summary:
@@ -724,6 +1168,7 @@ export const LESSONS = [
   {
     slug: 'tinh-bot-cellulose',
     topic: 'hop-chat-thien-nhien',
+    sgk: 'Bài 30',
     nav: 'Tinh bột, cellulose',
     title: 'Tinh bột và cellulose',
     summary:
@@ -733,6 +1178,7 @@ export const LESSONS = [
   {
     slug: 'protein',
     topic: 'hop-chat-thien-nhien',
+    sgk: 'Bài 31',
     nav: 'Protein',
     title: 'Protein',
     summary:
@@ -742,6 +1188,7 @@ export const LESSONS = [
   {
     slug: 'polymer',
     topic: 'hop-chat-thien-nhien',
+    sgk: 'Bài 32',
     nav: 'Polymer',
     title: 'Polymer',
     summary:
@@ -753,6 +1200,7 @@ export const LESSONS = [
   {
     slug: 'vo-trai-dat',
     topic: 'vo-trai-dat',
+    sgk: 'Bài 33',
     nav: 'Vỏ Trái Đất',
     title: 'Sơ lược về hóa học vỏ Trái Đất',
     summary:
@@ -762,6 +1210,7 @@ export const LESSONS = [
   {
     slug: 'da-voi-silicate',
     topic: 'vo-trai-dat',
+    sgk: 'Bài 34',
     nav: 'Đá vôi, silicate',
     title: 'Khai thác đá vôi. Công nghiệp silicate',
     summary:
@@ -771,6 +1220,7 @@ export const LESSONS = [
   {
     slug: 'nhien-lieu-hoa-thach',
     topic: 'vo-trai-dat',
+    sgk: 'Bài 35',
     nav: 'Chu trình carbon',
     title: 'Nhiên liệu hóa thạch. Chu trình carbon và sự ấm lên toàn cầu',
     summary:
@@ -795,7 +1245,7 @@ export function getLesson(slug: LessonSlug) {
   return lesson;
 }
 
-/** Bài tương ứng trong SGK ("Bài 25, 26"), hoặc "Mở rộng" nếu không có trong mục lục sách; chỉ Toán 5 ghi mục này */
+/** Bài tương ứng trong SGK ("Bài 25, 26"), hoặc "Mở rộng" nếu không có trong mục lục sách */
 export const sgkOf = (slug: LessonSlug) => (getLesson(slug) as { sgk?: string }).sgk;
 
 export function getTopic(id: TopicId) {
@@ -819,7 +1269,7 @@ export function getGrade(id: GradeId) {
 export const lessonsOf = (topic: TopicId) => LESSONS.filter((l) => l.topic === topic);
 export const topicsOf = (subject: SubjectId) => TOPICS.filter((t) => t.subject === subject);
 
-/** Số chủ đề trong SGK Toán 5 (chủ đề 6 và 12 là ôn tập, chưa có mô phỏng) */
+/** Số chủ đề, số chương trong SGK khi khác thứ tự 1, 2, 3… (Toán 5: chủ đề 6 và 12 là ôn tập, chưa có mô phỏng; Hóa học 9: chương 6 đến 10 của sách KHTN 9) */
 const SGK_TOPIC_NO: Partial<Record<TopicId, number>> = {
   'on-tap-bo-sung': 1,
   'so-thap-phan': 2,
@@ -831,6 +1281,11 @@ const SGK_TOPIC_NO: Partial<Record<TopicId, number>> = {
   'dien-tich-the-tich-hinh-khoi': 9,
   'chuyen-dong': 10,
   'thong-ke-xac-suat': 11,
+  'kim-loai': 6,
+  hydrocarbon: 7,
+  'ruou-axit': 8,
+  'hop-chat-thien-nhien': 9,
+  'vo-trai-dat': 10,
 };
 
 /** Số thứ tự chủ đề trong môn: theo SGK nếu có, nếu không thì 1, 2, 3… */

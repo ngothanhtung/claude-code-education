@@ -10,7 +10,7 @@ const TEAL = '#0C9A88';
 const TEAL_SOFT = '#9FD9CF';
 const LINE = '#B9C4DA';
 
-function Thumb({ label, children }: { label: string; children: ReactNode }) {
+export function Thumb({ label, children }: { label: string; children: ReactNode }) {
   return (
     <svg className="thumb" viewBox="0 0 240 120" role="img" aria-label={label}>
       {children}
@@ -18,7 +18,7 @@ function Thumb({ label, children }: { label: string; children: ReactNode }) {
   );
 }
 
-function T({ x, y, size = 16, fill = TEXT, anchor = 'middle', children }: { x: number; y: number; size?: number; fill?: string; anchor?: 'start' | 'middle' | 'end'; children: ReactNode }) {
+export function T({ x, y, size = 16, fill = TEXT, anchor = 'middle', children }: { x: number; y: number; size?: number; fill?: string; anchor?: 'start' | 'middle' | 'end'; children: ReactNode }) {
   return (
     <text x={x} y={y} fontFamily="Be Vietnam Pro, sans-serif" fontSize={size} fontWeight="700" fill={fill} textAnchor={anchor}>
       {children}
@@ -26,7 +26,7 @@ function T({ x, y, size = 16, fill = TEXT, anchor = 'middle', children }: { x: n
   );
 }
 
-function Frac({ x, y, a, b, fill = TEXT, size = 17 }: { x: number; y: number; a: ReactNode; b: ReactNode; fill?: string; size?: number }) {
+export function Frac({ x, y, a, b, fill = TEXT, size = 17 }: { x: number; y: number; a: ReactNode; b: ReactNode; fill?: string; size?: number }) {
   return (
     <>
       <T x={x} y={y - 5} size={size} fill={fill}>{a}</T>

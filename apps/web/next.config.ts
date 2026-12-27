@@ -25,6 +25,8 @@ const nextConfig: NextConfig = {
       moved('/dong-nang-the-nang-co-nang', lessonHref('co-nang')),
       moved('/cong-va-cong-suat', lessonHref('cong-suat')),
       moved('/cong-suat-dien-dien-nang', lessonHref('cong-suat-dien')),
+      moved('/kinh-lup-do-tieu-cu', lessonHref('kinh-lup')),
+      moved('/lop/9/vat-ly/kinh-lup-do-tieu-cu', lessonHref('kinh-lup')),
       ...GRADES.flatMap(({ id, no }) => [
         moved(`/classes/${no}/subjects`, classHref(id)),
         moved(`/classes/${no}/subjects/:subject`, `${classHref(id)}/:subject`),

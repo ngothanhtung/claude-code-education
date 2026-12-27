@@ -4418,3 +4418,8 @@ kbd {
   .burette-scale { position: static; width: auto; margin: 0; border-width: 0 0 1px; border-radius: 0; }
   .burette-scale svg { width: 150px; margin: 0 auto; }
 }
+
+/* Công thức dài trong "Cần nhớ" được xuống dòng (vd. phương trình xà phòng hóa) thay vì làm trang tràn ngang */
+.rules .tex .katex {
+  white-space: normal;
+}

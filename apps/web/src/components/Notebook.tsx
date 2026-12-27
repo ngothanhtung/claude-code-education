@@ -31,15 +31,16 @@ export function Calc({ tex }: { tex: string }) {
 
 /**
  * Phần "Tóm tắt" của bài giải Vật lý: dữ kiện đã cho, đại lượng cần tìm, rồi "Giải".
+ * split: mỗi phần tử của given một dòng, khi viết chung một dòng quá dài
  * given: ["m = 2\\,\\text{kg}", "h = 5\\,\\text{m}"], find: ["W_t = ?"] (mỗi phần tử là LaTeX)
  */
-export function Summary({ given, find }: { given: string[]; find: string[] }) {
+export function Summary({ given, find, split = false }: { given: string[]; find: string[]; split?: boolean }) {
   return (
     <>
       <Step>
         <span className="u">Tóm tắt</span>
       </Step>
-      <Calc tex={given.join(';\\quad ')} />
+      {split ? given.map((g) => <Calc key={g} tex={g} />) : <Calc tex={given.join(';\\quad ')} />}
       <Calc tex={find.map((f) => `${f} = \\text{?}`).join(';\\quad ')} />
       <Step>
         <span className="u">Giải</span>
@@ -60,11 +61,12 @@ export function MinutesLine({ hours, show }: { hours: number; show: boolean }) {
   return <Calc tex={`${N(hours)}${T(' giờ')} ${eq(isExact(hours * 60, 0))} ${H(hours)}`} />;
 }
 
-/** Dòng "Đáp số:" – các ý được tô dạ quang lần lượt (mỗi ý có thể lẫn $công thức$) */
-export function Answer({ show, items }: { show: boolean; items: string[] }) {
+/** Dòng "Đáp số:" (hoặc câu kết luận `lead`, vd. "Vậy phương trình có nghiệm") – các ý được tô dạ quang lần lượt (mỗi ý có thể lẫn $công thức$) */
+export function Answer({ show, items, lead }: { show: boolean; items: string[]; lead?: string }) {
+  const tall = [lead ?? '', ...(show ? items : [])].some((x) => (x.match(/\$[^$]+\$/g) ?? []).some((m) => hasFrac(m.slice(1, -1))));
   return (
-    <p className="answer">
-      <span className="u">Đáp số:</span>{' '}
+    <p className={tall ? 'answer has-frac' : 'answer'}>
+      {lead ? <Rich text={lead} bigFrac /> : <span className="u">Đáp số:</span>}{' '}
       {show ? (
         <>
           {items.map((x, i) => (
@@ -74,7 +76,7 @@ export function Answer({ show, items }: { show: boolean; items: string[] }) {
                 className={x.replace(/\$[^$]*\$/g, 'xxxxxx').length > 18 ? 'hl hl-wrap' : 'hl'}
                 style={{ animationDelay: `${(0.05 + i * 0.3).toFixed(2)}s` }}
               >
-                <Rich text={x} />
+                <Rich text={x} bigFrac={tall} />
               </mark>
             </Fragment>
           ))}

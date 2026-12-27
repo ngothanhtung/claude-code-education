@@ -1,10 +1,12 @@
 import type { ReactElement } from 'react';
 import type { LessonSlug } from '@/lib/lessons';
 import { THUMBS_TOAN_5 } from './thumbs-toan-5';
+import { THUMBS_TOAN_9 } from './thumbs-toan-9';
 
 /** Hình thu nhỏ (sơ đồ đặc trưng của từng dạng bài) cho trang mục lục */
 export const LESSON_THUMBS: Record<LessonSlug, ReactElement> = {
   ...THUMBS_TOAN_5,
+  ...THUMBS_TOAN_9,
   'van-toc-quang-duong-thoi-gian': (
       <svg className="thumb" viewBox="0 0 240 120" role="img" aria-label="Sơ đồ quãng đường AB chia thành từng giờ bằng nhau">
         <rect x="28" y="56" width="61" height="8" fill="#E0443F" />
@@ -345,7 +347,67 @@ export const LESSON_THUMBS: Record<LessonSlug, ReactElement> = {
         </g>
       </svg>
   ),
-  'kinh-lup-do-tieu-cu': (
+  'do-tieu-cu': (
+      <svg className="thumb" viewBox="0 0 240 120" role="img" aria-label="Vật sáng, thấu kính và màn trên băng quang học">
+        <rect x="14" y="98" width="212" height="6" rx="2" fill="#3A4152" />
+        <line x1="14" y1="58" x2="226" y2="58" stroke="#C9D3EA" strokeWidth="1.5" strokeDasharray="4 4" />
+        <path d="M34 96 V58 V32 M28 40 L34 30 L40 40" fill="none" stroke="#E0443F" strokeWidth="3" />
+        <path d="M120 18 V98 M113 26 L120 16 L127 26 M113 90 L120 100 L127 90" fill="none" stroke="#3B2A8C" strokeWidth="3" />
+        <rect x="203" y="20" width="6" height="78" fill="#7C8AA5" />
+        <path d="M34 32 L120 32 L205 84 M34 32 L205 84" fill="none" stroke="#E5532B" strokeWidth="1.8" />
+        <line x1="202" y1="58" x2="202" y2="84" stroke="#0C9A88" strokeWidth="4" />
+        <text x="77" y="92" fontFamily="Be Vietnam Pro, sans-serif" fontWeight="700" textAnchor="middle" fontSize="12" fill="#C2302B">2f</text>
+        <text x="162" y="94" fontFamily="Be Vietnam Pro, sans-serif" fontWeight="700" textAnchor="middle" fontSize="12" fill="#08776A">2f</text>
+      </svg>
+  ),
+  'tac-dung-dong-dien-xoay-chieu': (
+      <svg className="thumb" viewBox="0 0 240 120" role="img" aria-label="Hai đèn LED mắc ngược chiều và đồ thị dòng điện xoay chiều">
+        <polyline points="24,48 24,20 104,20 104,100 24,100 24,72" fill="none" stroke="#1D2540" strokeWidth="2" />
+        <line x1="70" y1="20" x2="70" y2="100" stroke="#1D2540" strokeWidth="2" />
+        <circle cx="24" cy="60" r="12" fill="#fff" stroke="#1D2540" strokeWidth="2" />
+        <text x="24" y="66" fontFamily="Be Vietnam Pro, sans-serif" fontWeight="700" textAnchor="middle" fontSize="18" fill="#3B2A8C">~</text>
+        <circle cx="70" cy="60" r="17" fill="#E0443F" opacity="0.2" />
+        <polygon points="61,53 79,53 70,67" fill="#E0443F" stroke="#1D2540" strokeWidth="1.5" />
+        <line x1="61" y1="67" x2="79" y2="67" stroke="#1D2540" strokeWidth="2" />
+        <polygon points="95,67 113,67 104,53" fill="#fff" stroke="#1D2540" strokeWidth="1.5" />
+        <line x1="95" y1="53" x2="113" y2="53" stroke="#1D2540" strokeWidth="2" />
+        <line x1="134" y1="60" x2="232" y2="60" stroke="#1D2540" strokeWidth="1.5" />
+        <path d="M136 60 Q148 10 160 60 M184 60 Q196 10 208 60" fill="none" stroke="#E0443F" strokeWidth="2.5" />
+        <path d="M160 60 Q172 110 184 60 M208 60 Q220 110 232 60" fill="none" stroke="#0C9A88" strokeWidth="2.5" />
+      </svg>
+  ),
+  'vong-nang-luong': (
+      <svg className="thumb" viewBox="0 0 240 120" role="img" aria-label="Năng lượng Mặt Trời truyền tới biển, cây xanh và tích trữ trong than, dầu">
+        <rect x="0" y="78" width="96" height="42" fill="#8CC4EC" />
+        <rect x="96" y="74" width="144" height="12" fill="#B9DB9C" />
+        <rect x="96" y="86" width="144" height="34" fill="#D9C7A8" />
+        <ellipse cx="176" cy="104" rx="42" ry="9" fill="#4A4A55" />
+        <circle cx="120" cy="24" r="16" fill="#F6B72C" />
+        <path d="M104 36 L66 70 M120 46 V68 M136 36 L172 58" stroke="#E89A1C" strokeWidth="3" />
+        <ellipse cx="38" cy="30" rx="24" ry="9" fill="#fff" stroke="#C9D3EA" />
+        <path d="M28 74 V46 M23 52 L28 44 L33 52" fill="none" stroke="#0C9A88" strokeWidth="2.5" />
+        <path d="M176 74 V56 M188 74 V54 M200 74 V57 M212 74 V55 M176 64 l-6 -7 M200 65 l-6 -7" stroke="#4E9A3B" strokeWidth="3" fill="none" />
+        <text x="176" y="108" fontFamily="Be Vietnam Pro, sans-serif" fontWeight="700" textAnchor="middle" fontSize="10" fill="#fff">than, dầu</text>
+      </svg>
+  ),
+  'nang-luong-tai-tao': (
+      <svg className="thumb" viewBox="0 0 240 120" role="img" aria-label="Tuabin gió và pin mặt trời">
+        <rect x="0" y="104" width="240" height="5" fill="#B9DB9C" />
+        <polygon points="66,46 70,46 74,104 62,104" fill="#F2F5FB" stroke="#7C8AA5" />
+        <g fill="#fff" stroke="#5B6478" strokeWidth="1.5">
+          <polygon points="66,46 63,28 68,8 71,28" />
+          <polygon points="68,44 86,54 101,68 82,62" />
+          <polygon points="68,48 54,60 36,66 50,54" />
+        </g>
+        <circle cx="68" cy="46" r="5" fill="#5B6478" />
+        <path d="M8 24 H32 M4 40 H26 M10 86 H36" stroke="#6F9CCB" strokeWidth="2.5" />
+        <circle cx="212" cy="22" r="13" fill="#F6B72C" />
+        <polygon points="136,92 158,48 214,48 200,92" fill="#2C4C8F" stroke="#1D2540" strokeWidth="1.5" />
+        <path d="M147 70 H207 M155 92 L177 48 M178 92 L196 48" stroke="#DCE6F7" strokeWidth="1.5" />
+        <line x1="168" y1="92" x2="168" y2="104" stroke="#5B6478" strokeWidth="4" />
+      </svg>
+  ),
+  'kinh-lup': (
       <svg className="thumb" viewBox="0 0 240 120" role="img" aria-label="Kính lúp phóng to vật nhỏ">
         <circle cx="96" cy="54" r="34" fill="#DDF2F1" stroke="#3B2A8C" strokeWidth="4" />
         <line x1="120" y1="78" x2="150" y2="108" stroke="#3B2A8C" strokeWidth="8" strokeLinecap="round" />
