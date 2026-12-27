@@ -4698,6 +4698,25 @@ kbd {
 .quiz-solution .is-calc { padding-left: 28px; }
 .quiz-solution .is-answer { font-weight: 700; }
 
+/* phép tính đặt dọc: mỗi chữ số một ô, dấu phẩy đè lên mép ô nên các hàng vẫn thẳng cột */
+.dt { display: flex; flex-wrap: wrap; gap: 12px 36px; margin: 8px 0 26px; padding-left: 28px; }
+.dt-sheet { min-width: 170px; font-size: 24px; line-height: 1.5; font-variant-numeric: lining-nums tabular-nums; }
+.dt-steps { flex: 1 1 340px; min-width: 0; font-size: 18px; }
+.dt-row { display: flex; justify-content: flex-end; }
+.dt-row span { position: relative; width: 0.78em; height: 1.5em; text-align: center; }
+.dt-row i { position: absolute; left: 0.62em; font-style: normal; }
+.dt-row .is-added { color: var(--ink); }
+.dt-top,
+.dt-mid,
+.dt-sum { width: max-content; min-width: 100%; }
+.dt-top { display: flex; align-items: center; justify-content: flex-end; gap: 10px; }
+.dt-mid,
+.dt-sum { border-top: 2px solid var(--text); }
+.dt-div { display: flex; width: max-content; }
+.dt-by { min-width: 84px; border-left: 2px solid var(--text); }
+.dt-by p { padding: 0 12px; }
+.dt-by p:first-child { border-bottom: 2px solid var(--text); }
+
 .quiz-actions {
   display: flex;
   flex-wrap: wrap;
@@ -4788,5 +4807,6 @@ kbd {
   .quiz-options.is-short { grid-template-columns: minmax(0, 1fr); }
   .quiz-claims > li { grid-template-columns: 24px minmax(0, 1fr); font-size: 18px; }
   .quiz-claims .quiz-tf { grid-column: 2; }
+  .dt { padding-left: 0; }
   .quiz-actions .btn { flex: 1 1 auto; min-width: 0; padding-inline: 12px; }
 }

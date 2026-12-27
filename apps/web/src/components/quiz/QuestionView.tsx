@@ -148,8 +148,6 @@ export default function QuestionView({ id, q, answer, graded, locked, hint, onAn
         </div>
       )}
 
-      {(hint || graded) && <Methods list={q.pp} open={graded} />}
-
       {graded && (
         <div className={`quiz-explain ${f === 1 ? 'is-ok' : 'is-bad'}`} role="status">
           <p className="quiz-verdict">
@@ -166,6 +164,8 @@ export default function QuestionView({ id, q, answer, graded, locked, hint, onAn
           {q.bai && <p className="quiz-lesson">Ôn lại bài: <Link href={lessonHref(q.bai)}>{getLesson(q.bai).title}</Link></p>}
         </div>
       )}
+
+      {(hint || graded) && <Methods list={q.pp} open={graded} />}
     </div>
   );
 }

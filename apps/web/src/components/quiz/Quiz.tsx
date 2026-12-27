@@ -1,15 +1,17 @@
 'use client';
 
 import Link from 'next/link';
-import { useEffect, useRef, useState } from 'react';
+import { Fragment, useEffect, useRef, useState } from 'react';
 import { ArrowLeftIcon, ArrowRightIcon, RotateCcwIcon, TimerIcon } from 'lucide-react';
 import { Segmented } from '@/components/Controls';
 import ToolToggle from '@/components/ToolToggle';
 import { Rich } from '@/components/Tex';
+import { datTinh } from '@/lib/dat-tinh';
 import { fmt } from '@/lib/format';
 import { examKey, reviewHref, type Exam } from '@/lib/exams';
 import { getLesson, getSubject, getTopic, lessonHref, topicNo, type LessonSlug, type TopicId } from '@/lib/lessons';
 import { KIND_NAME, fraction, isComplete, score, type ExamData, type QuestionKind } from '@/lib/quiz';
+import DatTinh from './DatTinh';
 import QuestionView, { Figures, Lines, Methods } from './QuestionView';
 import { useQuiz } from './useQuiz';
 
@@ -141,17 +143,23 @@ export default function Quiz({ exam, data, rev, source }: { exam: Exam; data: Ex
                 <div className="quiz-body">
                   <div className="quiz-q"><Lines text={essay.q} /></div>
                   <Figures list={essay.hinh} />
-                  {(!inTrial || trial.done) && <Methods key={cur} list={essay.pp} open={showEssay} />}
                   {showEssay && (
                     <div className="quiz-solution" role="status">
                       <h3>Lời giải</h3>
-                      {essay.giai.map((l, i) => (
-                        <p key={i} className={/^Đáp số/.test(l) ? 'is-answer' : /^([\d($=]|S = )/.test(l) ? 'is-calc' : undefined}>
-                          <Rich text={l} />
-                        </p>
-                      ))}
+                      {essay.giai.map((l, i) => {
+                        const w = datTinh(l);
+                        return (
+                          <Fragment key={i}>
+                            <p className={/^Đáp số/.test(l) || w ? 'is-answer' : /^([\d($=]|S = )/.test(l) ? 'is-calc' : undefined}>
+                              <Rich text={l} />
+                            </p>
+                            {w && <DatTinh w={w} />}
+                          </Fragment>
+                        );
+                      })}
                     </div>
                   )}
+                  {(!inTrial || trial.done) && <Methods key={cur} list={essay.pp} open={showEssay} />}
                   {inTrial && !trial.done && <p className="quiz-note">Lời giải hiện ra sau khi nộp bài.</p>}
                 </div>
               )}
@@ -163,8 +171,13 @@ export default function Quiz({ exam, data, rev, source }: { exam: Exam; data: Ex
                 {!inTrial && q && (graded(cur)
                   ? <button key="retry" type="button" className="btn btn-secondary" onClick={() => quiz.retry(cur)}><RotateCcwIcon /> Làm lại câu này</button>
                   : (
-                    <button key="check" type="button" className="btn btn-primary" disabled={!quiz.ready || !isComplete(q, answers[cur])}
-                      onClick={() => quiz.check(cur)}>Kiểm tra</button>
+                    <>
+                      <button key="check" type="button" className="btn btn-primary" disabled={!quiz.ready || !isComplete(q, answers[cur])}
+                        onClick={() => quiz.check(cur)}>Kiểm tra</button>
+                      {!isComplete(q, answers[cur]) && (
+                        <button key="show" type="button" className="btn btn-secondary" disabled={!quiz.ready} onClick={() => quiz.check(cur)}>Xem cách giải</button>
+                      )}
+                    </>
                   ))}
                 {!inTrial && essay && (
                   <button type="button" className="btn btn-primary" aria-expanded={showEssay} onClick={() => quiz.toggleEssay(cur)}>
