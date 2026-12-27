@@ -10,7 +10,7 @@ import { fmt } from '@/lib/format';
 import { examKey, reviewHref, type Exam } from '@/lib/exams';
 import { getLesson, getSubject, getTopic, lessonHref, topicNo, type LessonSlug, type TopicId } from '@/lib/lessons';
 import { KIND_NAME, fraction, isComplete, score, type ExamData, type QuestionKind } from '@/lib/quiz';
-import QuestionView, { Figures, Lines } from './QuestionView';
+import QuestionView, { Figures, Lines, Methods } from './QuestionView';
 import { useQuiz } from './useQuiz';
 
 const clock = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
@@ -134,13 +134,14 @@ export default function Quiz({ exam, data, rev, source }: { exam: Exam; data: Ex
 
               {q && (
                 <QuestionView key={`${mode}-${cur}`} id={`${mode}-${cur}`} q={q} answer={answers[cur]} graded={graded(cur)}
-                  locked={!quiz.ready || graded(cur)} onAnswer={(a) => quiz.answer(cur, a)} />
+                  locked={!quiz.ready || graded(cur)} hint={!inTrial} onAnswer={(a) => quiz.answer(cur, a)} />
               )}
 
               {essay && (
                 <div className="quiz-body">
                   <div className="quiz-q"><Lines text={essay.q} /></div>
                   <Figures list={essay.hinh} />
+                  {(!inTrial || trial.done) && <Methods key={cur} list={essay.pp} open={showEssay} />}
                   {showEssay && (
                     <div className="quiz-solution" role="status">
                       <h3>Lời giải</h3>

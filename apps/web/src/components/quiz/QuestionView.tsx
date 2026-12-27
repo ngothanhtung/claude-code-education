@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { CheckIcon, XIcon } from 'lucide-react';
 import { Rich } from '@/components/Tex';
 import { getLesson, lessonHref } from '@/lib/lessons';
-import { blankOk, fraction, type Answer, type Figure, type Question } from '@/lib/quiz';
+import { blankOk, fraction, type Answer, type Figure, type Method, type Question } from '@/lib/quiz';
 
 const LETTER = ['A', 'B', 'C', 'D'];
 
@@ -25,6 +25,22 @@ export function Figures({ list }: { list?: Figure[] }) {
   );
 }
 
+/** Phương pháp giải: bấm để xem như gợi ý; `open` = mở sẵn khi đã chấm */
+export function Methods({ list, open }: { list?: Method[]; open?: boolean }) {
+  if (!list?.length) return null;
+  return (
+    <details className="quiz-method" open={open}>
+      <summary>Phương pháp giải</summary>
+      {list.map((m, i) => (
+        <div key={i}>
+          <h4>{m.y && `${m.y}) `}{m.ten}</h4>
+          <Lines text={m.cach} />
+        </div>
+      ))}
+    </details>
+  );
+}
+
 function Mark({ ok }: { ok: boolean }) {
   return ok
     ? <CheckIcon className="quiz-mark is-ok" aria-label="đúng" />
@@ -32,12 +48,14 @@ function Mark({ ok }: { ok: boolean }) {
 }
 
 /** Một câu trắc nghiệm. `graded`: hiện đáp án và khóa lựa chọn */
-export default function QuestionView({ id, q, answer, graded, locked, onAnswer }: {
+export default function QuestionView({ id, q, answer, graded, locked, hint, onAnswer }: {
   id: string;
   q: Question;
   answer: Answer | undefined;
   graded: boolean;
   locked: boolean;
+  /** cho xem phương pháp trước khi chấm (luyện tập) */
+  hint: boolean;
   onAnswer: (a: Answer) => void;
 }) {
   const list = Array.isArray(answer) ? answer : [];
@@ -130,6 +148,8 @@ export default function QuestionView({ id, q, answer, graded, locked, onAnswer }
         </div>
       )}
 
+      {(hint || graded) && <Methods list={q.pp} open={graded} />}
+
       {graded && (
         <div className={`quiz-explain ${f === 1 ? 'is-ok' : 'is-bad'}`} role="status">
           <p className="quiz-verdict">
@@ -137,7 +157,12 @@ export default function QuestionView({ id, q, answer, graded, locked, onAnswer }
               : answer === undefined ? 'Chưa trả lời.' : 'Chưa đúng.'}
             {q.k === 'chon' && f < 1 && <> Đáp án đúng là <b>{LETTER[q.dung]}</b>.</>}
           </p>
-          {q.giai && <Lines text={q.giai} />}
+          {q.giai && (
+            <>
+              <h4>Cách làm</h4>
+              <Lines text={q.giai} />
+            </>
+          )}
           {q.bai && <p className="quiz-lesson">Ôn lại bài: <Link href={lessonHref(q.bai)}>{getLesson(q.bai).title}</Link></p>}
         </div>
       )}

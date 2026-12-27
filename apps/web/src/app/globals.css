@@ -4554,7 +4554,6 @@ kbd {
   font-family: var(--font-book), 'Times New Roman', serif;
   font-size: 24px;
   line-height: 1.6;
-  max-width: 62ch;
 }
 .quiz .tex .katex { font-size: 1.08em; }
 .quiz-figures {
@@ -4652,6 +4651,28 @@ kbd {
 }
 .quiz-blank input.is-ok { border-color: var(--car-b); background: #E4F6F2; }
 .quiz-blank input.is-bad { border-color: var(--car-a); background: #FDECEB; }
+
+/* phương pháp giải: quy tắc chung, tách khỏi cách làm của chính câu đó */
+.quiz-method {
+  margin-top: 22px;
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius-sm);
+  font-size: 19px;
+  line-height: 1.7;
+}
+.quiz-method summary {
+  padding: 10px 20px;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--ink);
+  cursor: pointer;
+}
+.quiz-method[open] summary { border-bottom: 1px solid var(--line); }
+.quiz-method > div { padding: 12px 20px 0; }
+.quiz-method > div:last-child { padding-bottom: 16px; }
+.quiz-method h4,
+.quiz-explain h4 { font-size: 18px; font-weight: 700; }
+.quiz-explain h4 { margin-top: 8px; color: var(--ink); }
 
 .quiz-explain,
 .quiz-solution {

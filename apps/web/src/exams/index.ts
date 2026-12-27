@@ -1,6 +1,7 @@
 import type { Exam } from '@/lib/exams';
 import type { SubjectId } from '@/lib/lessons';
-import type { ExamData } from '@/lib/quiz';
+import type { Essay, ExamData, Method, Question } from '@/lib/quiz';
+import { METHODS, type MethodId } from './phuong-phap-5';
 import toan5 from './toan-5.json';
 import toan9hk1 from './toan-9-hk1';
 import toan9hk2 from './toan-9-hk2';
@@ -14,9 +15,23 @@ import sinhHoc9hk2 from './sinh-hoc-9-hk2';
 /** Nội dung mọi đề. Chỉ import từ Server Component để trình duyệt không phải tải cả bộ đề. */
 const HALF = { chon: 0.5, 'dung-sai': 0.5, dien: 0.5 };
 
+/** Đề Toán 5 trong JSON: `pp` là mã phương pháp, có thể kèm ý: `"b:hinh-thang"` */
+type Raw<T> = Omit<T, 'pp'> & { pp: string[] };
+type RawExam = { cau: Raw<Question>[]; bai: Raw<Essay>[] };
+
+const method = (ref: string): Method => {
+  const [id, y] = ref.split(':').reverse();
+  return { ...METHODS[id as MethodId], ...(y ? { y } : {}) };
+};
+const withMethods = <T,>(x: Raw<T>) => ({ ...x, pp: x.pp.map(method) }) as T;
+
 const DATA: Record<SubjectId, Record<string, ExamData>> = {
   'toan-5': Object.fromEntries(
-    Object.entries(toan5 as unknown as Record<string, Omit<ExamData, 'diem'>>).map(([slug, d]) => [slug, { ...d, diem: HALF }]),
+    Object.entries(toan5 as unknown as Record<string, RawExam>).map(([slug, d]) => [slug, {
+      cau: d.cau.map((c) => withMethods<Question>(c)),
+      bai: d.bai.map((b) => withMethods<Essay>(b)),
+      diem: HALF,
+    }]),
   ),
   'toan-9': { 'hoc-ki-1': toan9hk1, 'hoc-ki-2': toan9hk2 },
   'vat-ly-9': { 'hoc-ki-1': vatLy9hk1, 'hoc-ki-2': vatLy9hk2 },

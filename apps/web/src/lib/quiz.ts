@@ -11,6 +11,9 @@ export interface Figure {
   h: number;
 }
 
+/** Phương pháp giải: quy tắc chung của dạng bài. `y` = chỉ dùng cho ý a, b… của bài */
+export interface Method { ten: string; cach: string; y?: string }
+
 interface Base {
   q: string;
   /** bài học để ôn lại khi làm sai */
@@ -18,6 +21,8 @@ interface Base {
   hinh?: Figure[];
   /** cách làm ngắn, hiện sau khi chấm */
   giai?: string;
+  /** phương pháp giải, xem được như gợi ý khi luyện tập */
+  pp?: Method[];
 }
 
 /** Chọn một trong các phương án; `dung` là thứ tự (từ 0) của phương án đúng */
@@ -32,7 +37,7 @@ export type Question = ChoiceQuestion | TrueFalseQuestion | FillQuestion;
 export type QuestionKind = Question['k'];
 
 /** Bài tự luận: học sinh làm ra giấy rồi so với lời giải */
-export interface Essay { q: string; hinh?: Figure[]; giai: string[] }
+export interface Essay { q: string; hinh?: Figure[]; pp?: Method[]; giai: string[] }
 
 export interface ExamData {
   cau: Question[];
@@ -103,10 +108,14 @@ export function score(exam: ExamData, answers: Record<number, Answer>) {
   return { got: Math.round(got * 100) / 100, max: Math.round(max * 100) / 100 };
 }
 
-/** Mã nội dung đề: đề sửa thì bỏ bài làm đã lưu, tránh đáp án cũ ghép vào câu mới */
+/**
+ * Mã nội dung đề: đề sửa thì bỏ bài làm đã lưu, tránh đáp án cũ ghép vào câu mới.
+ * Sửa phương pháp, cách làm, lí do không đổi câu hỏi nên không tính vào mã.
+ */
 export function revision(exam: ExamData): string {
   let h = 5381;
-  for (const c of JSON.stringify(exam.cau)) h = ((h * 33) ^ c.charCodeAt(0)) >>> 0;
+  const text = JSON.stringify(exam.cau, (k, v) => (k === 'pp' || k === 'giai' || k === 'vi' ? undefined : v));
+  for (const c of text) h = ((h * 33) ^ c.charCodeAt(0)) >>> 0;
   return h.toString(36);
 }
 
