@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import {
   BoxIcon, CalculatorIcon, CarIcon, ChartColumnIcon, ChartPieIcon, ChartSplineIcon, CircleDotIcon, CylinderIcon, DecimalsArrowRightIcon, DicesIcon, FuelIcon, GaugeIcon, HammerIcon, LandPlotIcon,
-  LightbulbIcon, MagnetIcon, MountainIcon, PackageOpenIcon, PentagonIcon, PercentIcon, PizzaIcon, RadicalIcon, ScaleIcon, ShapesIcon, TriangleRightIcon, VariableIcon, WheatIcon, WindIcon, WineIcon, ZapIcon,
+  BabyIcon, DnaIcon, FlowerIcon, FootprintsIcon, LightbulbIcon, MagnetIcon, MountainIcon, PackageOpenIcon, PentagonIcon, PercentIcon, PizzaIcon, RadicalIcon, ScaleIcon, ShapesIcon, TriangleRightIcon, VariableIcon, WheatIcon, WindIcon, WineIcon, ZapIcon,
 } from 'lucide-react';
 import type { TopicId } from '@/lib/lessons';
 
@@ -37,4 +37,8 @@ export const TOPIC_ICON: Record<TopicId, ReactNode> = {
   'ruou-axit': <WineIcon />,
   'hop-chat-thien-nhien': <WheatIcon />,
   'vo-trai-dat': <MountainIcon />,
+  'di-truyen-mendel': <FlowerIcon />,
+  'di-truyen-nhiem-sac-the': <DnaIcon />,
+  'di-truyen-doi-song': <BabyIcon />,
+  'tien-hoa': <FootprintsIcon />,
 };

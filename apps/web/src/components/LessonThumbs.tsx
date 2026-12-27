@@ -1,12 +1,14 @@
 import type { ReactElement } from 'react';
 import type { LessonSlug } from '@/lib/lessons';
 import { THUMBS_TOAN_5 } from './thumbs-toan-5';
+import { THUMBS_SINH_9 } from './thumbs-sinh-9';
 import { THUMBS_TOAN_9 } from './thumbs-toan-9';
 
 /** Hình thu nhỏ (sơ đồ đặc trưng của từng dạng bài) cho trang mục lục */
 export const LESSON_THUMBS: Record<LessonSlug, ReactElement> = {
   ...THUMBS_TOAN_5,
   ...THUMBS_TOAN_9,
+  ...THUMBS_SINH_9,
   'van-toc-quang-duong-thoi-gian': (
       <svg className="thumb" viewBox="0 0 240 120" role="img" aria-label="Sơ đồ quãng đường AB chia thành từng giờ bằng nhau">
         <rect x="28" y="56" width="61" height="8" fill="#E0443F" />

@@ -42,6 +42,11 @@ export const SUBJECTS = [
     /** Hiện nút "Bảng tuần hoàn" (tra cứu nguyên tố, tính khối lượng mol) */
     periodicTable: true,
   },
+  {
+    id: 'sinh-hoc-9', slug: 'sinh-hoc', grade: 'lop-9', title: 'Sinh học',
+    note: 'Phần Sinh học trong SGK Khoa học tự nhiên 9, bộ Kết nối tri thức với cuộc sống (chương 11 đến 14). Mỗi bài ghi số bài tương ứng trong sách.',
+    calculator: true, periodicTable: false,
+  },
 ] as const satisfies readonly {
   id: string; slug: string; grade: GradeId; title: string; note: string; calculator: boolean; periodicTable: boolean;
 }[];
@@ -228,6 +233,30 @@ export const TOPICS = [
     subject: 'hoa-hoc-9',
     title: 'Khai thác tài nguyên từ vỏ Trái Đất',
     intro: 'Khoáng vật, đá vôi, silicate và nhiên liệu hóa thạch: tính lượng kim loại, sản phẩm và khí CO₂ thải ra.',
+  },
+  {
+    id: 'di-truyen-mendel',
+    subject: 'sinh-hoc-9',
+    title: 'Di truyền học Mendel. Cơ sở phân tử của hiện tượng di truyền',
+    intro: 'Cho đậu Hà Lan lai với nhau, ghép cặp base, phiên mã và dịch mã để thấy gene quy định tính trạng như thế nào.',
+  },
+  {
+    id: 'di-truyen-nhiem-sac-the',
+    subject: 'sinh-hoc-9',
+    title: 'Di truyền nhiễm sắc thể',
+    intro: 'Xếp bộ nhiễm sắc thể, theo dõi từng kì phân bào rồi đối chiếu số nhiễm sắc thể với bài giải bên dưới.',
+  },
+  {
+    id: 'di-truyen-doi-song',
+    subject: 'sinh-hoc-9',
+    title: 'Di truyền học với con người và đời sống',
+    intro: 'Tính khả năng con mắc bệnh di truyền, chuyển gene vào vi khuẩn và so sánh các mẫu DNA.',
+  },
+  {
+    id: 'tien-hoa',
+    subject: 'sinh-hoc-9',
+    title: 'Tiến hóa',
+    intro: 'Theo dõi quần thể thay đổi qua các thế hệ và quay ngược thời gian về lúc sự sống bắt đầu.',
   },
 ] as const satisfies readonly { id: string; subject: SubjectId; title: string; intro: string }[];
 
@@ -1227,6 +1256,174 @@ export const LESSONS = [
       'Đốt xăng, than thải carbon dioxide vào khí quyển; cây xanh và đại dương hấp thụ lại một phần. Tính lượng CO₂ thải ra và số cây xanh cần trồng để bù lại.',
     rule: { term: 'Ấm lên toàn cầu', text: 'khí nhà kính (CO₂, CH₄…) tăng làm nhiệt độ Trái Đất tăng' },
   },
+
+  // ---------------- Sinh học 9: Di truyền học Mendel. Cơ sở phân tử của hiện tượng di truyền ----------------
+  {
+    slug: 'khai-quat-di-truyen-hoc',
+    topic: 'di-truyen-mendel',
+    sgk: 'Bài 36',
+    nav: 'Khái quát về di truyền học',
+    title: 'Khái quát về di truyền học',
+    summary:
+      'Đọc cặp allele để biết kiểu gene, kiểu hình và các loại giao tử; phân biệt hiện tượng di truyền với hiện tượng biến dị ở đời con.',
+    rule: { term: 'Kiểu gene', text: 'tổ hợp các gene (allele) quy định tính trạng' },
+  },
+  {
+    slug: 'quy-luat-mendel',
+    topic: 'di-truyen-mendel',
+    sgk: 'Bài 37',
+    nav: 'Quy luật Mendel',
+    title: 'Các quy luật di truyền của Mendel',
+    summary:
+      'Lập bảng kết hợp giao tử cho phép lai một cặp, hai cặp tính trạng và lai phân tích ở đậu Hà Lan, đếm tỉ lệ kiểu hình của đời con.',
+    rule: { term: 'Quy luật phân li', text: 'hai allele của một cặp phân li đồng đều về các giao tử' },
+  },
+  {
+    slug: 'nucleic-acid-gene',
+    topic: 'di-truyen-mendel',
+    sgk: 'Bài 38',
+    nav: 'Nucleic acid và gene',
+    title: 'Nucleic acid và gene',
+    summary:
+      'Ghép cặp base để viết mạch DNA bổ sung; tính số nucleotide mỗi loại, tỉ lệ phần trăm và chiều dài của gene.',
+    rule: { term: 'Nguyên tắc bổ sung', text: 'A liên kết với T, G liên kết với C' },
+  },
+  {
+    slug: 'tai-ban-phien-ma',
+    topic: 'di-truyen-mendel',
+    sgk: 'Bài 39',
+    nav: 'Tái bản DNA, phiên mã',
+    title: 'Tái bản DNA và phiên mã tạo RNA',
+    summary:
+      'Xem DNA tách mạch và nhân đôi qua nhiều lần tái bản; tổng hợp mRNA từ mạch khuôn của gene.',
+    rule: { term: 'Sau k lần tái bản', text: 'một phân tử DNA tạo ra $2^k$ phân tử DNA' },
+  },
+  {
+    slug: 'dich-ma',
+    topic: 'di-truyen-mendel',
+    sgk: 'Bài 40',
+    nav: 'Dịch mã',
+    title: 'Dịch mã và mối quan hệ từ gene đến tính trạng',
+    summary:
+      'Ribosome đọc từng bộ ba trên mRNA, tRNA mang amino acid tới. Tra bảng mã di truyền để viết chuỗi polypeptide.',
+    rule: { term: 'Mã bộ ba', text: 'ba nucleotide liền nhau trên mRNA quy định một amino acid' },
+  },
+  {
+    slug: 'dot-bien-gene',
+    topic: 'di-truyen-mendel',
+    sgk: 'Bài 41',
+    nav: 'Đột biến gene',
+    title: 'Đột biến gene',
+    summary:
+      'Thay thế, làm mất hoặc thêm một cặp nucleotide rồi so sánh mRNA và chuỗi amino acid trước và sau đột biến.',
+    rule: { term: 'Đột biến gene', text: 'biến đổi trong cấu trúc của gene, liên quan đến một hoặc một số cặp nucleotide' },
+  },
+
+  // ---------------- Sinh học 9: Di truyền nhiễm sắc thể ----------------
+  {
+    slug: 'nhiem-sac-the',
+    topic: 'di-truyen-nhiem-sac-the',
+    sgk: 'Bài 42',
+    nav: 'Nhiễm sắc thể',
+    title: 'Nhiễm sắc thể và bộ nhiễm sắc thể',
+    summary:
+      'Xếp bộ nhiễm sắc thể của người, ruồi giấm, ngô… thành các cặp tương đồng; quan sát nhiễm sắc thể kép, chromatid và tâm động.',
+    rule: { term: 'Bộ NST lưỡng bội', text: 'các nhiễm sắc thể tồn tại thành từng cặp tương đồng, kí hiệu $2n$' },
+  },
+  {
+    slug: 'nguyen-phan-giam-phan',
+    topic: 'di-truyen-nhiem-sac-the',
+    sgk: 'Bài 43',
+    nav: 'Nguyên phân, giảm phân',
+    title: 'Nguyên phân và giảm phân',
+    summary:
+      'Theo dõi nhiễm sắc thể qua từng kì của nguyên phân và giảm phân; tính số tế bào con, số giao tử và số nhiễm sắc thể.',
+    rule: { term: 'Sau k lần nguyên phân', text: 'một tế bào tạo ra $2^k$ tế bào con' },
+  },
+  {
+    slug: 'nst-gioi-tinh',
+    topic: 'di-truyen-nhiem-sac-the',
+    sgk: 'Bài 44',
+    nav: 'NST giới tính',
+    title: 'Nhiễm sắc thể giới tính và cơ chế xác định giới tính',
+    summary:
+      'Ghép giao tử X, Y ở người và Z, W ở gà; cho sinh con ngẫu nhiên để thấy tỉ lệ đực, cái gần 1 : 1.',
+    rule: { term: 'Ở người', text: 'nữ có cặp XX, nam có cặp XY' },
+  },
+  {
+    slug: 'di-truyen-lien-ket',
+    topic: 'di-truyen-nhiem-sac-the',
+    sgk: 'Bài 45',
+    nav: 'Di truyền liên kết',
+    title: 'Di truyền liên kết',
+    summary:
+      'Hai gene trên cùng một nhiễm sắc thể của ruồi giấm đi cùng nhau về giao tử; phân biệt liên kết với phân li độc lập từ số liệu đời con.',
+    rule: { term: 'Di truyền liên kết', text: 'các gene trên cùng một nhiễm sắc thể có xu hướng di truyền cùng nhau' },
+  },
+  {
+    slug: 'dot-bien-nst',
+    topic: 'di-truyen-nhiem-sac-the',
+    sgk: 'Bài 46',
+    nav: 'Đột biến NST',
+    title: 'Đột biến nhiễm sắc thể',
+    summary:
+      'So sánh các đoạn của nhiễm sắc thể để nhận ra mất đoạn, lặp đoạn, đảo đoạn, chuyển đoạn; đếm nhiễm sắc thể ở thể lệch bội, đa bội.',
+    rule: { term: 'Lệch bội', text: 'số nhiễm sắc thể thay đổi ở một hoặc một số cặp' },
+  },
+
+  // ---------------- Sinh học 9: Di truyền học với con người và đời sống ----------------
+  {
+    slug: 'di-truyen-nguoi',
+    topic: 'di-truyen-doi-song',
+    sgk: 'Bài 47',
+    nav: 'Di truyền người',
+    title: 'Di truyền học với con người',
+    summary:
+      'Tính xác suất con mắc bệnh do allele lặn; đọc đồ thị tuổi mẹ và tỉ lệ sinh con mắc hội chứng Down.',
+    rule: { term: 'Bệnh do allele lặn', text: 'chỉ biểu hiện ở người có kiểu gene $\\text{aa}$' },
+  },
+  {
+    slug: 'cong-nghe-di-truyen',
+    topic: 'di-truyen-doi-song',
+    sgk: 'Bài 48',
+    nav: 'Công nghệ di truyền',
+    title: 'Ứng dụng công nghệ di truyền vào đời sống',
+    summary:
+      'Cắt, nối gene insulin vào plasmid rồi nhân lên trong vi khuẩn; so sánh các băng DNA để nhận dạng một người.',
+    rule: { term: 'DNA tái tổ hợp', text: 'phân tử DNA tạo ra bằng cách nối các đoạn DNA từ những nguồn khác nhau' },
+  },
+
+  // ---------------- Sinh học 9: Tiến hóa ----------------
+  {
+    slug: 'chon-loc',
+    topic: 'tien-hoa',
+    sgk: 'Bài 49',
+    nav: 'Tiến hóa và chọn lọc',
+    title: 'Khái niệm tiến hóa và các hình thức chọn lọc',
+    summary:
+      'Chim ăn bọ trên nền đất nâu làm tỉ lệ bọ nâu tăng dần; người trồng chọn bắp ngô dài nhất để làm giống.',
+    rule: { term: 'Chọn lọc tự nhiên', text: 'cá thể có biến dị thích nghi sống sót và sinh sản nhiều hơn' },
+  },
+  {
+    slug: 'co-che-tien-hoa',
+    topic: 'tien-hoa',
+    sgk: 'Bài 50',
+    nav: 'Cơ chế tiến hóa',
+    title: 'Cơ chế tiến hóa',
+    summary:
+      'Tính tần số allele của một quần thể bướm trước và sau khi di nhập gene, gặp thiên tai hoặc chịu chọn lọc tự nhiên.',
+    rule: { term: 'Nhân tố tiến hóa', text: 'nhân tố làm thay đổi tần số allele hoặc thành phần kiểu gene của quần thể' },
+  },
+  {
+    slug: 'su-song-trai-dat',
+    topic: 'tien-hoa',
+    sgk: 'Bài 51',
+    nav: 'Sự sống trên Trái Đất',
+    title: 'Sự phát sinh và phát triển của sự sống trên Trái Đất',
+    summary:
+      'Nén lịch sử Trái Đất vào một ngày 24 giờ để thấy sinh vật nhân sơ, nhân thực, khủng long và loài người xuất hiện lúc nào.',
+    rule: { term: 'Các giai đoạn', text: 'tiến hóa hóa học, tiến hóa tiền sinh học, tiến hóa sinh học' },
+  },
 ] as const satisfies readonly {
   slug: string;
   topic: TopicId;
@@ -1269,7 +1466,7 @@ export function getGrade(id: GradeId) {
 export const lessonsOf = (topic: TopicId) => LESSONS.filter((l) => l.topic === topic);
 export const topicsOf = (subject: SubjectId) => TOPICS.filter((t) => t.subject === subject);
 
-/** Số chủ đề, số chương trong SGK khi khác thứ tự 1, 2, 3… (Toán 5: chủ đề 6 và 12 là ôn tập, chưa có mô phỏng; Hóa học 9: chương 6 đến 10 của sách KHTN 9) */
+/** Số chủ đề, số chương trong SGK khi khác thứ tự 1, 2, 3… (Toán 5: chủ đề 6 và 12 là ôn tập, chưa có mô phỏng; Hóa học 9 và Sinh học 9: chương 6 đến 14 của sách KHTN 9) */
 const SGK_TOPIC_NO: Partial<Record<TopicId, number>> = {
   'on-tap-bo-sung': 1,
   'so-thap-phan': 2,
@@ -1286,6 +1483,10 @@ const SGK_TOPIC_NO: Partial<Record<TopicId, number>> = {
   'ruou-axit': 8,
   'hop-chat-thien-nhien': 9,
   'vo-trai-dat': 10,
+  'di-truyen-mendel': 11,
+  'di-truyen-nhiem-sac-the': 12,
+  'di-truyen-doi-song': 13,
+  'tien-hoa': 14,
 };
 
 /** Số thứ tự chủ đề trong môn: theo SGK nếu có, nếu không thì 1, 2, 3… */

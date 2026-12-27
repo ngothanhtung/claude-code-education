@@ -49,6 +49,15 @@
       "note": "Phần Hóa học trong SGK Khoa học tự nhiên 9, bộ Kết nối tri thức với cuộc sống (chương 6 đến 10). Mỗi bài ghi số bài tương ứng trong sách.",
       "calculator": true,
       "periodicTable": true
+    },
+    {
+      "id": "sinh-hoc-9",
+      "slug": "sinh-hoc",
+      "grade": "lop-9",
+      "title": "Sinh học",
+      "note": "Phần Sinh học trong SGK Khoa học tự nhiên 9, bộ Kết nối tri thức với cuộc sống (chương 11 đến 14). Mỗi bài ghi số bài tương ứng trong sách.",
+      "calculator": true,
+      "periodicTable": false
     }
   ],
   "topics": [
@@ -231,6 +240,30 @@
       "subject": "hoa-hoc-9",
       "title": "Khai thác tài nguyên từ vỏ Trái Đất",
       "intro": "Khoáng vật, đá vôi, silicate và nhiên liệu hóa thạch: tính lượng kim loại, sản phẩm và khí CO₂ thải ra."
+    },
+    {
+      "id": "di-truyen-mendel",
+      "subject": "sinh-hoc-9",
+      "title": "Di truyền học Mendel. Cơ sở phân tử của hiện tượng di truyền",
+      "intro": "Cho đậu Hà Lan lai với nhau, ghép cặp base, phiên mã và dịch mã để thấy gene quy định tính trạng như thế nào."
+    },
+    {
+      "id": "di-truyen-nhiem-sac-the",
+      "subject": "sinh-hoc-9",
+      "title": "Di truyền nhiễm sắc thể",
+      "intro": "Xếp bộ nhiễm sắc thể, theo dõi từng kì phân bào rồi đối chiếu số nhiễm sắc thể với bài giải bên dưới."
+    },
+    {
+      "id": "di-truyen-doi-song",
+      "subject": "sinh-hoc-9",
+      "title": "Di truyền học với con người và đời sống",
+      "intro": "Tính khả năng con mắc bệnh di truyền, chuyển gene vào vi khuẩn và so sánh các mẫu DNA."
+    },
+    {
+      "id": "tien-hoa",
+      "subject": "sinh-hoc-9",
+      "title": "Tiến hóa",
+      "intro": "Theo dõi quần thể thay đổi qua các thế hệ và quay ngược thời gian về lúc sự sống bắt đầu."
     }
   ],
   "lessons": [
@@ -4449,6 +4482,794 @@
           "pctC": 90,
           "co2": 1100,
           "absorb": 22
+        }
+      ]
+    },
+    {
+      "slug": "khai-quat-di-truyen-hoc",
+      "topic": "di-truyen-mendel",
+      "nav": "Khái quát về di truyền học",
+      "title": "Khái quát về di truyền học",
+      "summary": "Đọc cặp allele để biết kiểu gene, kiểu hình và các loại giao tử; phân biệt hiện tượng di truyền với hiện tượng biến dị ở đời con.",
+      "rule": {
+        "term": "Kiểu gene",
+        "text": "tổ hợp các gene (allele) quy định tính trạng"
+      },
+      "exercises": [
+        {
+          "form": "kieu-gene",
+          "trait": "hoa",
+          "g": 1,
+          "N": 20,
+          "w": 5
+        },
+        {
+          "form": "con-chau",
+          "trait": "hoa",
+          "g": 1,
+          "N": 20,
+          "w": 5
+        },
+        {
+          "form": "kieu-gene",
+          "trait": "hat",
+          "g": 0,
+          "N": 32,
+          "w": 8
+        },
+        {
+          "form": "con-chau",
+          "trait": "vo",
+          "g": 1,
+          "N": 40,
+          "w": 12
+        },
+        {
+          "form": "kieu-gene",
+          "trait": "vo",
+          "g": 2,
+          "N": 40,
+          "w": 12
+        }
+      ]
+    },
+    {
+      "slug": "quy-luat-mendel",
+      "topic": "di-truyen-mendel",
+      "nav": "Quy luật Mendel",
+      "title": "Các quy luật di truyền của Mendel",
+      "summary": "Lập bảng kết hợp giao tử cho phép lai một cặp, hai cặp tính trạng và lai phân tích ở đậu Hà Lan, đếm tỉ lệ kiểu hình của đời con.",
+      "rule": {
+        "term": "Quy luật phân li",
+        "text": "hai allele của một cặp phân li đồng đều về các giao tử"
+      },
+      "exercises": [
+        {
+          "form": "mot-cap",
+          "trait": "hoa",
+          "m": 1,
+          "f": 1,
+          "two": "AaBb-AaBb",
+          "N": 160,
+          "D": 41,
+          "R": 39
+        },
+        {
+          "form": "phan-tich",
+          "trait": "hoa",
+          "m": 1,
+          "f": 0,
+          "two": "AaBb-AaBb",
+          "N": 160,
+          "D": 41,
+          "R": 39
+        },
+        {
+          "form": "hai-cap",
+          "trait": "hat",
+          "m": 1,
+          "f": 1,
+          "two": "AaBb-AaBb",
+          "N": 320,
+          "D": 60,
+          "R": 0
+        },
+        {
+          "form": "phan-tich",
+          "trait": "hat",
+          "m": 2,
+          "f": 0,
+          "two": "AaBb-aabb",
+          "N": 240,
+          "D": 60,
+          "R": 0
+        },
+        {
+          "form": "hai-cap",
+          "trait": "vo",
+          "m": 1,
+          "f": 0,
+          "two": "AaBb-aabb",
+          "N": 240,
+          "D": 30,
+          "R": 32
+        }
+      ]
+    },
+    {
+      "slug": "nucleic-acid-gene",
+      "topic": "di-truyen-mendel",
+      "nav": "Nucleic acid và gene",
+      "title": "Nucleic acid và gene",
+      "summary": "Ghép cặp base để viết mạch DNA bổ sung; tính số nucleotide mỗi loại, tỉ lệ phần trăm và chiều dài của gene.",
+      "rule": {
+        "term": "Nguyên tắc bổ sung",
+        "text": "A liên kết với T, G liên kết với C"
+      },
+      "exercises": [
+        {
+          "form": "bo-sung",
+          "seq": "ATGCCGTA",
+          "N": 2400,
+          "A": 500,
+          "pA": 20
+        },
+        {
+          "form": "so-luong",
+          "seq": "ATGCCGTA",
+          "N": 2400,
+          "A": 500,
+          "pA": 20
+        },
+        {
+          "form": "phan-tram",
+          "seq": "GGATCTAC",
+          "N": 3000,
+          "A": 900,
+          "pA": 30
+        },
+        {
+          "form": "bo-sung",
+          "seq": "TTAGCACGGA",
+          "N": 3000,
+          "A": 900,
+          "pA": 30
+        },
+        {
+          "form": "so-luong",
+          "seq": "TTAGCACGGA",
+          "N": 1800,
+          "A": 540,
+          "pA": 22
+        }
+      ]
+    },
+    {
+      "slug": "tai-ban-phien-ma",
+      "topic": "di-truyen-mendel",
+      "nav": "Tái bản DNA, phiên mã",
+      "title": "Tái bản DNA và phiên mã tạo RNA",
+      "summary": "Xem DNA tách mạch và nhân đôi qua nhiều lần tái bản; tổng hợp mRNA từ mạch khuôn của gene.",
+      "rule": {
+        "term": "Sau k lần tái bản",
+        "text": "một phân tử DNA tạo ra $2^k$ phân tử DNA"
+      },
+      "exercises": [
+        {
+          "form": "phien-ma",
+          "seq": "TACGGCATT",
+          "N": 3000,
+          "k": 2
+        },
+        {
+          "form": "tai-ban",
+          "seq": "TACGGCATT",
+          "N": 3000,
+          "k": 2
+        },
+        {
+          "form": "phien-ma",
+          "seq": "CGATTACGA",
+          "N": 2400,
+          "k": 3
+        },
+        {
+          "form": "tai-ban",
+          "seq": "CGATTACGA",
+          "N": 2400,
+          "k": 3
+        },
+        {
+          "form": "tai-ban",
+          "seq": "AATCGTCCGA",
+          "N": 1800,
+          "k": 4
+        }
+      ]
+    },
+    {
+      "slug": "dich-ma",
+      "topic": "di-truyen-mendel",
+      "nav": "Dịch mã",
+      "title": "Dịch mã và mối quan hệ từ gene đến tính trạng",
+      "summary": "Ribosome đọc từng bộ ba trên mRNA, tRNA mang amino acid tới. Tra bảng mã di truyền để viết chuỗi polypeptide.",
+      "rule": {
+        "term": "Mã bộ ba",
+        "text": "ba nucleotide liền nhau trên mRNA quy định một amino acid"
+      },
+      "exercises": [
+        {
+          "form": "dich-ma",
+          "seq": "AUGGCUUUCAAAUAA",
+          "M": 900
+        },
+        {
+          "form": "so-luong",
+          "seq": "AUGGCUUUCAAAUAA",
+          "M": 900
+        },
+        {
+          "form": "dich-ma",
+          "seq": "AUGCCGGAAUGGUGCUAG",
+          "M": 1200
+        },
+        {
+          "form": "so-luong",
+          "seq": "AUGCCGGAAUGGUGCUAG",
+          "M": 1290
+        },
+        {
+          "form": "dich-ma",
+          "seq": "AUGCAUGUUACGGGAUGA",
+          "M": 1500
+        }
+      ]
+    },
+    {
+      "slug": "dot-bien-gene",
+      "topic": "di-truyen-mendel",
+      "nav": "Đột biến gene",
+      "title": "Đột biến gene",
+      "summary": "Thay thế, làm mất hoặc thêm một cặp nucleotide rồi so sánh mRNA và chuỗi amino acid trước và sau đột biến.",
+      "rule": {
+        "term": "Đột biến gene",
+        "text": "biến đổi trong cấu trúc của gene, liên quan đến một hoặc một số cặp nucleotide"
+      },
+      "exercises": [
+        {
+          "form": "thay-the",
+          "seq": "TACCGAAAGTTTATT",
+          "pos": 5,
+          "base": "T"
+        },
+        {
+          "form": "mat",
+          "seq": "TACCGAAAGTTTATT",
+          "pos": 7,
+          "base": "T"
+        },
+        {
+          "form": "thay-the",
+          "seq": "TACGGACTTCACATC",
+          "pos": 9,
+          "base": "C"
+        },
+        {
+          "form": "them",
+          "seq": "TACGGACTTCACATC",
+          "pos": 4,
+          "base": "A"
+        },
+        {
+          "form": "thay-the",
+          "seq": "TACACCGTATGCACT",
+          "pos": 6,
+          "base": "T"
+        }
+      ]
+    },
+    {
+      "slug": "nhiem-sac-the",
+      "topic": "di-truyen-nhiem-sac-the",
+      "nav": "Nhiễm sắc thể",
+      "title": "Nhiễm sắc thể và bộ nhiễm sắc thể",
+      "summary": "Xếp bộ nhiễm sắc thể của người, ruồi giấm, ngô… thành các cặp tương đồng; quan sát nhiễm sắc thể kép, chromatid và tâm động.",
+      "rule": {
+        "term": "Bộ NST lưỡng bội",
+        "text": "các nhiễm sắc thể tồn tại thành từng cặp tương đồng, kí hiệu $2n$"
+      },
+      "exercises": [
+        {
+          "form": "bo-nst",
+          "loai": "nguoi",
+          "c": 1
+        },
+        {
+          "form": "cau-truc",
+          "loai": "nguoi",
+          "c": 1
+        },
+        {
+          "form": "bo-nst",
+          "loai": "ruoi",
+          "c": 2
+        },
+        {
+          "form": "cau-truc",
+          "loai": "dau",
+          "c": 3
+        },
+        {
+          "form": "bo-nst",
+          "loai": "ga",
+          "c": 2
+        }
+      ]
+    },
+    {
+      "slug": "nguyen-phan-giam-phan",
+      "topic": "di-truyen-nhiem-sac-the",
+      "nav": "Nguyên phân, giảm phân",
+      "title": "Nguyên phân và giảm phân",
+      "summary": "Theo dõi nhiễm sắc thể qua từng kì của nguyên phân và giảm phân; tính số tế bào con, số giao tử và số nhiễm sắc thể.",
+      "rule": {
+        "term": "Sau k lần nguyên phân",
+        "text": "một tế bào tạo ra $2^k$ tế bào con"
+      },
+      "exercises": [
+        {
+          "form": "nguyen-phan",
+          "loai": "ruoi",
+          "k": 3,
+          "c": 5,
+          "gioi": "duc"
+        },
+        {
+          "form": "giam-phan",
+          "loai": "ruoi",
+          "k": 3,
+          "c": 5,
+          "gioi": "duc"
+        },
+        {
+          "form": "nguyen-phan",
+          "loai": "lua",
+          "k": 4,
+          "c": 10,
+          "gioi": "cai"
+        },
+        {
+          "form": "giam-phan",
+          "loai": "ga",
+          "k": 2,
+          "c": 12,
+          "gioi": "cai"
+        },
+        {
+          "form": "nguyen-phan",
+          "loai": "nguoi",
+          "k": 5,
+          "c": 20,
+          "gioi": "duc"
+        }
+      ]
+    },
+    {
+      "slug": "nst-gioi-tinh",
+      "topic": "di-truyen-nhiem-sac-the",
+      "nav": "NST giới tính",
+      "title": "Nhiễm sắc thể giới tính và cơ chế xác định giới tính",
+      "summary": "Ghép giao tử X, Y ở người và Z, W ở gà; cho sinh con ngẫu nhiên để thấy tỉ lệ đực, cái gần 1 : 1.",
+      "rule": {
+        "term": "Ở người",
+        "text": "nữ có cặp XX, nam có cặp XY"
+      },
+      "exercises": [
+        {
+          "form": "nguoi",
+          "N": 40,
+          "lan": 1
+        },
+        {
+          "form": "ga",
+          "N": 60,
+          "lan": 2
+        },
+        {
+          "form": "nguoi",
+          "N": 100,
+          "lan": 3
+        },
+        {
+          "form": "ga",
+          "N": 80,
+          "lan": 4
+        },
+        {
+          "form": "nguoi",
+          "N": 20,
+          "lan": 5
+        }
+      ]
+    },
+    {
+      "slug": "di-truyen-lien-ket",
+      "topic": "di-truyen-nhiem-sac-the",
+      "nav": "Di truyền liên kết",
+      "title": "Di truyền liên kết",
+      "summary": "Hai gene trên cùng một nhiễm sắc thể của ruồi giấm đi cùng nhau về giao tử; phân biệt liên kết với phân li độc lập từ số liệu đời con.",
+      "rule": {
+        "term": "Di truyền liên kết",
+        "text": "các gene trên cùng một nhiễm sắc thể có xu hướng di truyền cùng nhau"
+      },
+      "exercises": [
+        {
+          "form": "du-doan",
+          "kg": "BV/bv",
+          "N": 200,
+          "n": 52,
+          "loai": 2
+        },
+        {
+          "form": "nhan-biet",
+          "kg": "BV/bv",
+          "N": 200,
+          "n": 104,
+          "loai": 2
+        },
+        {
+          "form": "nhan-biet",
+          "kg": "BV/bv",
+          "N": 240,
+          "n": 48,
+          "loai": 4
+        },
+        {
+          "form": "du-doan",
+          "kg": "Bv/bV",
+          "N": 360,
+          "n": 60,
+          "loai": 4
+        },
+        {
+          "form": "nhan-biet",
+          "kg": "Bv/bV",
+          "N": 360,
+          "n": 75,
+          "loai": 2
+        }
+      ]
+    },
+    {
+      "slug": "dot-bien-nst",
+      "topic": "di-truyen-nhiem-sac-the",
+      "nav": "Đột biến NST",
+      "title": "Đột biến nhiễm sắc thể",
+      "summary": "So sánh các đoạn của nhiễm sắc thể để nhận ra mất đoạn, lặp đoạn, đảo đoạn, chuyển đoạn; đếm nhiễm sắc thể ở thể lệch bội, đa bội.",
+      "rule": {
+        "term": "Lệch bội",
+        "text": "số nhiễm sắc thể thay đổi ở một hoặc một số cặp"
+      },
+      "exercises": [
+        {
+          "form": "so-luong",
+          "loai": "nguoi",
+          "dang": "2n+1",
+          "cap": 21,
+          "kieu": 1,
+          "from": 3,
+          "len": 2
+        },
+        {
+          "form": "cau-truc",
+          "loai": "ruoi",
+          "dang": "2n+1",
+          "cap": 2,
+          "kieu": 1,
+          "from": 6,
+          "len": 2
+        },
+        {
+          "form": "so-luong",
+          "loai": "ngo",
+          "dang": "3n",
+          "cap": 1,
+          "kieu": 2,
+          "from": 2,
+          "len": 2
+        },
+        {
+          "form": "cau-truc",
+          "loai": "ruoi",
+          "dang": "2n+1",
+          "cap": 2,
+          "kieu": 3,
+          "from": 5,
+          "len": 3
+        },
+        {
+          "form": "cau-truc",
+          "loai": "dau",
+          "dang": "4n",
+          "cap": 1,
+          "kieu": 4,
+          "from": 6,
+          "len": 3
+        }
+      ]
+    },
+    {
+      "slug": "di-truyen-nguoi",
+      "topic": "di-truyen-doi-song",
+      "nav": "Di truyền người",
+      "title": "Di truyền học với con người",
+      "summary": "Tính xác suất con mắc bệnh do allele lặn; đọc đồ thị tuổi mẹ và tỉ lệ sinh con mắc hội chứng Down.",
+      "rule": {
+        "term": "Bệnh do allele lặn",
+        "text": "chỉ biểu hiện ở người có kiểu gene $\\text{aa}$"
+      },
+      "exercises": [
+        {
+          "form": "benh",
+          "benh": "bach-tang",
+          "m": 1,
+          "f": 1,
+          "tuoi": 35,
+          "N": 10000
+        },
+        {
+          "form": "tuoi-me",
+          "benh": "bach-tang",
+          "m": 1,
+          "f": 1,
+          "tuoi": 35,
+          "N": 10000
+        },
+        {
+          "form": "benh",
+          "benh": "cam-diec",
+          "m": 1,
+          "f": 0,
+          "tuoi": 40,
+          "N": 20000
+        },
+        {
+          "form": "tuoi-me",
+          "benh": "cam-diec",
+          "m": 1,
+          "f": 2,
+          "tuoi": 40,
+          "N": 17000
+        },
+        {
+          "form": "benh",
+          "benh": "bach-tang",
+          "m": 2,
+          "f": 0,
+          "tuoi": 45,
+          "N": 7000
+        }
+      ]
+    },
+    {
+      "slug": "cong-nghe-di-truyen",
+      "topic": "di-truyen-doi-song",
+      "nav": "Công nghệ di truyền",
+      "title": "Ứng dụng công nghệ di truyền vào đời sống",
+      "summary": "Cắt, nối gene insulin vào plasmid rồi nhân lên trong vi khuẩn; so sánh các băng DNA để nhận dạng một người.",
+      "rule": {
+        "term": "DNA tái tổ hợp",
+        "text": "phân tử DNA tạo ra bằng cách nối các đoạn DNA từ những nguồn khác nhau"
+      },
+      "exercises": [
+        {
+          "form": "chuyen-gene",
+          "n0": 1,
+          "h": 4,
+          "mau": 1,
+          "bang": 8
+        },
+        {
+          "form": "dau-van",
+          "n0": 1,
+          "h": 4,
+          "mau": 3,
+          "bang": 8
+        },
+        {
+          "form": "chuyen-gene",
+          "n0": 5,
+          "h": 5,
+          "mau": 2,
+          "bang": 10
+        },
+        {
+          "form": "dau-van",
+          "n0": 5,
+          "h": 5,
+          "mau": 5,
+          "bang": 10
+        },
+        {
+          "form": "chuyen-gene",
+          "n0": 10,
+          "h": 7,
+          "mau": 3,
+          "bang": 6
+        }
+      ]
+    },
+    {
+      "slug": "chon-loc",
+      "topic": "tien-hoa",
+      "nav": "Tiến hóa và chọn lọc",
+      "title": "Khái niệm tiến hóa và các hình thức chọn lọc",
+      "summary": "Chim ăn bọ trên nền đất nâu làm tỉ lệ bọ nâu tăng dần; người trồng chọn bắp ngô dài nhất để làm giống.",
+      "rule": {
+        "term": "Chọn lọc tự nhiên",
+        "text": "cá thể có biến dị thích nghi sống sót và sinh sản nhiều hơn"
+      },
+      "exercises": [
+        {
+          "form": "tu-nhien",
+          "p0": 10,
+          "sN": 80,
+          "sX": 40,
+          "g": 4,
+          "L0": 8,
+          "d": 1.5,
+          "n": 6
+        },
+        {
+          "form": "nhan-tao",
+          "p0": 10,
+          "sN": 80,
+          "sX": 40,
+          "g": 4,
+          "L0": 8,
+          "d": 1.5,
+          "n": 6
+        },
+        {
+          "form": "tu-nhien",
+          "p0": 20,
+          "sN": 90,
+          "sX": 30,
+          "g": 3,
+          "L0": 8,
+          "d": 1.5,
+          "n": 6
+        },
+        {
+          "form": "nhan-tao",
+          "p0": 20,
+          "sN": 90,
+          "sX": 30,
+          "g": 3,
+          "L0": 5,
+          "d": 2,
+          "n": 8
+        },
+        {
+          "form": "tu-nhien",
+          "p0": 5,
+          "sN": 60,
+          "sX": 50,
+          "g": 8,
+          "L0": 5,
+          "d": 2,
+          "n": 8
+        }
+      ]
+    },
+    {
+      "slug": "co-che-tien-hoa",
+      "topic": "tien-hoa",
+      "nav": "Cơ chế tiến hóa",
+      "title": "Cơ chế tiến hóa",
+      "summary": "Tính tần số allele của một quần thể bướm trước và sau khi di nhập gene, gặp thiên tai hoặc chịu chọn lọc tự nhiên.",
+      "rule": {
+        "term": "Nhân tố tiến hóa",
+        "text": "nhân tố làm thay đổi tần số allele hoặc thành phần kiểu gene của quần thể"
+      },
+      "exercises": [
+        {
+          "form": "di-nhap",
+          "n1": 36,
+          "n2": 48,
+          "n3": 16,
+          "m1": 0,
+          "m2": 10,
+          "m3": 40,
+          "s1": 2,
+          "s2": 6,
+          "s3": 12
+        },
+        {
+          "form": "ngau-nhien",
+          "n1": 36,
+          "n2": 48,
+          "n3": 16,
+          "m1": 0,
+          "m2": 10,
+          "m3": 40,
+          "s1": 2,
+          "s2": 6,
+          "s3": 12
+        },
+        {
+          "form": "chon-loc",
+          "n1": 25,
+          "n2": 50,
+          "n3": 25,
+          "m1": 10,
+          "m2": 20,
+          "m3": 10,
+          "s1": 5,
+          "s2": 5,
+          "s3": 0
+        },
+        {
+          "form": "di-nhap",
+          "n1": 10,
+          "n2": 40,
+          "n3": 50,
+          "m1": 50,
+          "m2": 0,
+          "m3": 0,
+          "s1": 8,
+          "s2": 4,
+          "s3": 3
+        },
+        {
+          "form": "ngau-nhien",
+          "n1": 49,
+          "n2": 42,
+          "n3": 9,
+          "m1": 10,
+          "m2": 10,
+          "m3": 0,
+          "s1": 10,
+          "s2": 0,
+          "s3": 0
+        }
+      ]
+    },
+    {
+      "slug": "su-song-trai-dat",
+      "topic": "tien-hoa",
+      "nav": "Sự sống trên Trái Đất",
+      "title": "Sự phát sinh và phát triển của sự sống trên Trái Đất",
+      "summary": "Nén lịch sử Trái Đất vào một ngày 24 giờ để thấy sinh vật nhân sơ, nhân thực, khủng long và loài người xuất hiện lúc nào.",
+      "rule": {
+        "term": "Các giai đoạn",
+        "text": "tiến hóa hóa học, tiến hóa tiền sinh học, tiến hóa sinh học"
+      },
+      "exercises": [
+        {
+          "form": "dong-ho",
+          "a": "nhan-so",
+          "b": "nhan-thuc"
+        },
+        {
+          "form": "dong-ho",
+          "a": "nguoi",
+          "b": "nhan-thuc"
+        },
+        {
+          "form": "khoang",
+          "a": "nhan-so",
+          "b": "nhan-thuc"
+        },
+        {
+          "form": "dong-ho",
+          "a": "khung-long",
+          "b": "tuyet-chung"
+        },
+        {
+          "form": "khoang",
+          "a": "khung-long",
+          "b": "tuyet-chung"
         }
       ]
     }

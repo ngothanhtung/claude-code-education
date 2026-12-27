@@ -17,9 +17,9 @@ const MACROS = {
 
 /**
  * KaTeX không có số đo cho chữ Việt như ờ, ả, ậ trong \text{} nên cảnh báo từng chữ, dù chữ vẫn hiện đúng
- * (globals.css vẽ phần chữ bằng Noto Serif). Chỉ bỏ cảnh báo của chữ Việt; ký tự lạ khác vẫn được báo.
+ * (globals.css vẽ phần chữ bằng Noto Serif). Chỉ bỏ cảnh báo của chữ Việt và ba kí hiệu Sinh học (♀, ♂, •); ký tự lạ khác vẫn được báo.
  */
-const VIETNAMESE_METRICS = /^No character metrics for '[ăđĩũơưĂĐĨŨƠƯ\u1ea0-\u1ef9]'/;
+const VIETNAMESE_METRICS = /^No character metrics for '[ăđĩũơưĂĐĨŨƠƯ\u1ea0-\u1ef9♀♂•]'/;
 
 function withoutVietnameseWarnings<T>(run: () => T): T {
   const warn = console.warn;

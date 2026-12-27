@@ -1,6 +1,6 @@
 # SimBook – Vở mô phỏng
 
-Mô phỏng tương tác cho lớp học Việt Nam (Toán, Vật lý, Hóa học).
+Mô phỏng tương tác cho lớp học Việt Nam (Toán, Vật lý, Hóa học, Sinh học).
 
 Monorepo pnpm + Turborepo:
 
