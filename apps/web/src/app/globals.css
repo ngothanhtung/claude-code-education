@@ -5134,6 +5134,10 @@ kbd {
 .book-key dd { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2px 24px; }
 .book-key .key { font-weight: 700; }
 .book-key .why { color: var(--muted); }
+/* tranh của SGK */
+.book-pics { display: flex; flex-wrap: wrap; gap: 10px; }
+.book-pics > span { flex: var(--ratio) 1 calc(var(--ratio) * 170px); min-width: 0; }
+.book-pics img, .work-row img { display: block; width: 100%; height: auto; border-radius: var(--radius-sm); }
 /* làm bài ngay trên trang */
 .book-study { margin-top: 20px; padding: 4px 20px 22px; border: 1px solid var(--line); border-radius: var(--radius-lg); }
 .lecture-paper .book-study h3 { margin-top: 16px; }
@@ -5153,6 +5157,15 @@ kbd {
 .work-options .quiz-option { width: auto; min-width: 52px; min-height: 42px; margin: 0; padding: 6px 16px; justify-content: center; font-size: 18px; }
 .work-options .quiz-option > span { text-align: center; }
 .work-list.is-sheet { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr)); column-gap: 32px; }
+/* viết từ dưới tranh: mỗi câu một ô, tranh ở trên, cao bằng nhau */
+.work-list.is-pics { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 22px 28px; margin-top: 14px; }
+.work-row.has-pic { align-content: start; padding-block: 0; border: 0; }
+.work-row.has-pic img { width: 100%; height: 170px; object-fit: contain; object-position: left center; }
+.lecture-paper .work-row.has-pic img + * { margin-top: 8px; }
+.work-row.has-pic .work-no { line-height: 1.5; }
+.work-row.has-side-pic > div { display: grid; grid-template-columns: 168px minmax(0, 1fr); align-items: center; column-gap: 18px; }
+.work-row.has-side-pic img { grid-row: span 2; }
+.lecture-paper .work-row.has-side-pic > div > * { margin-top: 0; }
 .work-row textarea { width: 100%; min-height: 42px; padding: 6px 12px; border: 1px solid var(--muted); border-radius: var(--radius-sm); background: var(--paper); color: inherit; font: inherit; font-size: 18px; }
 .work-row textarea { max-width: 78ch; }
 .work-row.is-type { padding-block: 7px; }
@@ -5172,6 +5185,8 @@ kbd {
 @media (max-width: 760px) {
   .work-fill > p, .work-row.is-type .work-no { line-height: 38px; }
   .work-gap-in { margin-block: 4px; }
+  .work-row.has-side-pic > div { grid-template-columns: 1fr; row-gap: 8px; }
+  .work-row.has-side-pic img { width: 168px; }
 }
 /* bài nối: hai cột như trong sách, kéo để đổi chỗ ở cột phải */
 /* cột trái rộng vừa bằng ý dài nhất, tối đa nửa khung; các hàng dùng chung cột nhờ subgrid */
@@ -5193,11 +5208,17 @@ kbd {
 .match-grip { flex: none; width: 18px; height: 18px; margin-right: 6px; color: var(--muted); }
 .match-key { flex: none; width: 22px; color: var(--ink); }
 .match-card .quiz-mark { margin-left: auto; }
+.match-list.has-pics { grid-template-columns: fit-content(50%) minmax(0, 540px); }
+.match-pic { flex: none; width: 190px; height: 112px; margin-right: 14px; border-radius: 6px; object-fit: contain; pointer-events: none; }
 .match-ghost { height: 100%; border-color: var(--ink); box-shadow: 0 10px 24px rgb(30 20 80 / .22); cursor: grabbing; }
 @media (prefers-reduced-motion: reduce) { .match-card { transition: none !important; } }
 @media (max-width: 760px) {
-  .match-list { grid-template-columns: fit-content(43%) minmax(0, 1fr); column-gap: 4px; font-size: 16px; }
+  .match-list, .match-list.has-pics { grid-template-columns: fit-content(43%) minmax(0, 1fr); column-gap: 4px; font-size: 16px; }
   .match-list.is-long { grid-template-columns: minmax(0, 1fr); row-gap: 14px; }
+  .match-pic { flex: 0 1 auto; width: 100%; min-width: 0; height: 88px; margin-right: 0; }
+  .match-card:has(.match-pic) { flex-wrap: wrap; row-gap: 4px; }
+  .match-card:has(.match-pic) .match-pic { order: 1; }
+  .match-card:has(.match-pic) > span { order: 2; }
   .match-list.is-long > li { row-gap: 4px; }
   .match-item { padding: 8px 6px; }
   .match-list:not(.is-long) :is(.match-item, .match-card), .match-ghost { font-size: 15px; }

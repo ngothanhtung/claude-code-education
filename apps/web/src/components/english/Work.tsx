@@ -6,7 +6,7 @@ import type { Item, Work as Data } from '@/lib/english-work';
 import { plain } from '@/lib/plain';
 import Match, { isMatch } from './Match';
 import Speak from './Speak';
-import { En } from './parts';
+import { En, Pic } from './parts';
 
 /** Câu hỏi có chỗ trống ____ ; đã làm đúng (hoặc mở đáp án) thì điền từ vào chỗ trống */
 function Prompt({ text, fill }: { text: string; fill: string }) {
@@ -80,9 +80,10 @@ function Row({ item: x, no, show }: { item: Item; no: number; show: boolean }) {
   );
 
   return (
-    <li className="work-row">
+    <li className={`work-row${x.pic ? ' has-pic' : ''}`}>
       <span className="work-no">{no}</span>
       <div>
+        {x.pic && <Pic pic={x.pic} />}
         {(x.prompt || x.say) && (
           <p className="work-prompt" id={id}>
             {x.say && <Speak text={x.say} />}
@@ -145,12 +146,13 @@ function TypeRow({ item: x, no, show, values, graded, right, size, onChange, onE
   }
 
   return (
-    <li className="work-row is-type">
+    <li className={`work-row is-type${x.pic ? (inline ? ' has-side-pic' : ' has-pic') : ''}`}>
       <span className="work-no">{no}</span>
       <div>
+        {x.pic && <Pic pic={x.pic} />}
         <div className={inline ? 'work-fill' : 'work-fill is-pair'}>
           {x.say && <Speak text={x.say} />}
-          {inline ? <p>{line}</p> : <><p><En text={x.prompt} /></p><span className="work-hold">{gap(0)}</span></>}
+          {inline ? <p>{line}</p> : <>{x.prompt && <p><En text={x.prompt} /></p>}<span className="work-hold">{gap(0)}</span></>}
           {graded && !(show && !right) && (right
             ? <CheckIcon className="quiz-mark is-ok" aria-label="đúng" />
             : <XIcon className="quiz-mark is-bad" aria-label="chưa đúng" />)}
@@ -206,7 +208,7 @@ function Questions({ work: w, show }: { work: Data; show: boolean }) {
           })}
         </ul>
       )}
-      <ol className={w.sheet ? 'work-list is-sheet' : 'work-list'}>
+      <ol className={`work-list${w.items.every((x) => x.pic && !x.prompt.includes('____')) ? ' is-pics' : w.sheet ? ' is-sheet' : ''}`}>
         {w.items.map((x, i) => (x.kind === 'type'
           ? <TypeRow key={i} item={x} no={i + 1} show={show} values={values[i]} graded={graded.includes(i)} right={right(i)} size={size}
               onChange={(k, v) => put(i, k, v)} onEnter={(el) => enter(i, el)} />

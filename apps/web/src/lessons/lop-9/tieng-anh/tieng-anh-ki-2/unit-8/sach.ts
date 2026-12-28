@@ -196,9 +196,9 @@ The Brontes lived in Haworth: ____ years ago
 The main street of the village has witnessed little ____
 # skills2.3
 ! Look at the pictures, listen again and tick the two which illustrate the ideas of the listening passage.
-Tranh 1: ngôi nhà nhỏ đổ nát | =Có trong bài nghe; Không có trong bài nghe
-Tranh 2: cây cầu | Có trong bài nghe; =Không có trong bài nghe
-Tranh 3: ngôi nhà hai tầng | =Có trong bài nghe; Không có trong bài nghe
+Tranh 1 | =Có trong bài nghe; Không có trong bài nghe
+Tranh 2 | Có trong bài nghe; =Không có trong bài nghe
+Tranh 3 | =Có trong bài nghe; Không có trong bài nghe
 # skills2.4
 ! Work in pairs. Discuss and tick the thing(s) that the tour guide in the listening passage mentions in her announcement at the beginning of the tour.
 The length of the tour | =Có; Không

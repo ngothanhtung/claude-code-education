@@ -1,8 +1,9 @@
 'use client';
 
-import { Fragment } from 'react';
+import { Fragment, type CSSProperties } from 'react';
 import { CheckIcon, XIcon } from 'lucide-react';
 import { glossarySpoken, spoken, type Option, type Word } from '@/lib/english';
+import type { Picture } from '@/lib/english-work';
 import { turn, type Voice } from '@/lib/speech';
 import Speak from './Speak';
 
@@ -98,3 +99,16 @@ export function WordTable({ words, title, used = '', heading: Heading = 'h2' }: 
     </section>
   );
 }
+
+/** Tranh của SGK; ảnh nhỏ đã nén sẵn nên không cần next/image */
+export const Pic = ({ pic, className }: { pic: Picture; className?: string }) => (
+  <img src={pic.src} width={pic.width} height={pic.height} alt={pic.alt} loading="lazy" decoding="async" className={className} draggable={false} />
+);
+
+/** Tranh minh họa của một bài: các tranh cùng hàng cao bằng nhau */
+export const Gallery = ({ pictures }: { pictures: Picture[] }) =>
+  pictures.length > 0 && (
+    <div className="book-pics">
+      {pictures.map((p) => <span key={p.src} style={{ '--ratio': p.width / p.height, maxWidth: p.width * 1.25 } as CSSProperties}><Pic pic={p} /></span>)}
+    </div>
+  );

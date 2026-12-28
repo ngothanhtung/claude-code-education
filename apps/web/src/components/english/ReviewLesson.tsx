@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { LessonMasthead } from '@/components/LessonLayout';
 import { readBook, type ReviewBook } from '@/lib/english';
-import { readText, workOf } from '@/lib/english-work';
+import { readPictures, readText } from '@/lib/english-work';
 import { getLesson, type LessonSlug } from '@/lib/lessons';
 import { Task, sgkPage } from './UnitBook';
 
@@ -13,9 +13,10 @@ const PARTS = [
 ] as const;
 
 /** Bài Review sau mỗi ba Unit của SGK: chỉ có nội dung của sách, làm và chấm như phần Bài học của Unit */
-export default function ReviewLesson({ slug, book: B, text }: { slug: LessonSlug; book: ReviewBook; text: string }) {
+export default function ReviewLesson({ slug, book: B, text, pictures }: { slug: LessonSlug; book: ReviewBook; text: string; pictures?: string }) {
   const [open, setOpen] = useState(false);
   const book = readText(text);
+  const pics = readPictures(slug, pictures);
 
   return (
     <>
@@ -50,7 +51,7 @@ export default function ReviewLesson({ slug, book: B, text }: { slug: LessonSlug
                   <h3 lang="en">{part.name}</h3>
                   {part.tasks.map((t) => {
                     const key = `${p.id}.${t.no}`;
-                    return <Task key={key} task={t} text={book[key]} work={workOf(key, t, book[key])} open={open} />;
+                    return <Task key={key} id={key} task={t} text={book[key]} pictures={pics[key]} open={open} />;
                   })}
                 </div>
               ))}

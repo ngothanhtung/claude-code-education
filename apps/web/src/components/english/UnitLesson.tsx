@@ -33,12 +33,14 @@ function useOldHash(slug: LessonSlug, skip: boolean) {
  * Một Unit của SGK là một bài, gồm hai phần: Bài học (bám SGK, mở đầu tiên) và Luyện tập thêm (SimBook soạn: đọc và nghe, từ vựng,
  * phát âm, ngữ pháp). Mỗi tiết và mỗi phần luyện thêm là một trang riêng (lib/unit-parts.ts); `part` trống là trang đầu của Unit.
  */
-export default function UnitLesson({ slug, part = '', book, text, work, glossary, lecture, vocabulary, pronunciation, grammar }: {
+export default function UnitLesson({ slug, part = '', book, text, pictures, work, glossary, lecture, vocabulary, pronunciation, grammar }: {
   slug: LessonSlug;
   part?: UnitPartId;
   book: Book;
   /** nguyên văn SGK */
   text: string;
+  /** tranh của SGK */
+  pictures?: string;
   /** câu hỏi của SimBook, dùng ở phần Luyện tập thêm */
   work: string;
   glossary: string;
@@ -71,7 +73,7 @@ export default function UnitLesson({ slug, part = '', book, text, work, glossary
   );
 
   if (!here) {
-    return <UnitBook slug={slug} part={part as BookPartId} tabs={tabs} book={book} text={text} glossary={glossary} onExtra={links(EXTRA_PARTS)} />;
+    return <UnitBook slug={slug} part={part as BookPartId} tabs={tabs} book={book} text={text} pictures={pictures} glossary={glossary} onExtra={links(EXTRA_PARTS)} />;
   }
   if (here.id === 'luyen-them') return <UnitLecture slug={slug} tabs={tabs} book={book} work={work} lecture={lecture} words={vocabulary.words} next={links(EXTRA_PARTS.slice(1))} />;
   const shared = { slug, tabs, part: here.name };

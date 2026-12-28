@@ -7,7 +7,7 @@ import { CSS } from '@dnd-kit/utilities';
 import { CheckIcon, GripVerticalIcon, XIcon } from 'lucide-react';
 import type { Work } from '@/lib/english-work';
 import { plain } from '@/lib/plain';
-import { En } from './parts';
+import { En, Pic } from './parts';
 
 /** Bài nối mỗi ý với đúng một ô: dùng Match, không dùng nút a, b, c */
 export const isMatch = (w: Work): w is Work & { defs: NonNullable<Work['defs']> } =>
@@ -70,7 +70,17 @@ export default function Match({ work: w, show }: { work: Work & { defs: NonNulla
   const own = (i: number) => plain(w.items[i].answer);
   const right = (i: number) => graded.includes(i) && order[i] === own(i);
   const good = w.items.filter((_, i) => right(i)).length;
-  const label = (key: string, why?: string) => <><b className="match-key">{key}</b><span><En text={w.defs.find((d) => d.key === key)!.text} />{why && <span className="why"><En text={why} /></span>}</span></>;
+  /** ý bằng tranh: nghĩa chỉ hiện khi đã đúng */
+  const label = (key: string, done = false, why = '') => {
+    const d = w.defs.find((x) => x.key === key)!;
+    return (
+      <>
+        <b className="match-key">{key}</b>
+        {d.pic && <Pic pic={d.pic} className="match-pic" />}
+        <span>{(!d.pic || done) && <En text={d.text} />}{done && why && <span className="why"><En text={why} /></span>}</span>
+      </>
+    );
+  };
 
   function swap(a: number, b: number) {
     setPicked(null);
@@ -96,7 +106,7 @@ export default function Match({ work: w, show }: { work: Work & { defs: NonNulla
           if (to >= 0) swap(order.indexOf(String(active.id)), to);
         }}>
         <SortableContext items={shown} strategy={rectSwappingStrategy}>
-          <ol ref={list} className={`match-list${long ? ' is-long' : ''}`}>
+          <ol ref={list} className={`match-list${long ? ' is-long' : ''}${w.defs.some((d) => d.pic) ? ' has-pics' : ''}`}>
             {w.items.map((x, i) => {
               const key = shown[i];
               const done = right(i) || show;
@@ -112,7 +122,7 @@ export default function Match({ work: w, show }: { work: Work & { defs: NonNulla
                   <Card key={key} id={key} done={done} state={state} picked={picked === i}
                     onPick={() => (picked === null ? setPicked(i) : swap(picked, i))}>
                     {!done && <GripVerticalIcon className="match-grip" aria-hidden="true" />}
-                    {label(key, done ? x.why : undefined)}
+                    {label(key, done, x.why)}
                     {!show && graded.includes(i) && (right(i)
                       ? <CheckIcon className="quiz-mark is-ok" aria-label="đúng" />
                       : <XIcon className="quiz-mark is-bad" aria-label="chưa đúng" />)}

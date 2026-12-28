@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { ChevronLeftIcon, ChevronRightIcon } from 'lucide-react';
 import { LessonMasthead } from '@/components/LessonLayout';
 import { bookPeriods, readBook, readRows, readWords, spoken, type BookTask, type UnitBook as Book } from '@/lib/english';
-import { PERIOD_KEYS, readLines, readText, sayLines, scriptLines, talkLines, workOf, type BookText, type Work as WorkData } from '@/lib/english-work';
+import { PERIOD_KEYS, pictured, readLines, readPictures, readText, sayLines, scriptLines, talkLines, type BookText, type Pictures } from '@/lib/english-work';
 import { getLesson, type LessonSlug } from '@/lib/lessons';
 import { turn } from '@/lib/speech';
 import { BOOK_PARTS, PERIODS, unitPartHref, type BookPartId } from '@/lib/unit-parts';
@@ -13,7 +13,7 @@ import Dialogue from './Dialogue';
 import { Reading } from './Karaoke';
 import Speak from './Speak';
 import Work from './Work';
-import { En, Sentences, WordTable } from './parts';
+import { En, Gallery, Sentences, WordTable } from './parts';
 
 /** Bản điện tử của SGK trên trang của Nhà xuất bản Giáo dục Việt Nam, mở đúng trang */
 export const sgkPage = (n: number) => `https://taphuan.nxbgd.vn/tap-huan/doc-sach/sgk-tieng-anh-9-global-success.4879734378#page=${n}`;
@@ -69,13 +69,15 @@ const Notes = ({ list }: { list: string[] }) =>
   list.length > 0 && <ul className="book-notes" lang="en">{list.map((n) => <li key={n}><En text={n.replaceAll('____', '…')} /></li>)}</ul>;
 
 /** Một bài của sách: đề nguyên văn, bài để đọc hoặc nghe, câu hỏi; đáp án mở riêng từng bài hoặc mở cả Unit */
-export function Task({ task: t, text, again, work, open }: { task: BookTask; text?: BookText; again?: BookText; work: WorkData | null; open: boolean }) {
+export function Task({ id, task: t, text, again, pictures, open }: { /** `look1.2` */ id: string; task: BookTask; text?: BookText; again?: BookText; pictures?: Pictures[string]; open: boolean }) {
+  const { work, art } = pictured(id, t, text, pictures);
   const [seen, setSeen] = useState(open);
   const hasSource = Boolean(text && (text.talk.length || text.read.length));
   /** ví dụ và phần của đề đứng trước câu hỏi, câu hỏi thêm đứng sau */
   const [before, after] = [0, 1].map((k) => (text?.notes ?? []).filter((n) => (!work || !text?.items.length || /^(Example|[ab]\.)/.test(n) ? 0 : 1) === k));
   const body = (
     <>
+      <Gallery pictures={art} />
       {!hasSource && t.notes.map((n) => <p key={n}><En text={n} /></p>)}
       {t.bullets.length > 0 && <ul>{t.bullets.map((b) => <li key={b}><En text={b} /></li>)}</ul>}
       {t.forms.length > 0 && <div className="lecture-form">{t.forms.map((f) => <p key={f}><En text={f} /></p>)}</div>}
@@ -122,13 +124,15 @@ export function Task({ task: t, text, again, work, open }: { task: BookTask; tex
 }
 
 /** Một trang của phần Bài học: trang đầu (nội dung Unit, bảng từ), một tiết, hoặc Project; đi đúng số bài, số trang của SGK */
-export default function UnitBook({ slug, part, tabs, book: B, text, glossary, onExtra }: {
+export default function UnitBook({ slug, part, tabs, book: B, text, pictures, glossary, onExtra }: {
   slug: LessonSlug;
   part: BookPartId;
   tabs: ReactNode;
   book: Book;
   /** nguyên văn của sách, unit-N/sach.ts */
   text: string;
+  /** tranh của sách, unit-N/tranh.ts */
+  pictures?: string;
   glossary: string;
   /** liên kết sang phần luyện tập thêm ở cuối bài */
   onExtra: ReactNode;
@@ -140,6 +144,7 @@ export default function UnitBook({ slug, part, tabs, book: B, text, glossary, on
   const period = PERIODS.findIndex((p) => p.id === part);
   const parts = period < 0 ? [] : readBook(bookPeriods(B)[period]);
   const book = readText(text);
+  const pics = readPictures(slug, pictures);
   /** "Listen again": nghe lại bài nghe của bài đứng trước */
   const heardBefore = (key: string, no: string) =>
     /listen again/i.test(book[key + no]?.ask ?? '') ? book[key + (Number(no) - 1)] : undefined;
@@ -177,7 +182,7 @@ export default function UnitBook({ slug, part, tabs, book: B, text, glossary, on
                 </dl>
                 <p>
                   Phần tiếng Anh là nguyên văn SGK Tiếng Anh 9 Global Success của Nhà xuất bản Giáo dục Việt Nam, từ trang {B.page}. Hướng dẫn tiếng
-                  Việt, giải thích đáp án và giọng đọc do SimBook thêm vào. Bài có tranh thì mở trang sách để xem tranh.
+                  Việt, giải thích đáp án và giọng đọc do SimBook thêm vào.
                 </p>
                 <div className="lecture-next">{toBook}</div>
               </section>
@@ -202,8 +207,8 @@ export default function UnitBook({ slug, part, tabs, book: B, text, glossary, on
                   {x.tasks.map((t, k) => {
                     const key = `${PERIOD_KEYS[period]}.`;
                     return (
-                      <Task key={k} task={t} text={book[key + t.no]} again={heardBefore(key, t.no)}
-                        work={workOf(key + t.no, t, book[key + t.no])} open={open} />
+                      <Task key={k} id={key + t.no} task={t} text={book[key + t.no]} again={heardBefore(key, t.no)}
+                        pictures={pics[key + t.no]} open={open} />
                     );
                   })}
                 </div>
@@ -216,6 +221,7 @@ export default function UnitBook({ slug, part, tabs, book: B, text, glossary, on
               <h2 id="ten-phan"><span lang="en">{here.name}</span> <small>{here.vi}</small></h2>
               <h3><span lang="en">{project}</span> <PageLink page={page}>trang {page}</PageLink></h3>
               <p>{projectHow}</p>
+              <Gallery pictures={pics.project ?? []} />
               <h3 lang="en">Now I can …</h3>
               <ul className="lecture-check">
                 {readRows(B.can).map(([en, vi]) => (

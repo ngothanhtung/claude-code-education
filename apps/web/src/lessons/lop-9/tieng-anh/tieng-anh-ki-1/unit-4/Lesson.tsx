@@ -7,6 +7,7 @@ import { WORK } from './bai-lam';
 import { GLOSSARY } from './bang-tu';
 import { LECTURE } from './luyen-them';
 import { TEXT } from './sach';
+import { PICTURES } from './tranh';
 import { EXERCISES as WORD_EXERCISES } from './tu-vung/exercises';
 import * as words from './tu-vung/notes';
 import { EXERCISES as SOUND_EXERCISES } from './phat-am/exercises';
@@ -21,6 +22,7 @@ export default function Unit4Lesson({ part }: { part?: UnitPartId }) {
       part={part}
       book={BOOK}
       text={TEXT}
+      pictures={PICTURES}
       work={WORK}
       glossary={GLOSSARY}
       lecture={LECTURE}

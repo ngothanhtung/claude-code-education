@@ -16,7 +16,7 @@
  *                             đáp án `A, C`: đánh dấu mọi ý đúng
  *   `câu | =đáp án`            gõ, tự ghi đáp án
  *   `câu | c`                  nối với định nghĩa c
- * Bài chỉ có tranh thì suy ra câu hỏi từ đáp án (viết từ theo nghĩa).
+ * Bài chỉ có tranh thì suy ra câu hỏi từ đáp án; tranh ghi ở unit-N/tranh.ts (đọc bằng readPictures).
  *
  * `WORK` (unit-N/bai-lam.ts) là câu hỏi do SimBook viết cho phần Luyện tập thêm; `# talk`, `# read`, `# listen` hỏi về hội thoại,
  * bài đọc, bài nghe của SimBook, các mục còn lại luyện cùng dạng với bài của sách:
@@ -26,6 +26,9 @@
 import { spoken, type BookTask } from './english';
 import { plain } from './plain';
 import { castOf, turn, type Line } from './speech';
+
+/** Tranh cắt từ SGK */
+export interface Picture { src: string; width: number; height: number; alt: string }
 
 export interface Item {
   /** tick: đánh dấu mọi ý đúng */
@@ -39,11 +42,13 @@ export interface Item {
   why: string;
   /** từ hoặc câu có nút nghe */
   say?: string;
+  /** tranh của câu hỏi */
+  pic?: Picture;
 }
 export interface Work {
   items: Item[];
   /** bài nối: các ý để kéo vào từng câu (components/english/Match) */
-  defs?: { key: string; text: string }[];
+  defs?: { key: string; text: string; pic?: Picture }[];
   /** khung từ để chọn */
   bank?: string[];
   /** câu hỏi ngắn, xếp hai cột */
@@ -100,6 +105,23 @@ export function readText(raw: string): Record<string, BookText> {
     }
     return [key, t];
   }));
+}
+
+/**
+ * PICTURES (unit-N/tranh.ts), mỗi dòng: `tiết.số bài | nhãn | rộng x cao | chữ thay tranh`; bài Project có khóa `project`.
+ * Nhãn: `1`, `2`… = tranh của câu 1, 2…; `a`, `b`… = tranh a, b… để nối; `-` = tranh minh họa của bài.
+ * File ảnh: public/sgk/tieng-anh-9/<bài>/<khóa>-<thứ tự trong khóa>.webp. Tranh của câu hỏi bỏ trống chữ thay tranh thì dùng nghĩa ở bai-hoc.ts.
+ */
+export type Pictures = Record<string, (Picture & { label: string })[]>;
+export function readPictures(slug: string, raw = ''): Pictures {
+  const out: Pictures = {};
+  for (const line of raw.trim().split('\n').filter(Boolean)) {
+    const [key, label, size, alt = ''] = cut(line);
+    const list = (out[key] ??= []);
+    const [width, height] = size.split('x').map(Number);
+    list.push({ label, width, height, alt, src: `/sgk/tieng-anh-9/${slug}/${key}-${list.length + 1}.webp` });
+  }
+  return out;
 }
 
 /** Các đoạn máy đọc của một bài; hội thoại hoặc bài đọc còn chỗ trống thì không đọc */
@@ -275,4 +297,23 @@ export function workOf(key: string, t: BookTask, text?: BookText): Work | null {
   }
   // bài có tranh: nghĩa tiếng Việt thay cho tranh
   return { how: 'Viết từ hoặc cụm từ tiếng Anh theo gợi ý.', bank: text?.box.length ? text.box : undefined, items: A.map((a) => type(a.why, a.text)) };
+}
+
+/** Câu hỏi của một bài kèm tranh của sách; `art`: tranh minh họa, đứng trên bài */
+export function pictured(key: string, t: BookTask, text?: BookText, pictures: Pictures[string] = []): { work: Work | null; art: Picture[] } {
+  const work = workOf(key, t, text);
+  if (!work) return { work, art: pictures };
+  const of = (label: string, meaning: string): Picture | undefined => {
+    const p = pictures.find((x) => x.label === label);
+    return p && { ...p, alt: p.alt || meaning };
+  };
+  const art = pictures.filter((p) => p.label === '-');
+  if (art.length === pictures.length) return { work, art };
+  const items = work.items.map((x, i): Item => {
+    const pic = of(String(i + 1), x.prompt.includes('____') ? x.why : x.prompt);
+    // có tranh thì không cần gợi ý bằng nghĩa, nghĩa hiện ra khi làm đúng
+    return !pic ? x : x.kind === 'type' && !text?.items.length ? { ...x, pic, prompt: '', why: x.prompt } : { ...x, pic };
+  });
+  const named = items.every((x) => x.pic && !x.prompt);
+  return { art, work: { ...work, items, defs: work.defs?.map((d) => ({ ...d, pic: of(d.key, d.text) })), how: named ? 'Nhìn tranh, viết từ hoặc cụm từ tiếng Anh.' : work.how } };
 }
