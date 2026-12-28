@@ -231,4 +231,18 @@ Nick ____ be very excited if we invite him to our home. | should; can’t; might
 Mai ____ be good at time management if she takes a training course at school. | can; must; should
 If you want to save on your electricity bills, you ____ turn off all the electrical equipment before going out. | must; can; might
 If you help me tidy our flat this morning, you ____ go out this afternoon. | must; can; can’t
+# project
+1. Work in groups. Ask your classmates about how good they are at time management. Write their answers in the table.
+| Questions; Student 1; Student 2; Student 3; Student 4; Student 5
+- Do you often create and follow a schedule or to-do list to manage your time efficiently?
+- Do you often prioritise your tasks effectively to ensure timely completion?
+- Do you consistently complete tasks and projects within the given deadlines?
+- Do you usually avoid delaying and stay focused on your tasks?
+- Do you often use productivity tools or techniques to enhance your time management skills?
+2. Work in groups again. Count the answers you have got for each student.
+- 0 Yes answer: Very poor at time management
+- 1-2 Yes answers: Poor at time management
+- 3-4 Yes answers: Good at time management
+- 5 Yes answers: Excellent at time management
+3. Present your group’s findings on how good your classmates are at time management.
 `;

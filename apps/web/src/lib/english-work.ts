@@ -124,6 +124,21 @@ export function readPictures(slug: string, raw = ''): Pictures {
   return out;
 }
 
+/** Trang Project của sách: `! câu dẫn`, `1. việc`, `- ý nhỏ`, `| ô; ô` (một hàng của bảng) */
+export interface ProjectStep { text: string; points: string[]; rows: string[][] }
+export function readProject(raw: string): { lead: string; steps: ProjectStep[] } {
+  let lead = '';
+  const steps: ProjectStep[] = [];
+  for (const line of readWork(raw).project ?? []) {
+    const last = steps[steps.length - 1];
+    if (line.startsWith('! ')) lead = line.slice(2);
+    else if (line.startsWith('- ')) last.points.push(line.slice(2));
+    else if (line.startsWith('| ')) last.rows.push(cut(line.slice(2), ';'));
+    else steps.push({ text: line.replace(/^\d+\. /, ''), points: [], rows: [] });
+  }
+  return { lead, steps };
+}
+
 /** Các đoạn máy đọc của một bài; hội thoại hoặc bài đọc còn chỗ trống thì không đọc */
 const voiced = (rows: string[][]): Line[] => {
   const cast = castOf(rows);
@@ -235,10 +250,10 @@ function bookItems(period: string, t: BookTask, text: BookText): Item[] {
 
 const how = (items: Item[]) => {
   const has = (k: Item['kind']) => items.some((x) => x.kind === k);
-  return has('tick') ? 'Đánh dấu mọi ô đúng rồi bấm Kiểm tra.'
-    : has('order') ? 'Bấm các mảnh theo thứ tự để ghép thành câu đúng.'
-    : has('write') ? 'Viết câu trả lời của em, rồi mở đáp án để so.'
-      : has('type') ? '' : 'Bấm vào đáp án đúng.';
+  return has('tick') ? 'Tick all the correct boxes, then press Check.'
+    : has('order') ? 'Tap the pieces in order to make a correct sentence.'
+    : has('write') ? 'Write your answer, then open Answers to compare.'
+      : has('type') ? '' : 'Tap the correct answer.';
 };
 
 /** Câu hỏi của một bài trong SGK; null: bài nói, bài đọc theo, trò chơi (không chấm được) */
@@ -257,12 +272,12 @@ export function workOf(key: string, t: BookTask, text?: BookText): Work | null {
   // nghe hai từ gần giống, chọn từ nghe được
   const pair = A.map((a) => /^cặp với \*\*(.+)\*\*$/.exec(a.why)?.[1]);
   if (pair.every(Boolean)) {
-    return { how: 'Bấm nút loa, nghe rồi chọn từ em nghe được.', items: A.map((a, i) => pick('', bare(a.text), [bare(a.text), pair[i]!].sort(), '', bare(a.text))) };
+    return { how: 'Listen, then choose the word you hear.', items: A.map((a, i) => pick('', bare(a.text), [bare(a.text), pair[i]!].sort(), '', bare(a.text))) };
   }
   // xếp từ theo âm ghi ở phần giải thích
   if (A.length > 2 && all((a) => /^\/[^/]+\/$/.test(a.why))) {
     const cols = [...new Set(A.map((a) => a.why))];
-    return { how: 'Nghe từng từ, chọn âm có trong từ đó.', items: A.map((a) => pick(a.text, a.why, cols, '', a.text)) };
+    return { how: 'Listen to each word, then choose its sound.', items: A.map((a) => pick(a.text, a.why, cols, '', a.text)) };
   }
   // xếp vào cột
   if (A.length > 1 && all((a) => !/^(\d|[a-h]$|a\.|Đáp án|Gợi ý)/.test(a.label)) && A.some((a) => /[,;]/.test(a.text)) && !/dạng đúng/.test(t.ask)) {
@@ -271,10 +286,10 @@ export function workOf(key: string, t: BookTask, text?: BookText): Work | null {
       const keys = a.text.split(/[,;] /);
       const coded = keys.every((k) => /^[a-h\d]$/.test(k));
       const parts = !coded ? keys : a.why.split(/(?<=[.!?]) |, /);
-      const names = parts.length === keys.length ? parts : keys.map((k) => `Ý ${k}`);
+      const names = parts.length === keys.length ? parts : keys.map((k) => `Item ${k}`);
       return names.map((x) => pick(x, a.label, cols, '', t.words.includes(x) ? x : undefined));
     });
-    return { how: 'Chọn cột phù hợp cho mỗi ý.', sheet: items.some((x) => x.prompt.startsWith('Ý ')), items: shuffle(items, key + t.ask) };
+    return { how: 'Choose the correct column for each item.', sheet: items.some((x) => x.prompt.startsWith('Item ')), items: shuffle(items, key + t.ask) };
   }
   // nối
   const halves = A.map((a) => /^\*\*(.+?)\*\*: (.+)$/.exec(a.why) ?? /^(.+?) → (.+)$/.exec(a.why) ?? /^(.+?): (.+)$/.exec(a.why));
@@ -285,24 +300,26 @@ export function workOf(key: string, t: BookTask, text?: BookText): Work | null {
   }
   if (/^look1\.[45]$/.test(key)) return null;
 
-  const no = (a: BookTask['answers'][number]) => (/^\d+$/.test(a.label) ? '' : a.label);
+  const no = (a: BookTask['answers'][number]) => (/^(\d+$|Đáp án|Gợi ý)/.test(a.label) ? '' : a.label);
   // câu trọn vẹn hoặc danh sách nhiều ý: có nhiều cách viết đúng nên không chấm từng chữ
   const long = (s: string) => /[.?!…]$/.test(s) || /[,;] /.test(s) || s.split(' ').length > 9;
   if (A.some((a) => long(a.text))) {
     // chỉ ghép được câu có một cách viết đúng
     if (/^(look2|back)\./.test(key) && all((a) => fixed(a.text)) && !/ý em|tình huống/.test(t.ask)) {
-      return { how: 'Bấm các mảnh theo thứ tự để ghép thành câu đúng.', items: A.map((a) => ({ kind: 'order', prompt: '', answer: a.text, accept: [a.text], options: shuffle(chunks(a.text), a.text), why: a.why })) };
+      return { how: 'Tap the pieces in order to make a correct sentence.', items: A.map((a) => ({ kind: 'order', prompt: '', answer: a.text, accept: [a.text], options: shuffle(chunks(a.text), a.text), why: a.why })) };
     }
-    return { how: 'Viết câu của em, rồi mở đáp án để so với gợi ý.', items: A.map((a) => ({ kind: 'write', prompt: all((b) => b.label.startsWith('Gợi ý')) ? '' : a.why || no(a), answer: a.text, accept: [], options: [], why: '' })) };
+    return { how: 'Write your answer, then open Answers to compare.', items: A.map((a) => ({ kind: 'write', prompt: no(a), answer: a.text, accept: [], options: [], why: '' })) };
   }
-  // bài có tranh: nghĩa tiếng Việt thay cho tranh
-  return { how: 'Viết từ hoặc cụm từ tiếng Anh theo gợi ý.', bank: text?.box.length ? text.box : undefined, items: A.map((a) => type(a.why, a.text)) };
+  // gõ từ theo nhãn hoặc theo tranh của sách
+  return { how: 'Write the correct word or phrase.', bank: text?.box.length ? text.box : undefined, items: A.map((a) => type(no(a), a.text, a.why)) };
 }
 
-/** Câu hỏi của một bài kèm tranh của sách; `art`: tranh minh họa, đứng trên bài */
+/** Câu hỏi của một bài kèm tranh của sách; `art`: tranh minh họa, đứng trên bài.
+ *  Trang theo sách chỉ có tiếng Anh, nên giải thích tiếng Việt không đi theo câu hỏi mà nằm trong phần Answers */
 export function pictured(key: string, t: BookTask, text?: BookText, pictures: Pictures[string] = []): { work: Work | null; art: Picture[] } {
-  const work = workOf(key, t, text);
-  if (!work) return { work, art: pictures };
+  const made = workOf(key, t, text);
+  if (!made) return { work: made, art: pictures };
+  const work: Work = { ...made, items: made.items.map((x) => ({ ...x, why: '' })) };
   const of = (label: string, meaning: string): Picture | undefined => {
     const p = pictures.find((x) => x.label === label);
     return p && { ...p, alt: p.alt || meaning };
@@ -310,10 +327,9 @@ export function pictured(key: string, t: BookTask, text?: BookText, pictures: Pi
   const art = pictures.filter((p) => p.label === '-');
   if (art.length === pictures.length) return { work, art };
   const items = work.items.map((x, i): Item => {
-    const pic = of(String(i + 1), x.prompt.includes('____') ? x.why : x.prompt);
-    // có tranh thì không cần gợi ý bằng nghĩa, nghĩa hiện ra khi làm đúng
-    return !pic ? x : x.kind === 'type' && !text?.items.length ? { ...x, pic, prompt: '', why: x.prompt } : { ...x, pic };
+    const pic = of(String(i + 1), made.items[i].why || x.prompt);
+    return pic ? { ...x, pic } : x;
   });
   const named = items.every((x) => x.pic && !x.prompt);
-  return { art, work: { ...work, items, defs: work.defs?.map((d) => ({ ...d, pic: of(d.key, d.text) })), how: named ? 'Nhìn tranh, viết từ hoặc cụm từ tiếng Anh.' : work.how } };
+  return { art, work: { ...work, items, defs: work.defs?.map((d) => ({ ...d, pic: of(d.key, d.text) })), how: named ? 'Look at the pictures and write the words or phrases.' : work.how } };
 }

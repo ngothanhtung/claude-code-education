@@ -58,7 +58,8 @@ Everyday English | Expressing obligation`,
 4 | package | đi trọn gói thì theo lịch cố định
 5 | apps | tải ứng dụng
 ## Pronunciation
-> Từ có đuôi **-ic** hoặc **-ious**: trọng âm rơi vào âm tiết ngay trước đuôi. Ví dụ: **fanˈtastic**, **ˈanxious**.
+> Words containing the **-ic** or **-ious** suffixes are stressed on the syllable previous to **-ic** and **-ious**.
+> Example: **fanˈtastic**, **ˈanxious**
 # 4 | 84 | Nghe và đọc theo, chú ý trọng âm.
 -ic | ˈbasic, ˈpublic, ˈclassic, doˈmestic, hisˈtoric | 
 -ious | ˈcurious, ˈserious, deˈlicious, hiˈlarious, reˈligious | 
@@ -71,14 +72,12 @@ Everyday English | Expressing obligation`,
 5 | roˈmantic, ˈvarious | `,
   look2: `
 ## Relative pronouns: which, who, and whose
-> Đại từ quan hệ đứng ngay sau danh từ để cho biết đang nói đến người nào, vật nào. **Who** chỉ người, **which** chỉ vật, **whose** chỉ sự sở hữu (của người hoặc vật).
-= danh từ chỉ người + who …
-= danh từ chỉ vật + which …
-= danh từ + whose + danh từ …
-+ I know a girl who works as a tour guide in Singapore. | Tôi biết một cô gái làm hướng dẫn viên du lịch ở Singapore.
-+ I’m reading a travel brochure which I picked up in Japan. | Tôi đang đọc cuốn quảng cáo du lịch lấy ở Nhật Bản.
-+ The man whose book you are reading is my friend. | Người viết cuốn sách bạn đang đọc là bạn tôi.
-+ We visited a city whose houses are painted in different bright colours. | Chúng tôi thăm một thành phố có những ngôi nhà sơn nhiều màu tươi sáng.
+> **Who** and **which** are relative pronouns. They are used after a noun to show which person / thing we are talking about. **Who** refers to a person, and **which** refers to a thing.
+> **Whose** is a relative pronoun. It is used to show possession by people and things.
++ I know a girl who works as a tour guide in Singapore.
++ I’m reading a travel brochure which I picked up in Japan.
++ The man whose book you are reading is my friend.
++ We visited a city whose houses are painted in different bright colours.
 # 1 | 85 | Gạch chân danh từ hoặc cụm danh từ mà which, who thay thế.
 1 | People | 
 2 | brochure | 
@@ -110,10 +109,10 @@ Everyday English | Expressing obligation`,
 = You must … → Yes, …
 = Is it necessary for us to …? → I’m sorry, it is.
 # 1 | 86 | Nghe và đọc hai hội thoại, chú ý phần tô màu.
-+ Lan, you must hurry up or we’ll miss the train. | Lan ơi, con phải nhanh lên không thì lỡ tàu.
-+ Yes, Mum. I’m coming. | Vâng, mẹ. Con ra ngay ạ.
-+ Is it necessary for us to wait in the queue? | Chúng tôi có cần xếp hàng chờ không?
-+ I’m sorry, it is. | Rất tiếc, có ạ.
++ Lan, you must hurry up or we’ll miss the train.
++ Yes, Mum. I’m coming.
++ Is it necessary for us to wait in the queue?
++ I’m sorry, it is.
 # 2 | 86 | Nói về điều bắt buộc trong hai tình huống.
 1 | It’s necessary that you make a list of the things you will pack for your holiday. – Yes, I’ve done it already. | nhắc em trai lập danh sách đồ mang theo
 2 | You must strictly follow the factory regulations while visiting. – Got it. I won’t break the regulations. | thầy cô nhắc cả lớp theo nội quy nhà máy
@@ -195,13 +194,13 @@ Haruto | loft room | hoạt động: **visiting historical places**
 3 | Russel stayed in a hotel in Bui Vien Street, which is one of the best streets for foreign tourists. | **It** (street) → **which**
 4 | After the Muay Thai Show, my sons talked to the artists whose performance they admired so much. | **their** → **whose**
 5 | We participated in a lot of activities with the local people, who were friendly and helpful. | **They** (people) → **who**`,
-  project: `Making a plan for a two-day trip | 91 | Làm việc nhóm: chọn điểm đến cho chuyến đi hai ngày, chọn phương tiện và chỗ ở, lập lịch trình (ngày giờ đi và về, điểm tham quan, hoạt động và giờ giấc), tính chi phí rồi trình bày trước lớp.`,
-  can: `use the words and phrases about tourism | dùng được từ vựng về du lịch
-pronounce the words ending in -ic and -ious with correct stress | đọc đúng trọng âm từ có đuôi -ic và -ious
-recognise and use some relative pronouns | nhận biết và dùng được một số đại từ quan hệ
-express obligation | biết nói về điều bắt buộc
-read about different types of tours | đọc hiểu bài về các loại chuyến đi
-talk about my travel experience | nói về trải nghiệm du lịch của em
-listen about a tour announcement | nghe hiểu lời giới thiệu chuyến đi
-write a paragraph introducing a tour | viết được đoạn văn giới thiệu một chuyến đi`,
+  project: `Making a plan for a two-day trip | 91`,
+  can: `use the words and phrases about tourism
+pronounce the words ending in -ic and -ious with correct stress
+recognise and use some relative pronouns
+express obligation
+read about different types of tours
+talk about my travel experience
+listen about a tour announcement
+write a paragraph introducing a tour`,
 };

@@ -59,7 +59,6 @@ Everyday English | Seeking help and responding`,
 4 | garbage collector | đến lúc 6 giờ chiều để lấy rác
 5 | handicrafts | đèn lồng là đồ thủ công, dùng số nhiều vì có **such as lanterns**
 ## Pronunciation
-> Ôn nguyên âm /æ/, /ɑː/ và /e/.
 # 4 | 10 | Nghe, đánh số từ theo thứ tự nghe được, rồi nghe lại và đọc theo.
 ~ chart; merry; pack; cattle; park; chat; kettle; marry
 1 | chart | /ɑː/
@@ -76,10 +75,10 @@ Everyday English | Seeking help and responding`,
 /e/ | bread, beds | đọc ngắn`,
   look2: `
 ## Question words before to-infinitives
-> Dùng **who, what, where, when, how** trước **to V** để nói lại một câu hỏi về việc nên làm. Hay đứng sau các động từ **ask, wonder, (not) decide, (not) tell, (not) know**.
-= S + V + who, what, where, when, how + to V
-+ We don’t know what to do to help the community. | Chúng tôi không biết phải làm gì để giúp cộng đồng.
-+ She asked how to get to the nearest shopping mall. | Cô ấy hỏi cách đến trung tâm mua sắm gần nhất.
+> We use a question word such as **who, what, where, when**, or **how** before a **to**-infinitive to express an indirect question about what we should do.
+> We often use a verb such as **ask, wonder, (not) decide, (not) tell**, or **(not) know** before the question word + **to**-infinitive.
++ We don’t know what to do to help the community.
++ She asked how to get to the nearest shopping mall.
 # 1 | 11 | Điền từ để hỏi phù hợp.
 1 | how | cách giải quyết vấn đề
 2 | where | nơi mua bánh ngon nhất
@@ -94,11 +93,12 @@ Everyday English | Seeking help and responding`,
 4 | I can’t decide who to ask for advice. | **who I should ask** → **who to ask**
 5 | Could you tell me when to pay the water bill? | **when I have to pay** → **when to pay**
 ## Phrasal verbs (1)
-> Cụm động từ gồm một động từ và một hoặc hai tiểu từ như **up, down, back, on, round**. Cả cụm thường có nghĩa riêng.
-* **go out**: ra ngoài chơi, dự một hoạt động
-* **pass down**: truyền lại, dạy lại cho con cháu
-* **cut down on**: giảm bớt lượng hoặc số
-* **run out of**: hết, không còn
+> A phrasal verb consists of a verb and one or two particles, such as **up, down, back, on, round**, …
+> A phrasal verb usually has a special meaning.
+* **go out** = leave your house to go to a social event
+* **pass down** = give or teach something to your children
+* **cut down on** = reduce the amount or number of something
+* **run out of** = have no more of
 # 3 | 12 | Nối cụm động từ với nghĩa.
 1 | b | **look around**: đi quanh một nơi để xem
 2 | d | **come back**: trở về
@@ -118,10 +118,10 @@ Everyday English | Seeking help and responding`,
 = Do you mind + V-ing …? → Not at all.
 = Could you show me how to + V …, please? → Sure.
 # 1 | 12 | Nghe và đọc hai hội thoại, chú ý phần tô màu.
-+ Do you mind carrying this suitcase for me? | Bạn xách giúp mình cái va li này được không?
-+ Not at all. | Được chứ. (nghĩa là “không phiền gì”)
-+ Could you show me how to open this gate, please? | Bác chỉ cho cháu cách mở cổng này được không ạ?
-+ Sure. | Được chứ.
++ Do you mind carrying this suitcase for me?
++ Not at all.
++ Could you show me how to open this gate, please?
++ Sure.
 > Với **Do you mind …?**, đồng ý giúp thì trả lời **Not at all**, không trả lời “Yes”.
 # 2 | 12 | Nhờ giúp và đáp lại trong ba tình huống.
 1 | Do you mind lending me your pen? – Not at all. Here you are. | mượn bút của bạn
@@ -209,13 +209,13 @@ Gợi ý | We can see garbage collectors. They are taking the garbage away. | nh
 3 | In their community, the eldest child usually takes care of his or her parents. | **is responsible for** = **takes care of**
 4 | Before we go to a new place, we always find out about it. | **get information about** = **find out about**
 5 | They get on with all neighbours. | **have a good relationship with** = **get on with**`,
-  project: `What to change in our community | 17 | Phỏng vấn các bạn về những điều muốn thay đổi ở nơi mình sống theo 4 câu hỏi: sống ở đâu, điều gì tốt, điều gì chưa tốt, muốn thay đổi gì. Ghi câu trả lời vào bảng rồi báo cáo kết quả trước lớp.`,
-  can: `use the words related to the topic Local community | dùng được từ vựng về cộng đồng địa phương
-pronounce the vowel sounds /æ/, /ɑː/, and /e/ correctly in words and sentences | đọc đúng các âm /æ/, /ɑː/ và /e/ trong từ và câu
-use question words before to-infinitives and some phrasal verbs | dùng được từ để hỏi trước to V và một số cụm động từ
-seek help and respond | biết nhờ giúp đỡ và đáp lại
-read about special products in some areas | đọc hiểu bài về sản phẩm đặc biệt của một số nơi
-give a short presentation about a speciality | trình bày ngắn về một đặc sản
-listen about a community helper | nghe hiểu bài về một người phục vụ cộng đồng
-write a paragraph about a community helper | viết được đoạn văn về một người phục vụ cộng đồng`,
+  project: `What to change in our community | 17`,
+  can: `use the words related to the topic Local community
+pronounce the vowel sounds /æ/, /ɑː/, and /e/ correctly in words and sentences
+use question words before to-infinitives and some phrasal verbs
+seek help and respond
+read about special products in some areas
+give a short presentation about a speciality
+listen about a community helper
+write a paragraph about a community helper`,
 };

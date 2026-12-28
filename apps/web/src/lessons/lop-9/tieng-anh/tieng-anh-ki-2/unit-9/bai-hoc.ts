@@ -58,7 +58,7 @@ football | soccer | bóng đá`,
 4 | translated | dịch từ tiếng Anh sang tiếng Việt
 5 | go | **go over**: ôn lại
 ## Pronunciation
-> Từ có đuôi **-ion** hoặc **-ity**: trọng âm rơi vào âm tiết ngay trước đuôi.
+> Words ending in **-ion** and **-ity** have stress on the syllable immediately before them.
 # 4 | 94 | Nghe và đọc theo, chú ý trọng âm.
 -ion | reˈlation, deˈcision, poˈsition, eduˈcation, opeˈration | 
 -ity | ˈcharity, ˈquality, ˈclarity, aˈbility, oˈbesity | 
@@ -71,12 +71,13 @@ football | soccer | bóng đá`,
 5 | ˈfunction, iˈdentity | `,
   look2: `
 ## Defining relative clauses
-> Mệnh đề quan hệ xác định cho thông tin cần thiết; bỏ đi thì không rõ đang nói đến ai, cái gì. Mệnh đề này không có dấu phẩy.
-> **Who**, **which** làm chủ ngữ của mệnh đề quan hệ thì phải giữ; làm tân ngữ thì có thể bỏ. Mẹo: sau đại từ quan hệ là động từ thì nó là chủ ngữ, sau đó là một chủ ngữ khác thì nó là tân ngữ.
-+ The teacher who taught me my first words in English is Mr Vinh. | Thầy giáo dạy tôi những từ tiếng Anh đầu tiên là thầy Vinh.
-+ He gave me the dictionary which you suggested. | Bạn ấy tặng tôi cuốn từ điển mà bạn đã gợi ý.
-+ The man who is talking to the girl is bilingual in English and French. | Người đang nói chuyện với cô gái thạo cả tiếng Anh và tiếng Pháp.
-+ The man who you met this morning is bilingual in English and French. | Người bạn gặp sáng nay thạo cả tiếng Anh và tiếng Pháp.
+> A relative clause tells us more about people and things. It usually starts with a relative pronoun.
+> Defining relative clauses give us essential information. Without this information, people are not clear which person(s) or thing(s) we are talking about.
+> The relative pronoun **who** or **which** can be the subject or the object of the relative clause. We must use it when it is the subject of the relative clause. We can omit it if it is the object.
++ The teacher who taught me my first words in English is Mr Vinh.
++ He gave me the dictionary which you suggested.
++ The man who is talking to the girl is bilingual in English and French. | must use **who**
++ The man who you met this morning is bilingual in English and French. | can omit **who**
 # 1 | 95 | Chọn đáp án đúng A, B, C hoặc D.
 1 | B. which | **language** là vật, làm chủ ngữ
 2 | A. who | **People** là người, làm chủ ngữ
@@ -91,9 +92,9 @@ football | soccer | bóng đá`,
 5 | who we admire | O, bỏ được
 # 3 | 95 | Câu đúng hay sai? Sửa nếu cần.
 1 | have → which have | thiếu đại từ quan hệ làm chủ ngữ
-2 | Đúng | 
-3 | Đúng | đã bỏ **which** làm tân ngữ
-4 | Đúng | 
+2 | Right | 
+3 | Right | đã bỏ **which** làm tân ngữ
+4 | Right | 
 5 | who → whose | sau là danh từ **grades**
 # 4 | 96 | Ghép hai câu bằng đại từ quan hệ.
 1 | I met a woman whose husband is a famous linguist. | **Her** → **whose**
@@ -105,13 +106,13 @@ football | soccer | bóng đá`,
 > Theo mẫu: **This is something which we write with.** – **Is it a pen?** – **Yes, it is.**`,
   talk: `
 ## Everyday English: Saying good luck and responding
-= Good luck with + danh từ → Thanks. I’ll try my best.
+= Good luck with … → Thanks. I’ll try my best.
 = I wish you all the best of luck. → Thank you so much.
 # 1 | 96 | Nghe và đọc hai hội thoại, chú ý phần tô màu.
-+ Good luck with your English exam. | Chúc bạn thi tiếng Anh tốt nhé.
-+ Thanks. I’ll try my best. | Cảm ơn. Mình sẽ cố gắng hết sức.
-+ I wish you all the best of luck. | Chúc cô (chú) mọi điều may mắn.
-+ Thank you so much. | Cảm ơn cháu nhiều.
++ Good luck with your English exam.
++ Thanks. I’ll try my best.
++ I wish you all the best of luck.
++ Thank you so much.
 # 2 | 96 | Chúc may mắn và đáp lại trong ba tình huống.
 1 | Good luck with your presentation. – Thanks. I’ll try my best. | bạn sắp thuyết trình bằng tiếng Anh
 2 | Good luck with your university entrance exam. – Thank you. I’ll try my best. | anh (chị) họ sắp thi đại học
@@ -156,8 +157,8 @@ piano | Italian | nhạc cụ lớn, bấm phím đen và phím trắng`,
   skills2: `
 ## Listening
 # 1 | 99 | Nhìn tranh: mỗi người đang làm gì, việc đó giúp học tiếng Anh thế nào?
-a | A girl is looking up words in a dictionary. | hiểu nghĩa và cách dùng từ
-b | A girl is writing new words in a notebook. | nhớ từ lâu hơn
+Picture a | A girl is looking up words in a dictionary. | hiểu nghĩa và cách dùng từ
+Picture b | A girl is writing new words in a notebook. | nhớ từ lâu hơn
 # 2 | 99 | Nghe Trang nói, chọn T hoặc F.
 1 | F | Trang học tiếng Anh sáu năm, không phải bảy
 2 | F | Trang chỉ nói về từ vựng, không nói về ngữ pháp
@@ -197,13 +198,13 @@ b | A girl is writing new words in a notebook. | nhớ từ lâu hơn
 3 | He has learnt English on a website (which) I recommended to him two years ago. | **which** là tân ngữ, bỏ được
 4 | English is one of the languages which have a lot of speakers. | **which** thay cho **languages** nên dùng **have**
 5 | My sister is learning English at a language centre which has the best teachers in our town. | **which** là chủ ngữ`,
-  project: `English around the world | 101 | Làm việc nhóm: chọn một nước dùng tiếng Anh làm ngôn ngữ thứ hai hoặc chính thức, tìm số người nói tiếng Anh, các ngôn ngữ khác và vai trò của tiếng Anh ở nước đó. Làm áp phích rồi trình bày trước lớp.`,
-  can: `use the words related to the topic World Englishes | dùng được từ vựng về các biến thể tiếng Anh trên thế giới
-pronounce the words ending in -ion and -ity with correct stress | đọc đúng trọng âm từ có đuôi -ion và -ity
-use defining relative clauses | dùng được mệnh đề quan hệ xác định
-say good luck and respond | biết chúc may mắn và đáp lại
-read about the three circles of English | đọc hiểu bài về ba vòng tròn tiếng Anh
-talk about borrowed words | nói về từ vay mượn
-listen about ways to improve one’s English vocabulary | nghe hiểu cách cải thiện vốn từ tiếng Anh
-write a paragraph about ways to improve an area of English learning | viết được đoạn văn về cách cải thiện một mặt học tiếng Anh`,
+  project: `English around the world | 101`,
+  can: `use the words related to the topic World Englishes
+pronounce the words ending in -ion and -ity with correct stress
+use defining relative clauses
+say good luck and respond
+read about the three circles of English
+talk about borrowed words
+listen about ways to improve one’s English vocabulary
+write a paragraph about ways to improve an area of English learning`,
 };

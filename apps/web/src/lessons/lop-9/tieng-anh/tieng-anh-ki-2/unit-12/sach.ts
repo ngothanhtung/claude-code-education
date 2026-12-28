@@ -245,4 +245,14 @@ ____ some parents consider their child’s dream job unrealistic, they try to st
 Sometimes, the parents force their child to study for a job which is ____ demanding that he / she feels stressed
 just ____ they overestimate their child’s ability.
 ____ parents want to help their children make good career decisions, they really need to understand their teenaged children’s passions and abilities.
+# project
+! Work in groups.
+1. Choose TWO jobs that members of your group would like to do in the future.
+2. Compare the jobs in terms of:
+- what they are
+- what type(s) of training they require
+- what skills and personal qualities you need to do them well
+- whether they will be popular in the future
+3. Prepare a poster presentation.
+4. Present your poster to the class.
 `;

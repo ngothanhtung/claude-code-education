@@ -54,7 +54,6 @@ Everyday English | Asking for permission and responding`,
 4 | hesitation | **without hesitation**: không do dự
 5 | permit | **permit somebody to do something**
 ## Pronunciation
-> /sl/ và /sn/: kéo dài /s/ rồi chuyển ngay sang /l/ hoặc /n/, không thêm âm “ờ” ở giữa.
 # 4 | 74 | Nghe và đọc theo.
 /sl/ | sleepy, slice, slippery, slogan, slope | 
 /sn/ | snack, snowy, sneeze, sneaker, snake | 
@@ -64,9 +63,9 @@ Everyday English | Asking for permission and responding`,
 /sn/ | snowstorms, sneakers, sneezed, snow, snack | `,
   look2: `
 ## Reported speech (Yes / No questions)
-> Tường thuật câu hỏi Yes / No: dùng **ask** hoặc **want to know**, thêm **if** hoặc **whether**, rồi viết theo trật tự câu kể (chủ ngữ trước động từ). Nhớ lùi thì, đổi đại từ và từ chỉ thời gian, nơi chốn.
-= S + asked (+ O) hoặc wanted to know + if, whether + S + V (lùi thì)
-+ Anna asked Joe if he planned to climb any mountains that summer. | Anna hỏi Joe có định leo ngọn núi nào mùa hè đó không.
+> In reporting Yes / No questions, we often use the verb **ask** or **want to know**, we use the word order of statements.
+> In reporting Yes / No questions, we normally use **if / whether** + clause.
++ Anna asked Joe if he planned to climb any mountains that summer.
 # 1 | 75 | Chọn đáp án đúng A, B, C hoặc D.
 1 | C. wanted to know | đi với **if**
 2 | B. was enjoying | **are enjoying** → **was enjoying**
@@ -96,10 +95,10 @@ Everyday English | Asking for permission and responding`,
 = Can I …? → No, dear, you can’t.
 = May we …? → Sure.
 # 1 | 76 | Nghe và đọc hai hội thoại, chú ý phần tô màu.
-+ Can I watch a horror film, Mum? | Mẹ ơi, con xem phim kinh dị được không ạ?
-+ No, dear, you can’t. It’s late now. | Không được con ạ. Muộn rồi.
-+ May we come in and have a look around the temple? | Chúng tôi vào tham quan ngôi đền được không?
-+ Sure. But be careful. It’s very dark inside. | Được ạ. Nhưng cẩn thận nhé. Bên trong rất tối.
++ Can I watch a horror film, Mum?
++ No, dear, you can’t. It’s late now.
++ May we come in and have a look around the temple?
++ Sure. But be careful. It’s very dark inside.
 # 2 | 76 | Xin phép và đáp lại trong hai tình huống.
 1 | Can I borrow a book on the Galápagos Islands? – Sure. But please look after it carefully. | mượn sách của bạn
 2 | May I submit my project after the deadline, Miss? – I’m afraid you can’t. | xin thầy cô nộp muộn, nên dùng **May I**
@@ -180,13 +179,13 @@ Mark | Grand Canyon | dài 446 km, sâu hơn 1 800 m
 3 | David asked me if (whether) I was interested in the natural wonders of my country. | **your** → **my**
 4 | I asked Linh if (whether) she could manage to meet the deadline for the project. | **can** → **could**
 5 | She asked me if (whether) I would visit some natural wonders overseas that summer. | **this summer** → **that summer**`,
-  project: `Natural wonders of the world | 81 | Làm việc nhóm: chọn một kì quan, sưu tầm tranh ảnh, tìm hiểu vị trí, nét đặc biệt, mối đe dọa và cách bảo tồn. Làm áp phích rồi trình bày trước lớp.`,
-  can: `use the words related to the topic Natural wonders of the world | dùng được từ vựng về kì quan thiên nhiên thế giới
-pronounce the sounds /sl/ and /sn/ correctly in words and sentences | đọc đúng âm /sl/ và /sn/ trong từ và câu
-use the reported Yes / No questions | dùng được câu hỏi Yes / No tường thuật
-ask for permission and respond | biết xin phép và đáp lại
-read about a travel destination | đọc hiểu bài về một điểm du lịch
-talk about a natural wonder | nói về một kì quan thiên nhiên
-listen about a natural wonder | nghe hiểu bài về một kì quan thiên nhiên
-write a paragraph about a natural wonder / landscape in an area | viết được đoạn văn về kì quan hoặc cảnh đẹp ở một vùng`,
+  project: `Natural wonders of the world | 81`,
+  can: `use the words related to the topic Natural wonders of the world
+pronounce the sounds /sl/ and /sn/ correctly in words and sentences
+use the reported Yes / No questions
+ask for permission and respond
+read about a travel destination
+talk about a natural wonder
+listen about a natural wonder
+write a paragraph about a natural wonder / landscape in an area`,
 };

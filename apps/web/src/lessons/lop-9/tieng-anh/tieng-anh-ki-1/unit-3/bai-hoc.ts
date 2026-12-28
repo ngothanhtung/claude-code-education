@@ -54,7 +54,6 @@ Everyday English | Asking for repetition and responding`,
 4 | optimistic | lạc quan về kết quả thi
 5 | distractions | ở nhà có nhiều thứ gây sao lãng
 ## Pronunciation
-> Âm /h/: hơi thổi ra nhẹ từ cổ họng. Âm /r/: cong đầu lưỡi, không chạm vòm miệng.
 # 4 | 30 | Nghe và đọc theo.
 /h/ | healthy, happiness, habit, ahead, perhaps | 
 /r/ | regularly, really, ready, worrying, several | 
@@ -64,17 +63,13 @@ Everyday English | Asking for repetition and responding`,
 /r/ | regularly, reads, ready, several, worrying | `,
   look2: `
 ## Modal verbs in first conditional sentences
-> Câu điều kiện loại 1 dạng chuẩn: mệnh đề **if** ở hiện tại đơn, mệnh đề chính dùng **will + V**. Có thể thay **will** bằng một động từ khuyết thiếu để đổi ý nghĩa.
-= If + S + V (hiện tại đơn), S + can, must, may, might, should + V
-* **can**: có khả năng, hoặc được phép
-* **should**: lời khuyên
-* **may, might**: có thể xảy ra
-* **must**: cần thiết, bắt buộc
-+ If she trains harder, she can run faster than you. | Nếu tập chăm hơn, bạn ấy có thể chạy nhanh hơn bạn. (khả năng)
-+ If you finish your paper, you can hand it in and leave for home. | Nếu làm bài xong, em có thể nộp bài và ra về. (cho phép)
-+ If you want to have good mental health, you should balance your study and life. | Nếu muốn tinh thần khỏe mạnh, em nên cân bằng việc học và cuộc sống. (lời khuyên)
-+ He may get a good job if he is good at IT. | Anh ấy có thể có việc tốt nếu giỏi công nghệ thông tin. (có thể xảy ra)
-+ You must get rid of all the distractions if you want to manage your time effectively. | Em phải bỏ hết những thứ gây sao lãng nếu muốn quản lí thời gian hiệu quả. (cần thiết)
+> In the standard form of first conditional sentences, we use the present simple tense in the **if**-clause and **will** + bare infinitive in the main clause. Instead of **will**, we can use modal verbs, such as **can, must, may, might, should**, etc. in the main clause to express ability, permission, necessity, possibility, advice, etc.
++ If you do physical exercise regularly, your health will improve. | standard form
++ If she trains harder, she can run faster than you. | ability
++ If you finish your paper, you can hand it in and leave for home. | permission
++ If you want to have good mental health, you should balance your study and life. | advice
++ He may get a good job if he is good at IT. | possibility
++ You must get rid of all the distractions if you want to manage your time effectively. | necessity
 # 1 | 31 | Chia động từ trong ngoặc.
 1 | doesn’t want | mệnh đề **if**: hiện tại đơn, **Mai** số ít
 2 | feel | sau **might** là nguyên thể
@@ -105,13 +100,13 @@ Gợi ý 2 | If you want to get a good night’s sleep, you should turn off your
 Gợi ý 3 | If you don’t feel well, you should see a doctor. | không khỏe thì nên đi khám`,
   talk: `
 ## Everyday English: Asking for repetition and responding
-= Sorry? → nhắc lại câu, thêm please
-= I beg your pardon. → nhắc lại câu
+= Sorry? → …, please?
+= I beg your pardon. → …, please?
 # 1 | 32 | Nghe và đọc hai hội thoại, chú ý câu tô màu.
-+ Can you open the door, Tom? | Bạn mở cửa được không, Tom?
-+ Sorry? | Bạn nói gì cơ?
-+ Can you open the door, please? | Bạn mở cửa giúp mình nhé?
-+ I beg your pardon. | Xin lỗi, bạn nói lại được không? (lịch sự, trang trọng hơn **Sorry?**)
++ Can you open the door, Tom?
++ Sorry?
++ Can you open the door, please?
++ I beg your pardon.
 # 2 | 32 | Hỏi lại khi nghe không rõ trong hai tình huống.
 1 | Can you pass me the book? – Sorry? – Can you pass me the book, please? | nhờ bạn đưa quyển sách
 2 | Excuse me. Could you tell me the way to the nearest bus station, please? – I beg your pardon. – Could you tell me the way to the nearest bus station, please? | người lạ hỏi đường
@@ -197,13 +192,13 @@ Gợi ý 3 | You should use the new words in sentences. | bạn em không nhớ 
 3 | can | khả năng giỏi quản lí thời gian
 4 | must | cần tắt hết thiết bị điện để tiết kiệm
 5 | can | được phép ra ngoài`,
-  project: `How Good Are Your Classmates at Time Management? | 37 | Hỏi các bạn 5 câu về quản lí thời gian, đếm số câu trả lời “Yes” của mỗi bạn rồi xếp loại: 0 rất kém, 1 đến 2 kém, 3 đến 4 tốt, 5 rất tốt. Báo cáo kết quả của nhóm trước lớp.`,
-  can: `use the words about students’ life and schoolwork | dùng được từ vựng về cuộc sống học sinh và việc học
-pronounce the sounds /h/ and /r/ correctly in words and sentences | đọc đúng âm /h/ và /r/ trong từ và câu
-use modal verbs in first conditional sentences | dùng được động từ khuyết thiếu trong câu điều kiện loại 1
-ask for repetition and respond | biết yêu cầu nhắc lại và đáp lại
-read about how someone could have a well-balanced life when he/she was at school | đọc hiểu bài về cách sống cân bằng khi còn đi học
-talk about how to have a well-balanced life as a secondary student | nói về cách sống cân bằng của học sinh trung học
-listen to some students’ opinions about how to manage their time | nghe hiểu ý kiến về cách quản lí thời gian
-write a paragraph about how I can manage my time effectively | viết được đoạn văn về cách quản lí thời gian hiệu quả`,
+  project: `How Good Are Your Classmates at Time Management? | 37`,
+  can: `use the words about students’ life and schoolwork
+pronounce the sounds /h/ and /r/ correctly in words and sentences
+use modal verbs in first conditional sentences
+ask for repetition and respond
+read about how someone could have a well-balanced life when he/she was at school
+talk about how to have a well-balanced life as a secondary student
+listen to some students’ opinions about how to manage their time
+write a paragraph about how I can manage my time effectively`,
 };

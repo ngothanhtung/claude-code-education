@@ -54,20 +54,19 @@ Everyday English | Expressing hope and responding`,
 4 | assembly worker | dán nhãn lên sản phẩm
 5 | repetitive | việc lặp đi lặp lại
 ## Pronunciation
-> Câu kể dùng làm câu hỏi thể hiện sự ngạc nhiên hoặc để kiểm tra lại thông tin. Lên giọng ở cuối câu. Ví dụ: **I want to be a doctor.** (xuống giọng) – **You want to be a doctor?** (lên giọng)
+> We use a statement question when we want to express our surprise at the previous statement. In some cases, we use it to check if our information is correct. In these cases, we raise our voice at the end of the statement.
+> Example: A: I want to be a doctor. B: You want to be a doctor?
 # 4 | 126 | Nghe hội thoại, chú ý ngữ điệu, rồi luyện tập với bạn.
 1 | It’s 4:20? ↗ | ngạc nhiên vì đã muộn
 2 | She invited me to a party? ↗ | hỏi lại cho chắc
-+ It’s 4:20? | Đã 4 giờ 20 rồi à?
-+ She invited me to a party? | Cô ấy mời mẹ dự tiệc à?
++ It’s 4:20?
++ She invited me to a party?
 # 5 | 127 | Hoàn thành hội thoại bằng câu kể dùng làm câu hỏi, rồi luyện tập.
 1 | Minh is very happy with the vocational test? ↗ | Trang nghe khác nên hỏi lại
 2 | You want to become a surgeon? ↗ | Tom ngạc nhiên về ý định của Elena`,
   look2: `
 ## Adverbial clause of concession
-= Though, Although + S + V, S + V
-= S + V + though, although + S + V
-> Mệnh đề chỉ sự nhượng bộ nêu ý trái ngược: **mặc dù**. Đứng đầu hoặc giữa câu. Đã có **although** thì không dùng thêm **but**.
+> An adverbial clause of concession expresses contrast. It is introduced with a subordinate conjunction. The most common conjunctions are **though** and **although**. **Though** and **although** can be placed at the beginning or in the middle of the sentence.
 # 1 | 127 | Chọn từ đúng.
 1 | Although | mặc dù lương cao, sự nghiệp cầu thủ ngắn
 2 | though | mặc dù gần như không có cơ hội
@@ -75,10 +74,9 @@ Everyday English | Expressing hope and responding`,
 4 | but | nối hai mệnh đề ngang hàng, có dấu phẩy và **still**
 5 | Though | mặc dù mệt vẫn làm xong bài
 ## Adverbial clause of result
-= S + be + so + tính từ + that + S + V
-= S + be + such (a, an) + tính từ + danh từ + that + S + V
-+ The box was so heavy that the worker couldn’t lift it up. | Cái hộp nặng đến mức người công nhân không nhấc nổi.
-+ She is such a skilful tailor that all the ladies in the neighbourhood like the clothes she makes. | Cô ấy là thợ may khéo đến mức phụ nữ trong xóm ai cũng thích đồ cô may.
+> An adverbial clause of result shows the result of an action or event. It is often introduced with **so / such … that …** We use **so + adj + that** and **such (+ a / an) + adj + noun + that**.
++ The box was so heavy that the worker couldn’t lift it up.
++ She is such a skilful tailor that all the ladies in the neighbourhood like the clothes she makes.
 # 2 | 127 | Điền so hoặc such.
 1 | so | sau là tính từ **far**
 2 | such | sau có danh từ **worker**
@@ -86,11 +84,10 @@ Everyday English | Expressing hope and responding`,
 4 | so | sau là tính từ **soft**
 5 | such | sau có danh từ **man**
 ## Adverbial clause of reason
-= S + V + because + S + V
-= Because, Since + S + V, S + V
-> **Since** thường đứng đầu câu; **because** đứng đầu hoặc giữa câu.
-+ James wants to become a tour guide because he loves travelling. | James muốn làm hướng dẫn viên du lịch vì thích đi đây đi đó.
-+ Since she was late, she couldn’t join the career orientation session. | Vì đến muộn, bạn ấy không dự được buổi hướng nghiệp.
+> An adverbial clause of reason explains the reason why an action is done or an event happens. It is often introduced with **because** and **since**. **Since** is often placed at the beginning of a sentence. **Because** can be placed at the beginning or in the middle of the sentence.
++ James wants to become a tour guide because he loves travelling.
++ Because he loves travelling, James wants to become a tour guide.
++ Since she was late, she couldn’t join the career orientation session.
 # 3 | 127 | Nối câu bằng từ trong ngoặc.
 1 | Jenny didn’t attend the job fair because she was ill. | hoặc **Because she was ill, …**
 2 | Since Henry is excellent at maths, everyone thinks he will become a mathematician. | **since** đứng trước nguyên nhân
@@ -110,10 +107,10 @@ Everyday English | Expressing hope and responding`,
 = Hopefully, … → I hope so, too.
 = I hope … → Thank you. Good luck.
 # 1 | 128 | Nghe và đọc hai hội thoại, chú ý phần tô màu.
-+ Hopefully, I’ll be a member of the science club. | Hi vọng mình sẽ được vào câu lạc bộ khoa học.
-+ I hope so, too. | Mình cũng hi vọng thế.
-+ I hope I’ll get the job. | Em hi vọng sẽ được nhận vào làm.
-+ Thank you. Good luck. | Cảm ơn bạn. Chúc bạn may mắn.
++ Hopefully, I’ll be a member of the science club.
++ I hope so, too.
++ I hope I’ll get the job.
++ Thank you. Good luck.
 # 2 | 128 | Nói lời hi vọng và đáp lại trong hai tình huống.
 1 | Hopefully, I’ll get a good result. – I hope so, too. | bạn vừa dự cuộc thi thiết kế
 2 | I hope your parents will come. – Thank you. I hope they will, too. | cô gửi giấy mời họp phụ huynh
@@ -199,13 +196,13 @@ Job skills | designing, teamwork, hand-eye coordination | kĩ năng
 3 | so | sau là tính từ **demanding**
 4 | because | nêu lí do, đứng giữa câu
 5 | Although | nêu ý trái ngược`,
-  project: `Your future jobs | 133 | Làm việc nhóm: chọn HAI nghề các bạn trong nhóm muốn làm, so sánh công việc, kiểu đào tạo, kĩ năng và phẩm chất cần có, sau này có phổ biến không. Làm áp phích rồi trình bày trước lớp.`,
-  can: `use the words and phrases related to jobs | dùng được từ vựng về nghề nghiệp
-say statements used as questions with correct intonation | đọc đúng ngữ điệu câu kể dùng làm câu hỏi
-use adverbial clauses of concession, result, and reason | dùng được mệnh đề chỉ sự nhượng bộ, kết quả và lí do
-express hope and respond | biết nói lời hi vọng và đáp lại
-read about the future world of work | đọc hiểu bài về thế giới việc làm tương lai
-talk about the job I want to do in the future | nói về nghề em muốn làm
-listen about people’s career paths | nghe hiểu bài về con đường nghề nghiệp
-write an email about my future favourite job | viết được email về nghề em thích trong tương lai`,
+  project: `Your future jobs | 133`,
+  can: `use the words and phrases related to jobs
+say statements used as questions with correct intonation
+use adverbial clauses of concession, result, and reason
+express hope and respond
+read about the future world of work
+talk about the job I want to do in the future
+listen about people’s career paths
+write an email about my future favourite job`,
 };

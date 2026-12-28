@@ -15,12 +15,12 @@ export const isMatch = (w: Work): w is Work & { defs: NonNullable<Work['defs']> 
   && new Set(w.items.map((x) => plain(x.answer))).size === w.items.length;
 
 /** Lời đọc cho phần mềm đọc màn hình; bàn phím dùng cách chọn lần lượt hai ý */
-const READER = { draggable: 'Nhấn Enter để chọn ý này, rồi nhấn Enter ở ý khác để đổi chỗ hai ý.' };
+const READER = { draggable: 'Press Enter to pick this item, then press Enter on another item to swap them.' };
 const SAY: Announcements = {
-  onDragStart: ({ active }) => `Đang kéo ý ${active.id}.`,
-  onDragOver: ({ active, over }) => (over && over.id !== active.id ? `Ý ${active.id} đang ở trên ý ${over.id}.` : undefined),
-  onDragEnd: ({ active, over }) => (over && over.id !== active.id ? `Đã đổi chỗ ý ${active.id} và ý ${over.id}.` : `Ý ${active.id} giữ nguyên chỗ.`),
-  onDragCancel: ({ active }) => `Ý ${active.id} giữ nguyên chỗ.`,
+  onDragStart: ({ active }) => `Dragging item ${active.id}.`,
+  onDragOver: ({ active, over }) => (over && over.id !== active.id ? `Item ${active.id} is over item ${over.id}.` : undefined),
+  onDragEnd: ({ active, over }) => (over && over.id !== active.id ? `Swapped items ${active.id} and ${over.id}.` : `Item ${active.id} stays in place.`),
+  onDragCancel: ({ active }) => `Item ${active.id} stays in place.`,
 };
 
 /** Một ý ở cột phải (dnd-kit): kéo được, và nhận ý khác thả vào */
@@ -28,7 +28,7 @@ function Card({ id, done, state, picked, onPick, children }: {
   id: string; done: boolean; state: string; picked: boolean; onPick: () => void; children: ReactNode;
 }) {
   const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({
-    id, disabled: done, attributes: { roleDescription: 'ý kéo được' },
+    id, disabled: done, attributes: { roleDescription: 'draggable item' },
   });
   return (
     <button ref={setNodeRef} type="button" {...attributes} {...listeners} disabled={done} aria-pressed={picked} onClick={onPick}
@@ -95,7 +95,7 @@ export default function Match({ work: w, show }: { work: Work & { defs: NonNulla
   const shown = show ? w.items.map((_, i) => own(i)) : order;
   return (
     <div className="work">
-      {!show && <p className="work-how">Kéo các ý ở cột phải để đổi chỗ cho khớp với cột trái, hoặc bấm lần lượt hai ý để đổi chỗ.</p>}
+      {!show && <p className="work-how">Drag the items on the right to match the left column, or tap two items to swap them.</p>}
       <DndContext id={dnd} sensors={sensors} collisionDetection={pointerWithin}
         accessibility={{ announcements: SAY, screenReaderInstructions: READER }}
         onDragStart={({ active }) => { setPicked(null); setDrag(String(active.id)); }}
@@ -124,8 +124,8 @@ export default function Match({ work: w, show }: { work: Work & { defs: NonNulla
                     {!done && <GripVerticalIcon className="match-grip" aria-hidden="true" />}
                     {label(key, done, x.why)}
                     {!show && graded.includes(i) && (right(i)
-                      ? <CheckIcon className="quiz-mark is-ok" aria-label="đúng" />
-                      : <XIcon className="quiz-mark is-bad" aria-label="chưa đúng" />)}
+                      ? <CheckIcon className="quiz-mark is-ok" aria-label="correct" />
+                      : <XIcon className="quiz-mark is-bad" aria-label="incorrect" />)}
                   </Card>
                 </li>
               );
@@ -138,9 +138,9 @@ export default function Match({ work: w, show }: { work: Work & { defs: NonNulla
       </DndContext>
       {!show && (
         <div className="work-check">
-          <button type="button" className="btn btn-secondary" onClick={() => { setPicked(null); setGraded(order.map((_, i) => i)); }}>Kiểm tra</button>
+          <button type="button" className="btn btn-secondary" onClick={() => { setPicked(null); setGraded(order.map((_, i) => i)); }}>Check</button>
           <p role="status">
-            {graded.length > 0 && <>Đúng <b>{good}/{order.length}</b> câu{good < order.length ? '. Đổi chỗ các ý màu đỏ rồi kiểm tra lại' : ''}.</>}
+            {graded.length > 0 && <><b>{good}/{order.length}</b> correct{good < order.length ? '. Move the red items, then check again' : ''}.</>}
           </p>
         </div>
       )}

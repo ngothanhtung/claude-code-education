@@ -129,13 +129,15 @@ export const readTunes = (e: SoundExercise) =>
 /**
  * Ghi mục, số bài, số trang, yêu cầu và quy tắc bằng tiếng Việt, đáp án (đối chiếu sách giáo viên) kèm giải thích.
  * Nguyên văn tiếng Anh của sách (đề, hội thoại, bài đọc, lời bài nghe) ở unit-N/sach.ts, xem lib/english-work.ts.
+ * Tiếng Việt trong file này không hiện trên trang, trừ khi mở Answers; yêu cầu tiếng Việt còn dùng để suy ra dạng bài (workOf).
  * Mỗi tiết là một chuỗi, mỗi dòng:
  *   `## tên mục`                 mục của sách (Vocabulary, Pronunciation, tên điểm ngữ pháp…)
  *   `# số | trang | yêu cầu`     một bài của sách; các dòng sau thuộc bài đó
- *   `> lời dẫn`                  tóm tắt, quy tắc, gợi ý (đứng sau dòng đáp án thì chỉ hiện cùng đáp án)
+ *   `> lời dẫn`                  trước bài đầu tiên của mục: khung Remember! của sách, nguyên văn tiếng Anh, luôn hiện;
+ *                               trong một bài: tóm tắt, gợi ý bằng tiếng Việt, chỉ hiện khi mở Answers (Notes)
  *   `= cấu trúc`                 mẫu câu
  *   `* ý`                        gạch đầu dòng
- *   `+ câu | nghĩa`              câu mẫu có nút nghe
+ *   `+ câu | ghi chú`            câu mẫu có nút nghe; ghi chú bằng tiếng Anh, có thể bỏ
  *   `~ từ; từ`                   các từ (câu ngắn) để nghe và đọc theo
  *   `nhãn | đáp án | giải thích` đáp án
  */
@@ -152,9 +154,9 @@ export interface UnitBook {
   skills1: string;
   skills2: string;
   back: string;
-  /** `tên dự án | trang | cách làm` */
+  /** `tên dự án | trang`; cách làm ghi ở `# project` trong sach.ts */
   project: string;
-  /** bảng Now I can: `câu của sách | nghĩa` */
+  /** bảng Now I can, mỗi dòng một câu của sách */
   can: string;
 }
 
@@ -173,7 +175,7 @@ export interface BookTask {
   notes: string[];
   forms: string[];
   bullets: string[];
-  says: { en: string; vi: string }[];
+  says: { en: string; note: string }[];
   words: string[];
   answers: { label: string; text: string; why: string }[];
   /** lời dẫn viết sau đáp án */
@@ -207,8 +209,8 @@ export function readBook(raw: string): BookPart[] {
       else if (mark === '*') t.bullets.push(body);
       else if (mark === '~') t.words.push(...body.split(';').map((w) => w.trim()));
       else if (mark === '+') {
-        const [en, vi] = split(body);
-        t.says.push({ en, vi });
+        const [en, note = ''] = split(body);
+        t.says.push({ en, note });
       } else {
         const [label, text, why = ''] = split(line);
         t.answers.push({ label, text, why });

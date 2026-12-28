@@ -32,8 +32,8 @@ Everyday English | Offering help and responding`,
 4 | C. traffic congestion | đường hẹp, giờ cao điểm hay ùn tắc
 5 | D. centre | **entertainment centre**: trung tâm giải trí
 # 5 | 19 | Đố vui: Em hợp với cuộc sống thành phố hay làng quê?
-Nhiều A | City life suits you more. | hợp với thành phố
-Nhiều B | Village life suits you more. | hợp với làng quê`,
+Mostly A | City life suits you more. | 
+Mostly B | Village life suits you more. | `,
   look1: `
 ## Vocabulary
 # 1 | 20 | Nối từ với lời giải thích.
@@ -56,7 +56,6 @@ Nhiều B | Village life suits you more. | hợp với làng quê`,
 5 | concrete jungles | nhiều nhà cao tầng
 6 | safe | tội phạm nhiều nên không an toàn
 ## Pronunciation
-> Ôn nguyên âm đôi /aʊ/, /əʊ/ và /eə/.
 # 4 | 20 | Xếp từ vào đúng cột, rồi nghe và kiểm tra.
 ~ crowded; outdoor; council; locate; overseas; coastal; square; repair; airport
 /aʊ/ | crowded, outdoor, council | chữ **ow, ou**
@@ -68,10 +67,9 @@ Nhiều B | Village life suits you more. | hợp với làng quê`,
 /eə/ | chairman, square | `,
   look2: `
 ## Double comparatives
-> Dùng **the + so sánh hơn** ở cả hai vế để nói điều này thay đổi theo điều kia: càng … càng ….
-= The + so sánh hơn + S + V, the + so sánh hơn + S + V
-+ The more developed the city is, the more crowded it becomes. | Thành phố càng phát triển thì càng đông đúc.
-+ The nearer we got to the suburb, the less busy the road was. | Chúng tôi càng gần ngoại ô thì đường càng vắng.
+> We use **the** with comparative adjectives to show that one thing or situation depends on another.
++ The more developed the city is, the more crowded it becomes.
++ The nearer we got to the suburb, the less busy the road was.
 # 1 | 21 | Chọn từ đúng.
 1 | later | **late** là tính từ ngắn: **later**
 2 | more comfortable | tính từ dài dùng **more**
@@ -104,10 +102,10 @@ Nhiều B | Village life suits you more. | hợp với làng quê`,
 = I can … if you like. → Thanks.
 = Would you like me to + V …? → Thank you. That’s so kind of you.
 # 1 | 22 | Nghe và đọc hai hội thoại, chú ý phần tô màu.
-+ I can take you to the airport if you like. | Bố đưa con ra sân bay được, nếu con muốn.
-+ Thanks, Dad. | Con cảm ơn bố.
-+ Would you like me to give you a ride home? | Bạn có muốn mình chở về nhà không?
-+ Thank you. That’s so kind of you. | Cảm ơn bạn. Bạn tốt quá.
++ I can take you to the airport if you like.
++ Thanks, Dad.
++ Would you like me to give you a ride home?
++ Thank you. That’s so kind of you.
 # 2 | 22 | Đề nghị giúp trong hai tình huống.
 1 | I can show you how to use the library smart card if you like. – Thanks. That’s so kind of you. | chỉ bạn dùng thẻ thư viện
 2 | Would you like me to write a note for Ms Hoa for you? – Thank you. That’s so kind of you. | viết giấy nhắn cho cô Hoa
@@ -161,8 +159,8 @@ Nhiều B | Village life suits you more. | hợp với làng quê`,
 4 | C. parents and schools | trường học và bố mẹ nên nhắc về vệ sinh đồ ăn đường phố
 ## Writing
 # 4 | 25 | Xếp cụm từ vào đúng cột.
-Thích | easy shopping, good health service, beautiful buildings, green space | What I like about city life
-Không thích | too much noise, air pollution, high crime rate, heavy traffic | What I dislike about city life
+What I like | easy shopping, good health service, beautiful buildings, green space | What I like about city life
+What I dislike | too much noise, air pollution, high crime rate, heavy traffic | What I dislike about city life
 # 5 | 25 | Viết đoạn văn khoảng 100 từ về điều em thích HOẶC không thích ở thành phố.
 > Theo dàn ý trong sách: **I love (dislike) city life. First, … Second, … Third, … In conclusion, …** Mỗi ý thêm một ví dụ. Bài mẫu do SimBook viết ở phần Luyện tập thêm.`,
   back: `
@@ -192,13 +190,13 @@ Không thích | too much noise, air pollution, high crime rate, heavy traffic | 
 3 | Nearer → The nearer | thiếu **the** ở vế đầu
 4 | came up with → came down with | bị cảm lạnh
 5 | more slow → slower | **slow** là tính từ ngắn`,
-  project: `A city in the future | 27 | Tưởng tượng thành phố tương lai em muốn sống: dân số, kiểu nhà, giao thông, trường học, giải trí. Điền vào bảng, làm áp phích rồi giới thiệu với lớp.`,
-  can: `use the words about city life | dùng được từ vựng về cuộc sống thành phố
-pronounce the diphthong sounds /aʊ/, /əʊ/, and /eə/ correctly in words and sentences | đọc đúng các nguyên âm đôi /aʊ/, /əʊ/ và /eə/ trong từ và câu
-recognise and use double comparatives and some phrasal verbs | nhận ra và dùng được so sánh kép và một số cụm động từ
-offer help and respond | biết đề nghị giúp đỡ và đáp lại
-read an announcement about a competition to find solutions to city problems | đọc hiểu thông báo về cuộc thi tìm giải pháp cho thành phố
-talk about city problems and their solutions | nói về các vấn đề của thành phố và cách giải quyết
-listen to an interview about life in some cities | nghe hiểu bài phỏng vấn về cuộc sống ở một số thành phố
-write a paragraph about what I like or dislike about city life | viết được đoạn văn về điều em thích hoặc không thích ở thành phố`,
+  project: `A city in the future | 27`,
+  can: `use the words about city life
+pronounce the diphthong sounds /aʊ/, /əʊ/, and /eə/ correctly in words and sentences
+recognise and use double comparatives and some phrasal verbs
+offer help and respond
+read an announcement about a competition to find solutions to city problems
+talk about city problems and their solutions
+listen to an interview about life in some cities
+write a paragraph about what I like or dislike about city life`,
 };

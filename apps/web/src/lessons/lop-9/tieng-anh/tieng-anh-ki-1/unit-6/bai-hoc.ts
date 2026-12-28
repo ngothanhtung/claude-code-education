@@ -53,7 +53,6 @@ The present | a, c, d | phụ thuộc thiết bị điện tử, nhuộm tóc, n
 4 | C. democratic | quan hệ cha mẹ, con cái dân chủ hơn
 5 | D. privacy | bảo vệ sự riêng tư trên mạng
 ## Pronunciation
-> /fl/ và /fr/: bắt đầu bằng /f/ rồi chuyển ngay sang /l/ (đầu lưỡi chạm lợi trên) hoặc /r/ (cong lưỡi, không chạm). Không thêm âm “ờ” ở giữa.
 # 4 | 62 | Nghe và đánh dấu từ nghe được, rồi nghe lại và đọc theo.
 1 | a. fruit | cặp với **flute**
 2 | b. flame | cặp với **frame**
@@ -67,11 +66,11 @@ The present | a, c, d | phụ thuộc thiết bị điện tử, nhuộm tóc, n
 /fr/ | freedom, from, frightening, friends, frequently | `,
   look2: `
 ## Verbs + to-infinitive
-= want, promise, decide, agree, learn, plan + to V
-+ We decided to do some research on Thai traditional dancing. | Chúng tôi quyết định tìm hiểu về múa truyền thống của người Thái.
+> The verb after **want, promise, decide, agree, learn, plan** has the **to**-infinitive form.
++ We decided to do some research on Thai traditional dancing.
 ## Verbs + V-ing
-= enjoy, fancy, finish, mind, avoid, suggest + V-ing
-+ I suggested visiting the Viet Nam Museum of Ethnology. | Tôi đề nghị đi thăm Bảo tàng Dân tộc học Việt Nam.
+> The verb after **enjoy, fancy, finish, mind, avoid, suggest** has the **-ing** form.
++ I suggested visiting the Viet Nam Museum of Ethnology.
 # 1 | 63 | Viết dạng đúng của động từ trong ngoặc.
 1 | riding | **fancy** + V-ing
 2 | to use | **learn** + to V
@@ -104,9 +103,9 @@ The present | a, c, d | phụ thuộc thiết bị điện tử, nhuộm tóc, n
 = I will + V … → Thank you.
 = I promise (not) to + V … → Great! I appreciate it.
 # 1 | 64 | Nghe và đọc hai hội thoại, chú ý phần tô màu.
-+ I will share with you the links about the ancient village of Duong Lam. | Mình sẽ gửi bạn các đường dẫn về làng cổ Đường Lâm.
-+ I promise not to bring my dog to the picnic. | Mình hứa không mang chó đến buổi dã ngoại.
-+ Great! I appreciate it. | Tuyệt! Cảm ơn bạn nhé.
++ I will share with you the links about the ancient village of Duong Lam.
++ I promise not to bring my dog to the picnic.
++ Great! I appreciate it.
 # 2 | 64 | Hứa trong hai tình huống.
 1 | I will return before 9 p.m. HOẶC I promise to return before 9 p.m. | hứa với bố mẹ
 2 | I will be on time for the performance. HOẶC I promise to be on time for the performance. | hứa với bạn
@@ -186,13 +185,13 @@ The present | 2, 4, 5 | đi nghỉ xa nhiều hơn, nhiều nguồn để học,
 3 | Even my grandmother enjoys using Facebook to communicate with her friends. | **enjoy** + V-ing
 4 | Last year, I learned to make cakes by watching cooking videos on the Internet. | **learn** + to V, **by** + V-ing
 5 | This morning, I suggested doing a survey on northern women’s traditional costumes. | **suggest** + V-ing`,
-  project: `I know my … well! | 69 | Phỏng vấn một người trong gia đình về cuộc sống khi họ bằng tuổi em: học trường nào, việc học ra sao, làm gì lúc rảnh, quan hệ trong gia đình thế nào. Ghi chép, làm áp phích có ảnh rồi trình bày trước lớp.`,
-  can: `use the words about changes in lifestyle | dùng được từ vựng về thay đổi trong lối sống
-pronounce the sounds /fl/ and /fr/ correctly in words and sentences | đọc đúng âm /fl/ và /fr/ trong từ và câu
-recognise and use verbs + to-infinitive / V-ing | nhận biết và dùng đúng động từ + to V, V-ing
-make promises | biết đưa ra lời hứa
-read about learning styles in the past and at present | đọc hiểu bài về cách học xưa và nay
-talk about changes in my learning style | nói về thay đổi trong cách học của em
-listen about changes in family life | nghe hiểu bài về thay đổi trong đời sống gia đình
-write an email about changes in my family | viết được email về thay đổi trong gia đình em`,
+  project: `I know my … well! | 69`,
+  can: `use the words about changes in lifestyle
+pronounce the sounds /fl/ and /fr/ correctly in words and sentences
+recognise and use verbs + to-infinitive / V-ing
+make promises
+read about learning styles in the past and at present
+talk about changes in my learning style
+listen about changes in family life
+write an email about changes in my family`,
 };

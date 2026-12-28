@@ -148,10 +148,10 @@ d. the lungs of Earth, home to many species
 * Example: While oceans are water bodies, forests are landform habitats. Both oceans and forests provide oxygen to Earth.
 # skills1.1
 ! Tick the things that show the roles of plants and animals.
-providing sources of food | =đúng là vai trò; không phải vai trò
-causing habitat loss | đúng là vai trò; =không phải vai trò
-keeping the ecological balance | =đúng là vai trò; không phải vai trò
-making Earth beautiful | =đúng là vai trò; không phải vai trò
+providing sources of food | =Yes; No
+causing habitat loss | Yes; =No
+keeping the ecological balance | =Yes; No
+making Earth beautiful | =Yes; No
 # skills1.2
 ! Read the passage and choose the correct answer A, B, C, or D.
 @ Plants and animals are an essential part of Earth’s ecology. When we speak about a specific habitat and time, we refer to them as flora and fauna. Flora refers to plants and fauna refers to animals. They are fascinating to study due to their beauty and significance to human life.
@@ -178,9 +178,9 @@ plants → animals (prey) → animals (hunters) → ____ → … | =droppings
 * Example: There are many threats to plants and animals. First, they face habitat loss. … We can do several things to preserve their habitat. We should …
 # skills2.1
 ! Look at the pictures and answer the questions below.
-* Which animal do you see in picture A?
-* What is it doing in picture A?
-* What do you see in picture B?
+Which animal do you see in picture A?
+What is it doing in picture A?
+What do you see in picture B?
 # skills2.2
 ! Listen to a conversation and choose the correct answer A, B, or C.
 & Mr An | As you see, habitats affect their flora and fauna, but the flora and fauna also affect their habitats.
@@ -244,4 +244,10 @@ Polar bears are endangered animals. Their natural habitat is the Arctic.
 Julie Arblaster focuses on studying climate change. She is an Australian scientist.
 Antarctica is Earth’s least populated continent. It is surrounded by the Southern Ocean.
 The natural world is the world of living things. Living things include plants and animals.
+# project
+! Work in groups.
+1. Choose an area you know / like.
+2. Collect pictures of some flora and / or fauna in that area.
+3. Create a poster.
+4. Introduce the area’s flora and fauna to the class.
 `;

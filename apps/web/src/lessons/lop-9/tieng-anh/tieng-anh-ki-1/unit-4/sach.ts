@@ -193,11 +193,11 @@ e. originated in 6th Hung King’s time
 & Thanh | Poor you! But what did you do during break time? Did you chat with your friends or …?
 & Grandma | Yes, but … face to face. And we played traditional games such as hide-and-seek, tug of war, skipping, etc. There were no mobile phones or iPads then.
 & Thanh | Well, those were the days …
-Three-month summer holiday | =Có; Không
-Lessons in the morning only | =Có; Không
-A lot of extra lessons | =Không; Có
-Walking barefoot | =Có; Không
-Chatting on mobile phones | =Không; Có
+Three-month summer holiday | =Yes; No
+Lessons in the morning only | =Yes; No
+A lot of extra lessons | Yes; =No
+Walking barefoot | =Yes; No
+Chatting on mobile phones | Yes; =No
 # skills2.3
 ! Listen again and choose the correct answers.
 The conversation is generally about Thanh’s ____. | school days; grandma’s school days; grandma’s life in the past
@@ -242,4 +242,12 @@ I’m sorry that I don’t have a three-month summer holiday as my grandma did.
 I want my parents to let me make my own decisions, but they don’t.
 Mike wants to play musical instruments, but he can’t.
 My dad is very busy. I want him to have more time with me.
+# project
+! Work in groups.
+1. Collect information and pictures about life in your area about 40 years ago. You may need to ask your grandparents and / or old people or use the Internet to find information. You can refer to the following:
+- means of transport (on foot, on horseback, by bicycle, …)
+- home life (electric devices, cooking, …)
+- community services (electricity, running water, library, communal house, …)
+2. Make a poster. Write or print the information and stick the pictures on the poster.
+3. Give a presentation to the class.
 `;

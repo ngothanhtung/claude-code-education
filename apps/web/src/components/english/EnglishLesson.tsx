@@ -9,20 +9,21 @@ import {
   readRhythm, readSort, readSteps, readStress, readTunes, sentenceOptions, soundOptions, soundWords,
   type Option, type SentenceExercise, type SoundExercise, type Word,
 } from '@/lib/english';
-import { getLesson, type LessonSlug } from '@/lib/lessons';
+import type { LessonSlug } from '@/lib/lessons';
+import type { EXTRA_PARTS } from '@/lib/unit-parts';
 import Speak from './Speak';
+import UnitNav from './UnitNav';
 import { AnswerBox, En, WordTable } from './parts';
 
 /** Phần đang mở của Unit (xem UnitLesson) */
 interface UnitPart {
   slug: LessonSlug;
-  tabs: ReactNode;
-  /** tên phần: Từ vựng, Phát âm, Ngữ pháp */
-  part: string;
+  /** Từ vựng, Phát âm, Ngữ pháp */
+  part: (typeof EXTRA_PARTS)[number];
 }
 
 /** Phần chung của ba phần trong bài Tiếng Anh: đề bài, chọn đáp án, vở bài giải (không có mô phỏng); chọn đúng thì hiện bài giải */
-function Shell<P>({ slug, tabs, part, ex, sim, dang, de, options, why, rules, solution, media, listen }: UnitPart & {
+function Shell<P>({ slug, part, ex, sim, dang, de, options, why, rules, solution, media, listen }: UnitPart & {
   ex: Exercises<P>;
   sim: Reveal;
   dang: string;
@@ -48,9 +49,9 @@ function Shell<P>({ slug, tabs, part, ex, sim, dang, de, options, why, rules, so
     <LessonLayout
       slug={slug}
       still
-      tabs={tabs}
-      intro={getLesson(slug).summary}
-      sideTitle={part}
+      nav={<UnitNav slug={slug} part={part.id} />}
+      intro=""
+      sideTitle={part.name}
       sim={sim}
       exercises={ex}
       panelTitle="Trả lời"

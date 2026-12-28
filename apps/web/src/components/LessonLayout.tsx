@@ -18,8 +18,8 @@ interface LessonBaseProps {
   slug: LessonSlug;
   /** lời dẫn cạnh tên bài (mặc định: lời dẫn của chủ đề) */
   intro?: string;
-  /** các phần của bài, đặt dưới tên bài (Tiếng Anh: từ vựng, phát âm, ngữ pháp) */
-  tabs?: ReactNode;
+  /** mục lục ở cột trái (Tiếng Anh: các phần của Unit) */
+  nav?: ReactNode;
   /** tên trên khung bài tập ở sidebar (mặc định: tên bài) */
   sideTitle?: string;
   /** nội dung đề bài (đoạn văn + câu hỏi) */
@@ -83,9 +83,10 @@ export default function LessonLayout(props: LessonLayoutProps) {
 
       <LessonMasthead slug={slug} intro={props.intro}>
         {theory && <LessonTabs slug={slug} current="simulation" />}
-        {props.tabs}
       </LessonMasthead>
 
+      <div className={props.nav ? 'lecture' : undefined}>
+      {props.nav}
       <main className={props.still ? 'workspace is-still' : 'workspace'}>
         <section className="stage" aria-labelledby="de-bai">
           <div className="problem">
@@ -124,6 +125,7 @@ export default function LessonLayout(props: LessonLayoutProps) {
 
         <Rules items={props.rules} active={props.activeRule} />
       </main>
+      </div>
 
       {!props.still && (
         <p className="footnote">

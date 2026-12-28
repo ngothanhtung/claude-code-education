@@ -60,7 +60,7 @@ Everyday English | Persuading someone to do something and responding`,
 4 | A. ecological balance | cân bằng sinh thái
 5 | D. protect | bảo vệ Trái Đất
 ## Pronunciation
-> Nhịp điệu trong câu do âm tiết nhấn và không nhấn xen kẽ tạo nên. Thường nhấn vào từ mang nghĩa (danh từ, động từ chính, tính từ, trạng từ), đọc lướt các từ còn lại.
+> When we speak English, we place stress on certain syllables in a sentence. The combination of stressed and unstressed syllables produces rhythm in spoken English.
 # 4 | 106 | Nghe câu, chú ý âm tiết in đậm; người nói có nhấn vào đó không?
 Đáp án | Yes | người nói nhấn vào các âm tiết in đậm trong sách
 1 | **Earth**, **third**, **pla**net, **Sun** | 
@@ -76,10 +76,12 @@ Everyday English | Persuading someone to do something and responding`,
 5 | **school**, **or**ganised, **va**rious, ac**ti**vities, **Earth**, **Day** | `,
   look2: `
 ## Non-defining relative clauses
-> Mệnh đề quan hệ không xác định chỉ thêm thông tin phụ. Bỏ mệnh đề này đi, câu vẫn đủ nghĩa. Luôn có dấu phẩy ngăn cách, và không được bỏ đại từ quan hệ.
-= danh từ, which (who, whose) …, …
-+ Earth, which is the third planet from the Sun, depends much on the Sun for its energy. | Trái Đất, hành tinh thứ ba tính từ Mặt Trời, phụ thuộc nhiều vào năng lượng Mặt Trời.
-+ Earth depends much on the Sun for its energy. | Trái Đất phụ thuộc nhiều vào năng lượng Mặt Trời.
+> We use non-defining relative clauses to add extra information.
+> If we remove the non-defining relative clause, the sentence still makes sense.
+> We use comma(s) with non-defining relative clauses.
+> Relative pronouns cannot be omitted in non-defining relative clauses.
++ Earth, which is the third planet from the Sun, depends much on the Sun for its energy.
++ Earth depends much on the Sun for its energy.
 # 1 | 107 | Điền đại từ quan hệ đúng.
 1 | which | **Planet Earth** là vật
 2 | who | **Peter Molnar** là người
@@ -111,10 +113,10 @@ Everyday English | Persuading someone to do something and responding`,
 = Why don’t you give it a go? → OK, I’ll think about that.
 = How would you feel about + V-ing …? Your contribution would really help us out. → Alright. I’ll …
 # 1 | 108 | Nghe và đọc hai hội thoại, chú ý phần tô màu.
-+ Why don’t you give it a go? You will like it. | Sao bạn không thử xem? Bạn sẽ thích đấy.
-+ OK, I’ll think about that. | Được, mình sẽ nghĩ thêm.
-+ How would you feel about contributing to the fund to protect our wildlife? | Bác thấy sao nếu đóng góp vào quỹ bảo vệ động vật hoang dã?
-+ Alright. I’ll make a contribution. | Được rồi. Tôi sẽ đóng góp.
++ Why don’t you give it a go? You will like it.
++ OK, I’ll think about that.
++ How would you feel about contributing to the fund to protect our wildlife?
++ Alright. I’ll make a contribution.
 # 2 | 108 | Thuyết phục và đáp lại trong hai tình huống.
 1 | Why don’t you give it a go? You will like it. – OK, I’ll think about that. | rủ bạn xem phim về Trái Đất
 2 | How would you feel about contributing to the fund to build a nature reserve? – Alright. I’ll make a contribution. | vận động góp quỹ xây khu bảo tồn
@@ -197,13 +199,13 @@ Things in a habitat | flora and fauna, plants and animals, humans, air, light, h
 3 | Julie Arblaster, who is an Australian scientist, focuses on studying climate change. | **She** → **who**
 4 | Antarctica, which is surrounded by the Southern Ocean, is Earth’s least populated continent. | **It** → **which**
 5 | The natural world is the world of living things, which include plants and animals. | **Living things** → **which**`,
-  project: `Our flora and fauna | 113 | Làm việc nhóm: chọn một vùng em biết hoặc thích, sưu tầm tranh ảnh về động, thực vật ở đó, làm áp phích rồi giới thiệu trước lớp.`,
-  can: `use the words and phrases related to planet Earth, habitats, and flora and fauna | dùng được từ vựng về Trái Đất, môi trường sống, động và thực vật
-say sentences with correct rhythm | đọc câu đúng nhịp điệu
-use non-defining relative clauses | dùng được mệnh đề quan hệ không xác định
-persuade someone to do something and respond | biết thuyết phục ai làm gì và đáp lại
-read about flora and fauna | đọc hiểu bài về động, thực vật
-talk about threats to flora and fauna and how to protect them | nói về mối đe dọa với động, thực vật và cách bảo vệ
-listen about the effects of living things on the environment | nghe hiểu bài về tác động của sinh vật đến môi trường
-write a summary | viết được bài tóm tắt`,
+  project: `Our flora and fauna | 113`,
+  can: `use the words and phrases related to planet Earth, habitats, and flora and fauna
+say sentences with correct rhythm
+use non-defining relative clauses
+persuade someone to do something and respond
+read about flora and fauna
+talk about threats to flora and fauna and how to protect them
+listen about the effects of living things on the environment
+write a summary`,
 };

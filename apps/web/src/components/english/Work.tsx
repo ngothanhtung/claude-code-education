@@ -34,7 +34,7 @@ function Row({ item: x, no, show }: { item: Item; no: number; show: boolean }) {
   const id = `goi-y-${no}`;
 
   const field = x.kind === 'pick' ? (
-    <div className="work-options" role="group" aria-label={`Câu ${no}`}>
+    <div className="work-options" role="group" aria-label={`Question ${no}`}>
       {x.options.map((o) => {
         const good = plain(o) === plain(x.accept[0]) && (right || show);
         const bad = wrong && o === value;
@@ -47,7 +47,7 @@ function Row({ item: x, no, show }: { item: Item; no: number; show: boolean }) {
       })}
     </div>
   ) : x.kind === 'tick' ? (
-    <div className="work-options" role="group" aria-label={`Câu ${no}`}>
+    <div className="work-options" role="group" aria-label={`Question ${no}`}>
       {x.options.map((o, i) => {
         const on = order.includes(i);
         const good = x.answer.split(', ').includes(o) && (right || show);
@@ -58,12 +58,12 @@ function Row({ item: x, no, show }: { item: Item; no: number; show: boolean }) {
           </button>
         );
       })}
-      <button type="button" className="btn btn-secondary" disabled={!order.length} onClick={() => setChecked(true)}>Kiểm tra</button>
+      <button type="button" className="btn btn-secondary" disabled={!order.length} onClick={() => setChecked(true)}>Check</button>
     </div>
   ) : x.kind === 'order' ? (
     <div className="work-order" lang="en">
       <p className={`work-line${right ? ' is-ok' : wrong ? ' is-bad' : ''}`}>
-        {order.length === 0 && <span className="work-empty" lang="vi">Câu của em hiện ở đây. Bấm vào mảnh đã chọn để bỏ ra.</span>}
+        {order.length === 0 && <span className="work-empty">Your sentence appears here. Tap a piece to remove it.</span>}
         {order.map((i) => (
           <button key={i} type="button" onClick={() => { setOrder(order.filter((k) => k !== i)); setChecked(false); }}>{x.options[i]}</button>
         ))}
@@ -76,7 +76,7 @@ function Row({ item: x, no, show }: { item: Item; no: number; show: boolean }) {
       </p>
     </div>
   ) : (
-    <textarea rows={2} value={value} onChange={(e) => setValue(e.target.value)} lang="en" aria-label={`Câu của em, câu ${no}`} name={`cau-${no}`} />
+    <textarea rows={2} value={value} onChange={(e) => setValue(e.target.value)} lang="en" aria-label={`Your answer, question ${no}`} name={`cau-${no}`} />
   );
 
   return (
@@ -92,9 +92,9 @@ function Row({ item: x, no, show }: { item: Item; no: number; show: boolean }) {
         )}
         {field}
         <p className="work-verdict" role="status">
-          {right && <span className="is-ok"><CheckIcon aria-hidden="true" /> Đúng rồi!</span>}
-          {wrong && !show && <span className="is-bad"><XIcon aria-hidden="true" /> Chưa đúng, em thử lại.</span>}
-          {show && x.answer && x.kind !== 'pick' && <span lang="en"><b>{x.kind === 'write' ? 'Gợi ý: ' : 'Đáp án: '}{x.answer}</b></span>}
+          {right && <span className="is-ok"><CheckIcon aria-hidden="true" /> Correct!</span>}
+          {wrong && !show && <span className="is-bad"><XIcon aria-hidden="true" /> Not quite. Try again.</span>}
+          {show && x.answer && x.kind !== 'pick' && <span lang="en"><b>{x.kind === 'write' ? 'Suggested answer: ' : 'Answer: '}{x.answer.replaceAll(' HOẶC ', ' / ')}</b></span>}
           {(right || show) && x.why && <span className="why"><En text={x.why} /></span>}
         </p>
       </div>
@@ -103,7 +103,7 @@ function Row({ item: x, no, show }: { item: Item; no: number; show: boolean }) {
 }
 
 /** Từ của từng chỗ trống: `Have … finished`, `weren’t studying; were chatting` */
-const gapWords = (x: Item, gaps: number) => (gaps < 2 ? [x.answer] : x.answer.split(/ ?… ?|; /));
+const gapWords = (x: Item, gaps: number) => (gaps < 2 ? [x.answer.replaceAll(' HOẶC ', ' / ')] : x.answer.split(/ ?… ?|; /));
 
 /** Câu điền từ: gõ ngay tại chỗ trống trong câu; câu không có chỗ trống (gợi ý bằng nghĩa) thì ô nằm cùng dòng */
 function TypeRow({ item: x, no, show, values, graded, right, size, onChange, onEnter }: {
@@ -126,7 +126,7 @@ function TypeRow({ item: x, no, show, values, graded, right, size, onChange, onE
     return (
       <input value={values[i]} onChange={(e) => onChange(i, e.target.value)}
         onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); onEnter(e.currentTarget); } }}
-        aria-label={`Câu ${no}${values.length > 1 ? `, chỗ trống ${i + 1}` : ''}`} aria-invalid={graded && !ok ? true : undefined}
+        aria-label={`Question ${no}${values.length > 1 ? `, gap ${i + 1}` : ''}`} aria-invalid={graded && !ok ? true : undefined}
         lang="en" autoComplete="off" autoCapitalize="off" spellCheck={false} name={`cau-${no}-${i + 1}`}
         className={`work-gap-in${graded ? (ok ? ' is-ok' : ' is-bad') : ''}`} style={{ width: `calc(${size}ch + 22px)` }} />
     );
@@ -154,8 +154,8 @@ function TypeRow({ item: x, no, show, values, graded, right, size, onChange, onE
           {x.say && <Speak text={x.say} />}
           {inline ? <p>{line}</p> : <>{x.prompt && <p><En text={x.prompt} /></p>}<span className="work-hold">{gap(0)}</span></>}
           {graded && !(show && !right) && (right
-            ? <CheckIcon className="quiz-mark is-ok" aria-label="đúng" />
-            : <XIcon className="quiz-mark is-bad" aria-label="chưa đúng" />)}
+            ? <CheckIcon className="quiz-mark is-ok" aria-label="correct" />
+            : <XIcon className="quiz-mark is-bad" aria-label="incorrect" />)}
         </div>
         {(right || show) && x.why && <p className="work-verdict"><span className="why"><En text={x.why} /></span></p>}
       </div>
@@ -198,7 +198,7 @@ function Questions({ work: w, show }: { work: Data; show: boolean }) {
     <div className="work" ref={root}>
       {w.how && <p className="work-how">{w.how}</p>}
       {w.bank && (
-        <ul className="work-words" lang="en" aria-label="Các từ để chọn">
+        <ul className="work-words" lang="en" aria-label="Word box">
           {w.bank.map((b) => {
             const word = b.replace(/ x\d$/, '');
             const times = Number(/ x(\d)$/.exec(b)?.[1] ?? 1);
@@ -216,9 +216,9 @@ function Questions({ work: w, show }: { work: Data; show: boolean }) {
       </ol>
       {typed.length > 0 && !show && (
         <div className="work-check">
-          <button type="button" className="btn btn-secondary" disabled={left === typed.length} onClick={() => setGraded(typed.filter(full))}>Kiểm tra</button>
+          <button type="button" className="btn btn-secondary" disabled={left === typed.length} onClick={() => setGraded(typed.filter(full))}>Check</button>
           <p role="status">
-            {graded.length > 0 && <>Đúng <b>{good}/{typed.length}</b> câu{left ? `, còn ${left} câu chưa điền` : good < typed.length ? '. Sửa ô màu đỏ rồi kiểm tra lại' : ''}.</>}
+            {graded.length > 0 && <><b>{good}/{typed.length}</b> correct{left ? `, ${left} left to fill in` : good < typed.length ? '. Fix the red boxes, then check again' : ''}.</>}
           </p>
         </div>
       )}

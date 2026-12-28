@@ -249,4 +249,14 @@ We (visit) ____ the Tower of London
 and (watch) ____ the traditional Changing of the Guard. It was so wonderful to see it and I took a lot of pictures too.
 We also (have) ____ a ride on the famous London Eye. We were excited to view the whole city. We haven’t checked out Windsor Castle yet. | =have had
 We also (make) ____ a plan to visit Windsor Castle and Stonehenge, so we’re going there tomorrow. We can’t wait to explore Windsor Castle and the prehistoric monument – Stonehenge. See you next week, Akiko | =have made
+# project
+! Work individually.
+1. Think of your most memorable experience. Use the questions below.
+- What is the experience?
+- When did it happen?
+- What did you do then?
+- How did you feel?
+- Why is it your most memorable experience?
+2. Make a poster of your experience with pictures or photos.
+3. Present it to your class.
 `;

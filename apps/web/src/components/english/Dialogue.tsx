@@ -16,7 +16,7 @@ export default function Dialogue({ talk }: { talk: string[][] }) {
 
   return (
     <>
-      <Speak text={lines} label="Nghe cả bài" onProgress={follow} />
+      <Speak text={lines} label="Listen" onProgress={follow} />
       <dl className={`lecture-talk${talk.reduce((n, [, en]) => n + en.length, 0) > LONG * talk.length ? ' is-long' : ''}`} lang="en">
         {talk.map(([who, en], i) => (
           <div key={en} className={at(i) === null ? undefined : 'is-on'}>

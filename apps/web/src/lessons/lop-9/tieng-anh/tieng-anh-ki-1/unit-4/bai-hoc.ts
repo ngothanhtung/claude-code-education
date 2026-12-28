@@ -59,7 +59,9 @@ Everyday English | Thanking and responding`,
 4 | magnificent | tráng lệ, sau **absolutely** là tính từ
 5 | heritage | bảo vệ, giữ gìn di sản
 ## Pronunciation
-> Có hai loại âm /l/. Âm /l/ sáng đứng trước nguyên âm (**light, holiday**). Âm /l/ tối đứng sau nguyên âm hoặc cuối từ (**milk, castle**).
+> There are two types of sound /l/: light /l/ and dark /l/.
+> Light /l/ comes before a vowel sound: **light, holiday**, …
+> Dark /l/ appears after a vowel sound or at the end of a word: **milk, castle**, …
 # 4 | 42 | Nghe và đọc theo.
 /m/ | monument, magnificent, programme, custom, grandma | 
 /l/ | landscape, celebrate, value, culture, national | 
@@ -72,9 +74,9 @@ Everyday English | Thanking and responding`,
 5 | fell, ankle | `,
   look2: `
 ## The past continuous
-> Dùng cho hành động đang diễn ra ở một thời điểm trong quá khứ, hoặc đang diễn ra thì có hành động khác xen vào. Cũng dùng để nhấn mạnh hành động kéo dài bao lâu, đi cùng **all morning (week, year)** hoặc **for hours (days, weeks, months, years)**.
-= S + was, were + V-ing
-+ We were cooking all morning because we had our friends coming for lunch. | Chúng tôi nấu nướng suốt buổi sáng vì có bạn đến ăn trưa.
+> We use the past continuous to describe an action that was happening at a particular time in the past, or a past action that was happening when another action interrupted it.
+> We also use the past continuous to emphasise how long an action took and how much time somebody spent doing it. We usually use adverb phrases that explain the length of time such as: **all morning / week / year**; **for hours / days / weeks / months / years**.
++ We were cooking all morning because we had our friends coming for lunch.
 # 1 | 43 | Chia động từ ở quá khứ tiếp diễn.
 1 | was visiting | đang thăm Hội An thì gặp mẹ
 2 | was sleeping | sau **while**: việc đang diễn ra
@@ -88,10 +90,10 @@ Everyday English | Thanking and responding`,
 4 | Were … working | câu hỏi: ông còn đang làm việc không
 5 | was making | đang thuyết trình thì micro hỏng
 ## Wish + past simple
-> Dùng khi muốn một điều ở hiện tại hoặc tương lai khác đi. Động từ sau **wish** ở quá khứ đơn, nhưng nghĩa không phải quá khứ.
-= S + wish + S + V (quá khứ đơn)
-+ I wish I had enough money to travel around the world. | Ước gì tôi có đủ tiền đi vòng quanh thế giới.
-+ I wish my mother didn’t have to work so hard. | Ước gì mẹ tôi không phải làm việc vất vả thế.
+> We use **wish** + past form verb when we want something now or in the future to be different.
+= Subject + wish + subject + past simple
++ I wish I had enough money to travel around the world.
++ I wish my mother didn’t have to work so hard.
 # 3 | 43 | Chia động từ trong ngoặc (câu 4, 5 ở trang 44).
 1 | got | **get** → **got**
 2 | had | **have** → **had**
@@ -111,10 +113,10 @@ Everyday English | Thanking and responding`,
 = Thank you very much for + V-ing … → You’re welcome.
 = Thanks a lot for + V-ing … → No problem.
 # 1 | 44 | Nghe và đọc hai hội thoại, chú ý phần tô màu.
-+ Thank you very much for showing us around Angkor Wat. | Cảm ơn anh rất nhiều vì đã đưa chúng tôi đi thăm Angkor Wat.
-+ You’re welcome. | Không có gì.
-+ Thanks a lot for telling us about life in the countryside. | Cảm ơn bạn nhiều vì đã kể cho bọn mình nghe về cuộc sống ở nông thôn.
-+ No problem. | Không có gì đâu.
++ Thank you very much for showing us around Angkor Wat.
++ You’re welcome.
++ Thanks a lot for telling us about life in the countryside.
++ No problem.
 > **Thank you very much** và **You’re welcome** trang trọng hơn **Thanks a lot** và **No problem**.
 # 2 | 44 | Cảm ơn và đáp lại trong hai tình huống.
 1 | Thank you very much for showing us around the craft workshop. – You’re welcome. | cảm ơn bác trưởng làng
@@ -208,13 +210,13 @@ Everyday English | Thanking and responding`,
 3 | I wish my parents let me make my own decisions. | **let** ở quá khứ vẫn là **let**
 4 | Mike wishes he could play musical instruments. | **can’t** → **could**
 5 | I wish my dad were not very busy and he had more time with me. | có thể dùng **was** hoặc **were**`,
-  project: `Life in your neighbourhood 40 years ago | 49 | Sưu tầm thông tin và tranh ảnh về nơi em sống khoảng 40 năm trước: đi lại, sinh hoạt trong nhà, dịch vụ công cộng. Có thể hỏi ông bà hoặc tìm trên mạng. Làm áp phích rồi trình bày trước lớp.`,
-  can: `use the words related to the topic Remembering the past | dùng được từ vựng về việc nhớ lại quá khứ
-pronounce the sounds /m/ and /l/ correctly in words and sentences | đọc đúng âm /m/ và /l/ trong từ và câu
-use the past continuous, and wish + past simple | dùng được thì quá khứ tiếp diễn và wish + quá khứ đơn
-thank and respond | biết cảm ơn và đáp lại
-read about how English people keep their cuisine alive | đọc hiểu bài về cách người Anh giữ gìn ẩm thực
-talk about a typical traditional Vietnamese dish | nói về một món ăn truyền thống của Việt Nam
-listen about old school days | nghe hiểu bài về thời đi học ngày xưa
-write a paragraph about old school days | viết được đoạn văn về thời đi học ngày xưa`,
+  project: `Life in your neighbourhood 40 years ago | 49`,
+  can: `use the words related to the topic Remembering the past
+pronounce the sounds /m/ and /l/ correctly in words and sentences
+use the past continuous, and wish + past simple
+thank and respond
+read about how English people keep their cuisine alive
+talk about a typical traditional Vietnamese dish
+listen about old school days
+write a paragraph about old school days`,
 };

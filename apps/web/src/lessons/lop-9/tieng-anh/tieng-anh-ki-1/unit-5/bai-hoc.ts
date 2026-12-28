@@ -55,7 +55,6 @@ Everyday English | Apologising and responding`,
 4 | C. embarrassed | tính từ đuôi **-ed** tả cảm xúc của người
 5 | D. by rote | **learn by rote**: học vẹt
 ## Pronunciation
-> Âm /j/ gần giống chữ **d** đọc theo giọng miền Nam. Âm /w/: tròn môi rồi mở nhanh.
 # 4 | 52 | Nghe và đọc theo.
 /j/ | yellow, yesterday, yahoo, yogurt, yield | 
 /w/ | watching, sandwich, highway, crossword, forward | 
@@ -66,12 +65,13 @@ Everyday English | Apologising and responding`,
 > Câu 2 còn có **We’ve** cũng bắt đầu bằng /w/.`,
   look2: `
 ## The present perfect
-> Dùng cho việc đã xảy ra ở một lúc không nói rõ trong quá khứ và đã hoàn thành tính đến hiện tại; cũng dùng để nói về trải nghiệm.
-= S + have, has + V (phân từ hai)
-= Have, Has + S + ever + V (phân từ hai) …?
-+ He has listened to this piece of music. | Cậu ấy đã nghe bản nhạc này.
-+ I have tried skydiving. | Tôi đã thử nhảy dù.
-+ Have you ever taken an eco-tour? | Bạn đã bao giờ đi tham quan sinh thái chưa?
+> We use the present perfect to express an action which happened at an unstated time in the past and is completed in the present.
+> We also use the present perfect to express our experiences.
++ He has listened to this piece of music.
++ She has read an article about Cu Lan Village.
++ I have tried skydiving.
++ Have you ever taken an eco-tour?
++ No, I haven’t.
 # 1 | 53 | Viết dạng đúng của động từ (quá khứ đơn, phân từ hai).
 join | joined, joined | có quy tắc
 play | played, played | có quy tắc
@@ -100,13 +100,13 @@ do | did, done | bất quy tắc
 > Theo mẫu: **Have you visited a village of an ethnic group?** – **Yes, I have.** hoặc **No, I haven’t.**`,
   talk: `
 ## Everyday English: Apologising and responding
-= I’m really sorry. + lí do → That’s okay.
-= Oops, my mistake. + lí do → That’s right.
+= I’m really sorry. … → That’s okay.
+= Oops, my mistake. … → That’s right.
 # 1 | 54 | Nghe và đọc hai hội thoại, chú ý phần tô màu.
-+ Can I come in? I’m really sorry. I’m late. There was a lot of traffic. | Em vào lớp được không ạ? Em rất xin lỗi. Em đến muộn. Đường đông xe quá ạ.
-+ That’s okay, Mai. | Không sao, Mai.
-+ Oops, my mistake, Mum. I thought I could do it later. | Ôi, lỗi của con, mẹ ơi. Con tưởng để sau làm cũng được.
-+ Oh, that’s right. But please do it now. | À, không sao. Nhưng con làm ngay đi nhé.
++ Can I come in? I’m really sorry. I’m late. There was a lot of traffic.
++ That’s okay, Mai.
++ Oops, my mistake, Mum. I thought I could do it later.
++ Oh, that’s right. But please do it now.
 > **I’m really sorry** trang trọng hơn; **Oops, my mistake** dùng với người thân.
 # 2 | 54 | Xin lỗi và đáp lại trong hai tình huống.
 1 | I’m really sorry. I’ve finished my project after the deadline. – That’s okay. | nộp dự án muộn
@@ -163,8 +163,8 @@ Minh | c, d | chơi ở biển, học lặn ngắm san hô
 4 | B. learnt the lesson by rote | Minh học vẹt nên bị điểm kém
 ## Writing
 # 4 | 57 | Xếp cụm từ vào đúng cột.
-Vui | b, d | làm việc vì cộng đồng, thắng cuộc thi
-Không vui | a, c, e, f | cầm nhầm đồ, không ôn bài, cãi nhau với bạn, đi học muộn
+Pleasant | b, d | làm việc vì cộng đồng, thắng cuộc thi
+Unpleasant | a, c, e, f | cầm nhầm đồ, không ôn bài, cãi nhau với bạn, đi học muộn
 # 5 | 57 | Viết đoạn văn 100 đến 120 từ về trải nghiệm vui HOẶC không vui nhất ở trường.
 > Mở đầu theo sách: **I still remember the most pleasant (unpleasant) experience I have had at school. It was …** Kể lần lượt: khi nào, ở đâu, chuyện gì, em làm gì, em cảm thấy thế nào. Bài mẫu do SimBook viết ở phần Luyện tập thêm.`,
   back: `
@@ -196,13 +196,13 @@ Không vui | a, c, e, f | cầm nhầm đồ, không ôn bài, cãi nhau với b
 4 | watched | hoặc **have watched**; dùng chung **have** với động từ trước
 5 | have also had | **also** đứng giữa **have** và phân từ hai
 6 | have also made | **make** → **made**`,
-  project: `Your most memorable experience | 59 | Nghĩ về trải nghiệm đáng nhớ nhất: đó là gì, xảy ra khi nào, em làm gì, cảm thấy thế nào, vì sao đáng nhớ. Làm áp phích có tranh hoặc ảnh rồi trình bày trước lớp.`,
-  can: `use the words related to experiences and adjectives describing experiences | dùng được từ vựng về trải nghiệm và tính từ tả trải nghiệm
-pronounce the sounds /j/ and /w/ correctly in words and sentences | đọc đúng âm /j/ và /w/ trong từ và câu
-use the present perfect correctly | dùng đúng thì hiện tại hoàn thành
-apologise and respond | biết xin lỗi và đáp lại
-read about different summer course experiences | đọc hiểu bài về trải nghiệm ở khóa học hè
-talk about a friend’s experience of a course | nói về trải nghiệm của bạn ở một khóa học
-listen about bad experiences at school | nghe hiểu bài về trải nghiệm không vui ở trường
-write a paragraph about your most pleasant or unpleasant experience at school | viết được đoạn văn về trải nghiệm vui hoặc không vui nhất ở trường`,
+  project: `Your most memorable experience | 59`,
+  can: `use the words related to experiences and adjectives describing experiences
+pronounce the sounds /j/ and /w/ correctly in words and sentences
+use the present perfect correctly
+apologise and respond
+read about different summer course experiences
+talk about a friend’s experience of a course
+listen about bad experiences at school
+write a paragraph about your most pleasant or unpleasant experience at school`,
 };

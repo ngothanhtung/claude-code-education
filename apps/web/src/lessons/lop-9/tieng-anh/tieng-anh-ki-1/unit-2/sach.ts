@@ -83,11 +83,11 @@ The ____ the city is, the higher number of tourists it can attract. | famouser; 
 The larger population the town has, ____ it is to find a job. | more difficult; the more difficult
 # look2.2
 ! Find a mistake in the underlined parts in each sentence below and correct it.
-I love the spicy food in this city. [The hottest] the food is, [the more] I [like] it. Sửa thành: ____ | =The hotter
-I got stuck in a traffic jam yesterday. [The more congested] the road was, the [tired] I [became]. Sửa thành: ____ | =more tired
-The [modern] the library is, [the more attractive] it is to teenagers. Sửa thành: ____ | =more modern
-The streets are getting dirtier. [The more crowded] this city is, [more polluted] it becomes. Sửa thành: ____ | =the more polluted
-[The denser] the buildings are, the [more ugly] the city becomes. It’ll soon look like a concrete jungle. Sửa thành: ____ | =uglier
+I love the spicy food in this city. [The hottest] the food is, [the more] I [like] it. → ____ | =The hotter
+I got stuck in a traffic jam yesterday. [The more congested] the road was, the [tired] I [became]. → ____ | =more tired
+The [modern] the library is, [the more attractive] it is to teenagers. → ____ | =more modern
+The streets are getting dirtier. [The more crowded] this city is, [more polluted] it becomes. → ____ | =the more polluted
+[The denser] the buildings are, the [more ugly] the city becomes. It’ll soon look like a concrete jungle. → ____ | =uglier
 # look2.3
 ! Match a phrasal verb in column A with a suitable word / phrase in column B.
 get around | d
@@ -215,9 +215,20 @@ The researchers carried ____ a study about people’s attitudes towards their ci
 Many people come ____ the flu in winter.
 # back.4
 ! Find a grammar mistake in each sentence and correct it.
-The dirtier the air gets, more difficult it is for people to breathe. Sửa thành: ____ | =the more difficult
-My brother likes to get up the city by bike, but I prefer using public transport. Sửa thành: ____ | =get around
-Nearer the school is, the more convenient it is for the students. Sửa thành: ____ | =The nearer
-She came up with a cold after walking in the heavy rain. Sửa thành: ____ | =came down with
-The more slow the Internet is, the angrier the users get. Sửa thành: ____ | =slower
+The dirtier the air gets, more difficult it is for people to breathe. → ____ | =the more difficult
+My brother likes to get up the city by bike, but I prefer using public transport. → ____ | =get around
+Nearer the school is, the more convenient it is for the students. → ____ | =The nearer
+She came up with a cold after walking in the heavy rain. → ____ | =came down with
+The more slow the Internet is, the angrier the users get. → ____ | =slower
+# project
+! Work in groups.
+1. Imagine a future city you would like to live in. Complete the table.
+| My future city; 
+| Population; 
+| Types of house; 
+| Transportation; 
+| School; 
+| Entertainment; 
+2. Prepare a poster presentation on your future city. Use the information from your table in 1.
+3. Present your poster of the future city to your class.
 `;

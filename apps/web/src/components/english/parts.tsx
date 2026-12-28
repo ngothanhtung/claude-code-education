@@ -28,7 +28,7 @@ export const Sentences = ({ rows, voice = turn }: { rows: string[][]; voice?: (i
         <Speak text={spoken(en)} voice={voice(i)} />
         <div>
           <p lang="en"><En text={en} /></p>
-          <p className="vi">{vi}</p>
+          {vi && <p className="vi"><En text={vi} /></p>}
         </div>
       </li>
     ))}
@@ -80,7 +80,7 @@ export function WordTable({ words, title, used = '', heading: Heading = 'h2' }: 
       <div className="codon-scroll">
         <table>
           <thead>
-            <tr><th scope="col">Từ</th><th scope="col">Phiên âm</th><th scope="col">Nghĩa</th>{examples && <th scope="col">Ví dụ</th>}</tr>
+            <tr><th scope="col">Word</th><th scope="col">Pronunciation</th><th scope="col">Meaning</th>{examples && <th scope="col">Example</th>}</tr>
           </thead>
           <tbody>
             {words.map((w) => (

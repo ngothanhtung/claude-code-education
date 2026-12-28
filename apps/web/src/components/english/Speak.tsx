@@ -102,7 +102,7 @@ export default function Speak({ text, voice = 'nu', label, onProgress }: {
   const Icon = on ? SquareIcon : Volume2Icon;
   return (
     <button type="button" className={`speak${label ? ' has-label' : ''}${on ? ' is-on' : ''}`} onClick={toggle} aria-pressed={on}
-      aria-label={label ? undefined : `Nghe: ${lines[0].text}`} title={on ? 'Dừng' : 'Nghe đọc'} data-audio={lines.map(audioUrl).join(' ')}>
+      aria-label={label ? undefined : `Listen: ${lines[0].text}`} title={on ? 'Stop' : 'Listen'} data-audio={lines.map(audioUrl).join(' ')}>
       <Icon aria-hidden="true" />
       {label}
     </button>

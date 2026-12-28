@@ -225,4 +225,18 @@ My grandparents gave the skills to my parents. (hand down)
 In their community, the eldest child is usually responsible for his or her parents. (take care of)
 Before we go to a new place, we always get information about it. (find out)
 They have a good relationship with all neighbours. (get on with)
+# project
+! Work in groups.
+1. Interview some students from your class or from other classes about the changes they want to make in their community. Use the questions below.
+- Where do you live?
+- What is good about your community?
+- What is not good about your community?
+- What changes do you want to make to improve your community?
+2. Collect the answers. Use the table below.
+| Student; Question 1; Question 2; Question 3; Question 4
+3. Report your group’s findings to your class. Use the following questions to guide your report.
+- How many students did you interview?
+- What is good about their community?
+- What is not good about their community?
+- What changes do they want to make?
 `;

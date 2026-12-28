@@ -161,12 +161,12 @@ This text is probably taken from ____. | a travel brochure; a science journal; a
 & Speaker | The Amazon Rainforest is a magnificent area. It is the largest tropical forest on earth. The Amazon possesses more than half of our world’s tropical forest areas. It is very rich in flora and fauna.
 & Speaker | The Amazon Rainforest is home to the most biological diversity, serving as the green lung of the world. It contributes to the production of one-fifth of the oxygen in our atmosphere. The Amazon also helps to slow climate change. For these reasons, the Amazon ranks among seven natural wonders of the world. It has so many things which are especially important for our earth and our future.
 & Speaker | Today the biodiversity of this region is threatened. These threats include illegal logging, deforestation, fires, and rare animal species extinction. Protecting wild species and the wild places where they live is so urgent for us. Governments and the communities living in the area are doing a lot to restore damaged ecosystems. They plant trees and establish parks to protect rainforests and wildlife. They also encourage people to live in a way that doesn’t hurt the environment.
-Green lung of the world | =Có; Không
-Causing climate change | =Không; Có
-Threats to biodiversity | =Có; Không
-Planting trees | =Có; Không
-Exploring ecosystems | =Không; Có
-Protecting wildlife | =Có; Không
+Green lung of the world | =Yes; No
+Causing climate change | Yes; =No
+Threats to biodiversity | =Yes; No
+Planting trees | =Yes; No
+Exploring ecosystems | Yes; =No
+Protecting wildlife | =Yes; No
 # skills2.3
 ! Listen again and choose the correct answers.
 The Amazon Rainforest is rich in ____. | rivers and forests; flora and fauna; climate change
@@ -211,4 +211,15 @@ The teacher asked Liam ____ to visit Son Doong Cave. | whether he wanted; did he
 “Are you interested in the natural wonders of your country?” David asked me.
 “Can you manage to meet the deadline for the project?” I said to Linh.
 “Will you visit some natural wonders overseas this summer?” she said.
+# project
+! Work in groups.
+1. Find a natural wonder.
+2. Collect pictures of it.
+3. Look for information about:
+- its location
+- its special features / attractions
+- threats to its existence
+- ways / plans to preserve it
+4. Make a poster about it.
+5. Give a presentation about it to the class.
 `;

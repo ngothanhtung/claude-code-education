@@ -41,6 +41,11 @@ His ____ is Vietnamese, but he can speak English and French fluently.
 This year our school has a(n) ____ from Britain. She will study with us for one month.
 # start.5
 ! QUIZ: Match the words in British English with those in American English so that they mean the same. Who is the quickest?
+flat → ____ | =apartment
+holiday → ____ | =vacation
+jumper → ____ | =sweater
+chips → ____ | =French fries
+football → ____ | =soccer
 * Do you know any other pairs of words?
 # look1.1
 ! Match a word or phrase in A with its meaning in B.
@@ -217,11 +222,11 @@ She’s good at ____ English short stories into Vietnamese. | translating; picki
 After living in Singapore for several years, she has ____ up some Singaporean English. | copied; gone; looked; picked
 # back.3
 ! Read each sentence and circle the relative pronoun which can be omitted.
-These are the words which are the same in both British English and American English. | có thể bỏ; =không thể bỏ
-English is the language which people use the most in the world. | =có thể bỏ; không thể bỏ
-The boy who is giving a presentation in English on the stage is my student. | có thể bỏ; =không thể bỏ
-Spanish is the language which has the second largest number of native speakers. | có thể bỏ; =không thể bỏ
-The exchange student who we invited to join our club comes from the Philippines, so his English is so good. | =có thể bỏ; không thể bỏ
+These are the words which are the same in both British English and American English. | can be omitted; =cannot be omitted
+English is the language which people use the most in the world. | =can be omitted; cannot be omitted
+The boy who is giving a presentation in English on the stage is my student. | can be omitted; =cannot be omitted
+Spanish is the language which has the second largest number of native speakers. | can be omitted; =cannot be omitted
+The exchange student who we invited to join our club comes from the Philippines, so his English is so good. | =can be omitted; cannot be omitted
 # back.4
 ! Combine the two sentences, using a relative pronoun. Start the new sentence with the given phrase.
 The English-English dictionary is on the table. My dad gave it to me last year. → The English-English dictionary ____.
@@ -229,4 +234,13 @@ She used some words in her speech. These words are from French. → She used som
 He has learnt English on a website. I recommended the website to him two years ago. → He has learnt ____.
 Some languages have a lot of speakers. English is one of them. → English is one of ____.
 My sister is learning English at a language centre. It has the best teachers in our town. → My sister is learning ____.
+# project
+! Work in groups.
+1. Choose a country where people use English as a second or an official language.
+2. Collect information about:
+- its number of English speakers
+- any other languages its people speak
+- the roles of English in the country
+3. Make a poster about this country.
+4. Present your group’s poster to the class.
 `;

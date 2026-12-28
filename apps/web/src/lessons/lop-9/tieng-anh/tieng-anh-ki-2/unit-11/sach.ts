@@ -88,11 +88,11 @@ The doctor advised (not use) ____ digital devices before bedtime.
 My classmate recommended that I (have) ____ the PC repaired as soon as possible.
 # look2.3
 ! Find a mistake in the underlined parts in each sentence below and correct it.
-The [teacher] suggested that we [don’t waste] time [playing] video [games]. Sửa thành: ____ | =(should) not waste
-I advise [to try] a new workout [routine] to [keep] things [interesting]. Sửa thành: ____ | =trying
-Her parents recommend [that] she [studies] harder [so that] she can get [into] a good university. Sửa thành: ____ | =(should) study
-The [sales] assistant suggested that I [must] choose a tablet [with] a brighter [colour]. Sửa thành: ____ | =should
-[If] you [like] chicken, I recommend [eat] at the restaurant [opposite] our office. Sửa thành: ____ | =eating
+The [teacher] suggested that we [don’t waste] time [playing] video [games]. → ____ | =(should) not waste
+I advise [to try] a new workout [routine] to [keep] things [interesting]. → ____ | =trying
+Her parents recommend [that] she [studies] harder [so that] she can get [into] a good university. → ____ | =(should) study
+The [sales] assistant suggested that I [must] choose a tablet [with] a brighter [colour]. → ____ | =should
+[If] you [like] chicken, I recommend [eat] at the restaurant [opposite] our office. → ____ | =eating
 # look2.4
 ! Fill in each blank with the correct form of the verb in brackets. Then practise the exchanges with your partner.
 * Example: A: What should we do to keep our house clean? B: I suggest (buy) buying a robotic vacuum cleaner.
@@ -218,4 +218,13 @@ It’s so cold outside. We suggest (close) ____ the window.
 My teacher advised that I (look) ____ for a part-time job to earn more money.
 Henry has recommended (choose) ____ a better smartwatch for your dad.
 The government advised (travel) ____ by bus to reduce environmental pollution.
+# project
+! You are taking part in a competition for designing leaflets on electronic devices. Work in groups.
+1. Choose an electronic device and design a leaflet to promote it, including:
+- name of the electronic device
+- its appearance, main parts, key features, etc.
+- its benefits
+- pictures or photos to illustrate the electronic device.
+2. Present your leaflet to the other groups.
+3. Vote for the best leaflet.
 `;

@@ -55,7 +55,7 @@ export function Reading({ paragraphs, lines }: { paragraphs: string[]; lines: Li
   const { follow, at } = useKaraoke(lines);
   return (
     <>
-      <Speak text={lines} label="Nghe bài đọc" onProgress={follow} />
+      <Speak text={lines} label="Listen" onProgress={follow} />
       <div className="lecture-text book-text" lang="en">
         {paragraphs.map((p, i) => {
           const lead = /^\d\. _{4} /.exec(p)?.[0] ?? '';

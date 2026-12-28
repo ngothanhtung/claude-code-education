@@ -54,7 +54,6 @@ Everyday English | Checking understanding and responding`,
 4 | cardboard | hộp đựng thực phẩm
 5 | camcorders | phát trực tiếp video
 ## Pronunciation
-> Trong những câu rất ngắn thể hiện sự gấp gáp hoặc ngạc nhiên, từ nào cũng quan trọng nên từ nào cũng được nhấn. Từ có hai âm tiết chỉ nhấn một âm tiết.
 # 4 | 116 | Nghe và đọc theo, chú ý mẫu trọng âm.
 1 | Don’t talk! | nhấn cả hai từ
 2 | Don’t worry! | nhấn **Don’t** và **wo**rry
@@ -67,11 +66,11 @@ OOo | 2, 3, 6 | Be quiet! Say sorry! Speak louder!
 ~ I see!; Be quiet!; Say sorry!; Watch out!; That long?; Speak louder!`,
   look2: `
 ## suggest / advise / recommend + V-ing or a clause with should
-> Dùng để thuật lại ý kiến của ai về việc người khác hoặc chính mình nên làm. Sau **that**, có thể bỏ **should** nhưng động từ vẫn ở dạng nguyên thể không **to**, kể cả với **he**, **she**.
-= suggest, advise, recommend + V-ing
-= suggest, advise, recommend + (that) + sb + (should) + V nguyên thể
-+ My sister suggested buying a new laptop. | Chị tôi gợi ý mua laptop mới.
-+ They recommended that he should give up writing. | Họ khuyên anh ấy nên bỏ viết.
+> After the verbs **suggest, advise**, and **recommend** we can use V-ing or a clause with **should** to report someone’s ideas about what someone else should do, or what they should do themselves.
+= suggest / advise / recommend + V-ing
+= suggest / advise / recommend + (that) + sb + (should) + bare infinitive
++ My sister suggested buying a new laptop.
++ They recommended that he should give up writing.
 # 1 | 117 | Chọn đáp án đúng A, B, C hoặc D.
 1 | A. should buy | mệnh đề có **that**
 2 | C. I bring | bỏ **that** và **should**
@@ -107,10 +106,10 @@ OOo | 2, 3, 6 | Be quiet! Say sorry! Speak louder!
 = … Got it? → OK, I got what you mean.
 = … Do you follow me? → I’m sorry. I don’t quite follow you. Could you say that again, please?
 # 1 | 118 | Nghe và đọc hai hội thoại, chú ý câu tô màu.
-+ Got it? | Hiểu chưa?
-+ OK, I got what you mean. | Vâng, em hiểu ý anh rồi.
-+ Do you follow me? | Bạn có theo kịp không?
-+ I’m sorry. I don’t quite follow you. Could you say that again, please? | Xin lỗi. Tôi chưa hiểu lắm. Anh (chị) nói lại được không ạ?
++ Got it?
++ OK, I got what you mean.
++ Do you follow me?
++ I’m sorry. I don’t quite follow you. Could you say that again, please?
 # 2 | 118 | Kiểm tra xem người nghe đã hiểu chưa và đáp lại.
 1 | … Got it? – OK, I got what you mean. | giải thích luật một trò chơi, bạn hiểu
 2 | … Do you follow me? – I’m sorry. I don’t quite follow you. Could you say that again, please? | chỉ đường đến bệnh viện, người hỏi chưa hiểu
@@ -195,13 +194,13 @@ Disadvantages | 2, 4, 5 | giảm tư duy, tốn tiền, dễ gian lận
 3 | (should) look | mệnh đề có **that I**
 4 | choosing | **recommend** + V-ing
 5 | travelling | **advise** + V-ing`,
-  project: `A competition for designing leaflets on electronic devices | 123 | Làm việc nhóm: chọn một thiết bị điện tử, thiết kế tờ quảng cáo gồm tên, hình dáng, bộ phận chính, tính năng, lợi ích và tranh ảnh. Trình bày với các nhóm khác rồi bình chọn tờ đẹp nhất.`,
-  can: `use the words and phrases about electronic devices | dùng được từ vựng về thiết bị điện tử
-say sentences with all words having stress correctly | đọc đúng câu có mọi từ đều được nhấn
-use the verb suggest / advise / recommend + V-ing / a clause with should | dùng được suggest, advise, recommend + V-ing hoặc mệnh đề với should
-check understanding and respond | biết hỏi xem người nghe đã hiểu chưa và đáp lại
-read about electronic devices | đọc hiểu bài về thiết bị điện tử
-talk about an electronic device which is important to me | nói về một thiết bị điện tử quan trọng với em
-listen about the current and future uses of one’s favourite electronic device | nghe hiểu bài về công dụng hiện tại và tương lai của một thiết bị
-write a passage about the current and future capabilities of one’s favourite electronic device | viết được đoạn văn về khả năng hiện tại và tương lai của thiết bị yêu thích`,
+  project: `A competition for designing leaflets on electronic devices | 123`,
+  can: `use the words and phrases about electronic devices
+say sentences with all words having stress correctly
+use the verb suggest / advise / recommend + V-ing / a clause with should
+check understanding and respond
+read about electronic devices
+talk about an electronic device which is important to me
+listen about the current and future uses of one’s favourite electronic device
+write a passage about the current and future capabilities of one’s favourite electronic device`,
 };

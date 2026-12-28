@@ -101,11 +101,11 @@ My grandmother suggested ____ a traditional long dress for the wedding.
 Our group agreed ____ a presentation about school uniforms in the 20th century.
 # look2.4
 ! Choose the incorrect underlined word or phrase in each sentence.
-Just a few years ago, I would never [fancy] [to have] a smart TV [in] my home. Sửa thành: ____ | =having
-Tom [promised] [adding] some information about the past [to] his presentation. Sửa thành: ____ | =to add
-I’ve [decided] [learning] how ethnic minority people use natural materials [to dye] cloth. Sửa thành: ____ | =to learn
-My children [plan] [researching] and [make] our family tree for the past hundred years. Sửa thành: ____ | =to research
-Do you mind [not to talk] about the past [in] such a [negative] way? Sửa thành: ____ | =not talking
+Just a few years ago, I would never [fancy] [to have] a smart TV [in] my home. → ____ | =having
+Tom [promised] [adding] some information about the past [to] his presentation. → ____ | =to add
+I’ve [decided] [learning] how ethnic minority people use natural materials [to dye] cloth. → ____ | =to learn
+My children [plan] [researching] and [make] our family tree for the past hundred years. → ____ | =to research
+Do you mind [not to talk] about the past [in] such a [negative] way? → ____ | =not talking
 # look2.5
 ! Work in pairs. Take turns to complete the sentences.
 For my future career, I want ____.
@@ -173,11 +173,11 @@ The Internet helps children ____ their interests.
 ! Share with the class the list your group has made in 4.
 # skills2.1
 ! You are going to listen to a talk about family life. Work in pairs. Choose the aspect(s) that you think will be mentioned in the talk.
-Family types | =được nhắc tới; không được nhắc tới
-Parents’ working places | =không được nhắc tới; được nhắc tới
-Family holidays | =được nhắc tới; không được nhắc tới
-Birthday parties | =không được nhắc tới; được nhắc tới
-Parents-children relations | =được nhắc tới; không được nhắc tới
+Family types | =Mentioned; Not mentioned
+Parents’ working places | Mentioned; =Not mentioned
+Family holidays | =Mentioned; Not mentioned
+Birthday parties | Mentioned; =Not mentioned
+Parents-children relations | =Mentioned; Not mentioned
 # skills2.2
 ! Listen to the talk and tick the correct column.
 & Speaker | Family life has changed a lot over the past 50 years.
@@ -235,4 +235,13 @@ we / hope / have / bus station / near / village / soon.
 even / grandmother / enjoy / use / Facebook / communicate / her friends.
 last year / I / learn / make cakes / watch / cooking videos / Internet.
 this morning / I / suggest / do a survey / northern women’s traditional costumes.
+# project
+! Work individually.
+1. Interview one of your family members about his / her life when he / she was your age now. Take notes of his / her answers. You may focus on:
+- what school he / she went to
+- what learning was like then
+- how he / she spent his / her free time
+- what relations among family members were like then
+2. Make a poster, including his / her photo and the information you have noted.
+3. Present your poster to the class.
 `;

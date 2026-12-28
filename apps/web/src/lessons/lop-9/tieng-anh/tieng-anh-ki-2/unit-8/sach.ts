@@ -196,15 +196,15 @@ The Brontes lived in Haworth: ____ years ago
 The main street of the village has witnessed little ____
 # skills2.3
 ! Look at the pictures, listen again and tick the two which illustrate the ideas of the listening passage.
-Tranh 1 | =Có trong bài nghe; Không có trong bài nghe
-Tranh 2 | Có trong bài nghe; =Không có trong bài nghe
-Tranh 3 | =Có trong bài nghe; Không có trong bài nghe
+Picture 1 | =Yes; No
+Picture 2 | Yes; =No
+Picture 3 | =Yes; No
 # skills2.4
 ! Work in pairs. Discuss and tick the thing(s) that the tour guide in the listening passage mentions in her announcement at the beginning of the tour.
-The length of the tour | =Có; Không
-The cost of the tour | =Không; Có
-The place(s) they visit | =Có; Không
-Some brief details about each place | =Có; Không
+The length of the tour | =Yes; No
+The cost of the tour | Yes; =No
+The place(s) they visit | =Yes; No
+Some brief details about each place | =Yes; No
 # skills2.5
 ! Write a paragraph (100 – 120 words) introducing this half day tour in Hue. Use the clues below.
 * Length of the tour: 5 hours
@@ -241,4 +241,14 @@ Organising self-guided tours helps develop personal skills. They are important f
 Russel stayed in a hotel in Bui Vien Street. It is one of the best streets for foreign tourists.
 After the Muay Thai Show, my sons talked to the artists. They admired their performance so much.
 We participated in a lot of activities with the local people. They were friendly and helpful.
+# project
+! Work in groups.
+1. Discuss then choose a destination for your group’s two-day trip.
+2. Decide the means of transport and accommodation.
+3. Create an itinerary which includes:
+- the dates and the time (when to leave, when to return)
+- the tourist attraction(s) you want to visit
+- the activities (what to do) and their timing (when to do)
+4. Estimate the costs.
+5. Present your plan to your class. Add explanations where relevant.
 `;
