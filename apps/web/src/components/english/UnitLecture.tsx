@@ -3,7 +3,9 @@
 import type { ReactNode } from 'react';
 import { LessonMasthead } from '@/components/LessonLayout';
 import { readRows, spoken, type UnitLecture as Lecture, type Word } from '@/lib/english';
+import { readerOf, turn, type Voice } from '@/lib/speech';
 import { getLesson, type LessonSlug } from '@/lib/lessons';
+import Dialogue from './Dialogue';
 import Speak from './Speak';
 import { En, WordTable } from './parts';
 
@@ -33,11 +35,11 @@ const Lines = ({ raw }: { raw: string }) => (
 );
 
 /** Câu tiếng Anh có nút nghe, nghĩa ở dòng dưới */
-const Sentences = ({ raw }: { raw: string }) => (
+const Sentences = ({ raw, voice = turn }: { raw: string; voice?: (i: number) => Voice }) => (
   <ul className="lecture-says">
-    {readRows(raw).map(([en, vi]) => (
+    {readRows(raw).map(([en, vi], i) => (
       <li key={en}>
-        <Speak text={spoken(en)} />
+        <Speak text={spoken(en)} voice={voice(i)} />
         <div>
           <p lang="en"><En text={en} /></p>
           <p className="vi">{vi}</p>
@@ -58,6 +60,7 @@ export default function UnitLecture({ slug, tabs, lecture: L, words, practice }:
   practice: { id: string; label: string; title: string }[];
 }) {
   const talk = readRows(L.start.talk);
+  const reader = readerOf(slug);
   return (
     <>
       <LessonMasthead slug={slug} intro={getLesson(slug).summary}>{tabs}</LessonMasthead>
@@ -80,10 +83,7 @@ export default function UnitLecture({ slug, tabs, lecture: L, words, practice }:
 
           <Period at={0}>
             <p>{L.start.scene}</p>
-            <Speak text={talk.map(([, en]) => spoken(en)).join(' ')} label="Nghe cả bài" />
-            <dl className="lecture-talk" lang="en">
-              {talk.map(([who, en]) => <div key={en}><dt>{who}</dt><dd><En text={en} /></dd></div>)}
-            </dl>
+            <Dialogue talk={talk} />
             <details>
               <summary>Bản dịch</summary>
               <dl className="lecture-talk is-vi">
@@ -134,15 +134,15 @@ export default function UnitLecture({ slug, tabs, lecture: L, words, practice }:
           <Period at={3}>
             <h3><span lang="en">{L.talk.title}</span>: {L.talk.vi.toLowerCase()}</h3>
             <div className="lecture-two">
-              <div><h4>Nói</h4><Sentences raw={L.talk.ask} /></div>
-              <div><h4>Đáp lại</h4><Sentences raw={L.talk.reply} /></div>
+              <div><h4>Nói</h4><Sentences raw={L.talk.ask} voice={() => 'nu'} /></div>
+              <div><h4>Đáp lại</h4><Sentences raw={L.talk.reply} voice={() => 'nam'} /></div>
             </div>
             <Note><En text={L.talk.note} /></Note>
           </Period>
 
           <Period at={4}>
             <h3 lang="en">{L.read.title}</h3>
-            <Speak text={L.read.text} label="Nghe bài đọc" />
+            <Speak text={L.read.text} voice={reader.read} label="Nghe bài đọc" />
             <p className="lecture-text" lang="en">{L.read.text}</p>
             <details><summary>Bản dịch</summary><p className="lecture-text">{L.read.vi}</p></details>
             <h3>Cách đọc và gợi ý nói</h3>
@@ -156,7 +156,7 @@ export default function UnitLecture({ slug, tabs, lecture: L, words, practice }:
             <ol>{L.write.outline.trim().split('\n').map((l) => <li key={l}><En text={l} /></li>)}</ol>
             <h3>Nghe bài mẫu</h3>
             <p>Em nghe bài mẫu trước (bấm nút nghe hoặc nghe thầy cô đọc), ghi ý chính theo dàn ý, rồi mở bài ra đối chiếu.</p>
-            <Speak text={L.write.sample} label="Nghe bài mẫu" />
+            <Speak text={L.write.sample} voice={reader.sample} label="Nghe bài mẫu" />
             <details>
               <summary>Xem bài mẫu</summary>
               <div className="lecture-text" lang="en">{L.write.sample.split('\n').map((l) => <p key={l}>{l}</p>)}</div>

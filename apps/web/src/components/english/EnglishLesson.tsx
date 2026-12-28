@@ -6,7 +6,7 @@ import type { RuleItem } from '@/components/Notebook';
 import { useExercises, type Exercises } from '@/hooks/useExercises';
 import { useReveal, type Reveal } from '@/hooks/useReveal';
 import {
-  readRhythm, readSort, readSteps, readStress, readTunes, sentenceOptions, soundOptions,
+  readRhythm, readSort, readSteps, readStress, readTunes, sentenceOptions, soundOptions, soundWords,
   type Option, type SentenceExercise, type SoundExercise, type Word,
 } from '@/lib/english';
 import { getLesson, type LessonSlug } from '@/lib/lessons';
@@ -93,7 +93,7 @@ export function SentenceLesson({ exercises, rules, words, ...unit }: UnitPart & 
   return (
     <Shell
       {...unit} ex={ex} sim={sim} dang={q.dang} de={q.de} options={options} why={q.vi} rules={rules}
-      listen={show && <Speak text={last} label="Nghe câu hoàn chỉnh" />}
+      listen={show && <Speak text={last} voice="nam" label="Nghe câu hoàn chỉnh" />}
       media={words && <WordTable words={words} title="Từ vựng của Unit" used={show ? last : ''} />}
       solution={notes.map((note, i) => (
         <div key={i}>
@@ -116,14 +116,12 @@ export function SoundLesson({ exercises, rules, ...unit }: UnitPart & { exercise
     if (q.kieu === 'xep') {
       const { cols, words } = readSort(q);
       return {
-        say: words.map((w) => w.word),
         lines: words.map((w) => [w.mark, w.ipa, cols[w.col]]),
       };
     }
     if (q.kieu === 'trong-am') {
       const words = readStress(q);
       return {
-        say: words.map((w) => w.word),
         lines: words.map((w) => [w.word, w.ipa, `trọng âm ở âm tiết thứ ${w.at + 1}`]),
       };
     }
@@ -131,24 +129,22 @@ export function SoundLesson({ exercises, rules, ...unit }: UnitPart & { exercise
       const words = readRhythm(q);
       const text = words.map((w) => w.map((s) => s.text).join('')).join(' ');
       return {
-        say: [text],
         lines: [[text, '', `nhấn: ${words.filter((w) => w.some((s) => s.hit)).map((w) => w.map((s) => s.text).join('').replace(/[.,?!]/g, '')).join(', ')}`]],
       };
     }
     const tunes = readTunes(q);
     return {
-      // giọng máy không thể hiện chắc chắn ngữ điệu nên không cho nghe
-      say: [],
       lines: tunes.map((s) => [s.text, '', s.up ? 'lên giọng ở cuối câu' : 'xuống giọng ở cuối câu']),
     };
   }, [q]);
+  const say = soundWords(q);
   const sim = useReveal(q);
   const show = sim.revealed;
 
   return (
     <Shell
       {...unit} ex={ex} sim={sim} dang={KIND[q.kieu]} de={q.de} options={options} why={q.vi} rules={rules}
-      listen={view.say.length > 0 && view.say.map((w) => <Speak key={w} text={w} label={w} />)}
+      listen={say.length > 0 && say.map((w) => <Speak key={w} text={w} label={w} />)}
       solution={view.lines.map(([word, ipa, what]) => (
         <p key={word}><En text={`**${word}**`} />{ipa && <span className="ipa"> {show ? ipa : ''}</span>}{ipa ? ': ' : ' → '}{show ? what : <span className="blank">?</span>}</p>
       ))}

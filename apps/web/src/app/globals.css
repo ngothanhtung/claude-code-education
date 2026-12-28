@@ -5099,3 +5099,9 @@ kbd {
   .lecture-talk > div, .lecture-defs > div, .lecture-two { grid-template-columns: minmax(0, 1fr); gap: 2px; }
   .lecture-two { gap: 20px; }
 }
+.speak.is-on { background: var(--ink-tint); border-color: var(--ink); }
+.lecture-talk[lang='en'] dd { display: flex; gap: 10px; }
+.lecture-talk[lang='en'] dd .speak { flex: none; }
+/* chữ chạy theo giọng đọc: chỉ đổi màu và nền, không đổi cỡ chữ để dòng không xê dịch */
+.lecture-talk .sung { color: var(--ink); }
+.lecture-talk .sung.is-now { border-radius: 4px; background: var(--mark); box-shadow: 0 0 0 3px var(--mark); }

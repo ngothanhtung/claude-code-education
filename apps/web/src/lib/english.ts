@@ -158,5 +158,17 @@ export interface UnitLecture {
 
 export const readRows = (raw: string): string[][] => raw.trim().split('\n').map(split);
 
+/** Câu tách thành từng từ (theo khoảng trắng), mỗi từ gồm các mảnh thường và **đậm**; số từ khớp với mốc thời gian của câu */
+export function wordsOf(s: string): { text: string; bold: boolean }[][] {
+  const words: { text: string; bold: boolean }[][] = [[]];
+  s.split('**').forEach((part, i) => {
+    part.split(/\s+/).forEach((text, k) => {
+      if (k) words.push([]);
+      if (text) words[words.length - 1].push({ text, bold: i % 2 === 1 });
+    });
+  });
+  return words.filter((x) => x.length);
+}
+
 /** Câu để máy đọc: bỏ dấu in đậm, dấu ngoặc, phiên âm, và phần câu gốc trước mũi tên */
 export const spoken = (s: string) => s.replace(/^.*→ /, '').replace(/\*\*/g, '').replace(/\/[^/\s]+\//g, '').replace(/[()]/g, '').trim();
