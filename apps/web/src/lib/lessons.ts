@@ -49,7 +49,7 @@ export const SUBJECTS = [
   },
   {
     id: 'tieng-anh-9', slug: 'tieng-anh', grade: 'lop-9', title: 'Tiếng Anh',
-    note: 'Theo 12 Unit của SGK Tiếng Anh 9 Global Success, bộ Kết nối tri thức với cuộc sống. Mỗi Unit là một bài: phần Bài học giảng theo từng tiết của SGK, sau đó là bài tập từ vựng, phát âm và ngữ pháp. Hội thoại, bài đọc và bài tập do SimBook tự soạn.',
+    note: 'Theo 12 Unit của SGK Tiếng Anh 9 Global Success, bộ Kết nối tri thức với cuộc sống. Mỗi Unit là một bài: phần Bài học đi theo từng tiết, từng trang của SGK, có đáp án; phần Luyện tập thêm do SimBook soạn.',
     calculator: false, periodicTable: false,
     /** Môn chỉ có bài tập và bài giải, không có hình minh họa chạy được */
     simulation: false,
@@ -265,7 +265,7 @@ export const TOPICS = [
     title: 'Tiến hóa',
     intro: 'Theo dõi quần thể thay đổi qua các thế hệ và quay ngược thời gian về lúc sự sống bắt đầu.',
   },
-  // Tiếng Anh 9: mỗi Unit của SGK Global Success là một bài (bài học, từ vựng, phát âm, ngữ pháp), xếp theo học kì
+  // Tiếng Anh 9: mỗi Unit của SGK Global Success là một bài (bài học theo SGK, luyện tập thêm), xếp theo học kì
   {
     id: 'tieng-anh-ki-1',
     subject: 'tieng-anh-9',
@@ -1451,7 +1451,7 @@ export const LESSONS = [
     topic: 'tieng-anh-ki-1',
     sgk: 'Unit 1',
     nav: 'Unit 1',
-    title: 'Local community',
+    title: 'Local Community',
     summary:
       'Cộng đồng địa phương: người giúp đỡ cộng đồng, nghề thủ công và đặc sản quê em. Từ vựng: artisan, handicraft, craft village, pottery…',
     rule: { term: 'Phát âm và ngữ pháp', text: 'âm /æ/, /ɑː/ và /e/; từ để hỏi trước to V, cụm động từ' },
@@ -1461,9 +1461,9 @@ export const LESSONS = [
     topic: 'tieng-anh-ki-1',
     sgk: 'Unit 2',
     nav: 'Unit 2',
-    title: 'City life',
+    title: 'City Life',
     summary:
-      'Cuộc sống thành thị: giao thông, tiện ích và những vấn đề của thành phố. Từ vựng: bustling, congested, packed, liveable…',
+      'Cuộc sống thành thị: giao thông, tiện ích và những vấn đề của thành phố. Từ vựng: bustling, congested, downtown, liveable…',
     rule: { term: 'Phát âm và ngữ pháp', text: 'âm /aʊ/, /əʊ/ và /eə/; so sánh kép, cụm động từ' },
   },
   {
@@ -1471,7 +1471,7 @@ export const LESSONS = [
     topic: 'tieng-anh-ki-1',
     sgk: 'Unit 3',
     nav: 'Unit 3',
-    title: 'Healthy living for teens',
+    title: 'Healthy Living for Teens',
     summary:
       'Lối sống lành mạnh: sức khỏe thể chất, tinh thần và cách sắp xếp thời gian. Từ vựng: physical, mental, well-balanced, priority…',
     rule: { term: 'Phát âm và ngữ pháp', text: 'âm /h/ và /r/; động từ khuyết thiếu trong câu điều kiện loại 1' },
@@ -1481,9 +1481,9 @@ export const LESSONS = [
     topic: 'tieng-anh-ki-1',
     sgk: 'Unit 4',
     nav: 'Unit 4',
-    title: 'Remembering the past',
+    title: 'Remembering the Past',
     summary:
-      'Nhớ về quá khứ: di sản, phong tục và cuộc sống ngày xưa. Từ vựng: ancient, heritage, monument, castle…',
+      'Nhớ về quá khứ: di sản, phong tục và cuộc sống ngày xưa. Từ vựng: ancient, monument, castle, deep-rooted…',
     rule: { term: 'Phát âm và ngữ pháp', text: 'âm /m/ và /l/; quá khứ tiếp diễn, câu ước với wish' },
   },
   {
@@ -1491,7 +1491,7 @@ export const LESSONS = [
     topic: 'tieng-anh-ki-1',
     sgk: 'Unit 5',
     nav: 'Unit 5',
-    title: 'Our experiences',
+    title: 'Our Experiences',
     summary:
       'Những trải nghiệm: các chuyến đi, khóa học và cảm xúc khi trải nghiệm. Từ vựng: memorable, amazing, brilliant, exhilarating…',
     rule: { term: 'Phát âm và ngữ pháp', text: 'âm /j/ và /w/; thì hiện tại hoàn thành' },
@@ -1501,9 +1501,9 @@ export const LESSONS = [
     topic: 'tieng-anh-ki-1',
     sgk: 'Unit 6',
     nav: 'Unit 6',
-    title: 'Vietnamese lifestyle: Then and now',
+    title: 'Vietnamese Lifestyle: Then and Now',
     summary:
-      'Lối sống người Việt xưa và nay: thay đổi trong gia đình, cách học và cách sống. Từ vựng: extended family, nuclear family, generation gap, privacy…',
+      'Lối sống người Việt xưa và nay: thay đổi trong gia đình, cách học và cách sống. Từ vựng: extended, nuclear, generation, privacy…',
     rule: { term: 'Phát âm và ngữ pháp', text: 'cụm âm /fl/ và /fr/; động từ đi với to V và V-ing' },
   },
   {
@@ -1511,9 +1511,9 @@ export const LESSONS = [
     topic: 'tieng-anh-ki-2',
     sgk: 'Unit 7',
     nav: 'Unit 7',
-    title: 'Natural wonders of the world',
+    title: 'Natural Wonders of the World',
     summary:
-      'Kì quan thiên nhiên thế giới: cảnh đẹp thiên nhiên và việc giữ gìn chúng. Từ vựng: natural wonder, landscape, peak, majestic…',
+      'Kì quan thiên nhiên thế giới: cảnh đẹp thiên nhiên và việc giữ gìn chúng. Từ vựng: majestic, peak, paradise, biodiversity…',
     rule: { term: 'Phát âm và ngữ pháp', text: 'cụm âm /sl/ và /sn/; tường thuật câu hỏi Yes/No' },
   },
   {
@@ -1523,7 +1523,7 @@ export const LESSONS = [
     nav: 'Unit 8',
     title: 'Tourism',
     summary:
-      'Du lịch: các loại hình du lịch và việc chuẩn bị chuyến đi. Từ vựng: package holiday, self-guided tour, homestay, food tour…',
+      'Du lịch: các loại hình du lịch và việc chuẩn bị chuyến đi. Từ vựng: package holiday, self-guided, homestay, food tourism…',
     rule: { term: 'Phát âm và ngữ pháp', text: 'trọng âm của từ có đuôi -ic và -ious; đại từ quan hệ which, who, whose' },
   },
   {
@@ -1551,7 +1551,7 @@ export const LESSONS = [
     topic: 'tieng-anh-ki-2',
     sgk: 'Unit 11',
     nav: 'Unit 11',
-    title: 'Electronic devices',
+    title: 'Electronic Devices',
     summary:
       'Thiết bị điện tử: thiết bị, chất liệu và tính năng. Từ vựng: smartwatch, e-reader, 3D printer, robotic vacuum cleaner…',
     rule: { term: 'Phát âm và ngữ pháp', text: 'nhấn tất cả các từ trong câu; suggest, advise, recommend' },
@@ -1561,7 +1561,7 @@ export const LESSONS = [
     topic: 'tieng-anh-ki-2',
     sgk: 'Unit 12',
     nav: 'Unit 12',
-    title: 'Career choices',
+    title: 'Career Choices',
     summary:
       'Chọn nghề: nghề nghiệp, tính chất công việc và con đường học nghề. Từ vựng: surgeon, mechanic, tailor, cashier…',
     rule: { term: 'Phát âm và ngữ pháp', text: 'ngữ điệu của câu kể dùng để hỏi; mệnh đề trạng ngữ chỉ nhượng bộ, kết quả, nguyên nhân' },

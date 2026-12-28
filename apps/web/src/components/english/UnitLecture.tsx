@@ -1,30 +1,32 @@
 'use client';
 
-import type { ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 import { LessonMasthead } from '@/components/LessonLayout';
-import { readRows, spoken, type UnitLecture as Lecture, type Word } from '@/lib/english';
-import { readerOf, turn, type Voice } from '@/lib/speech';
+import { bookPeriods, readBook, readRows, spoken, type BookTask, type UnitBook, type UnitLecture as Lecture, type Word } from '@/lib/english';
+import { PERIOD_KEYS, practiceOf, readWork } from '@/lib/english-work';
+import { readerOf } from '@/lib/speech';
 import { getLesson, type LessonSlug } from '@/lib/lessons';
 import Dialogue from './Dialogue';
 import Speak from './Speak';
-import { En, WordTable } from './parts';
+import Work from './Work';
+import { En, Sentences, WordTable } from './parts';
 
-/** Các tiết của một Unit, đúng thứ tự trong SGK Global Success */
-const PERIODS = [
-  { id: 'getting-started', name: 'Getting Started', vi: 'Hội thoại mở đầu' },
-  { id: 'a-closer-look-1', name: 'A Closer Look 1', vi: 'Từ vựng và phát âm' },
-  { id: 'a-closer-look-2', name: 'A Closer Look 2', vi: 'Ngữ pháp' },
-  { id: 'communication', name: 'Communication', vi: 'Giao tiếp hằng ngày' },
-  { id: 'skills-1', name: 'Skills 1', vi: 'Đọc và nói' },
-  { id: 'skills-2', name: 'Skills 2', vi: 'Nghe và viết' },
-  { id: 'looking-back', name: 'Looking Back', vi: 'Ôn lại' },
+/** Các mục; id bắt đầu bằng "them-" để UnitLesson biết hash thuộc phần Luyện tập thêm */
+const SECTIONS = [
+  { id: 'them-hoi-thoai', name: 'Hội thoại' },
+  { id: 'them-tu-vung', name: 'Từ vựng và phát âm' },
+  { id: 'them-ngu-phap', name: 'Ngữ pháp' },
+  { id: 'them-giao-tiep', name: 'Giao tiếp' },
+  { id: 'them-doc', name: 'Đọc và nói' },
+  { id: 'them-viet', name: 'Nghe và viết' },
+  { id: 'them-tu-kiem-tra', name: 'Tự kiểm tra' },
 ] as const;
 
 function Period({ at, children }: { at: number; children: ReactNode }) {
-  const p = PERIODS[at];
+  const p = SECTIONS[at];
   return (
     <section id={p.id} className="lecture-part" aria-labelledby={`${p.id}-ten`}>
-      <h2 id={`${p.id}-ten`}><span lang="en">{p.name}</span> <small>{p.vi}</small></h2>
+      <h2 id={`${p.id}-ten`}>{p.name}</h2>
       {children}
     </section>
   );
@@ -34,50 +36,57 @@ const Lines = ({ raw }: { raw: string }) => (
   <ul>{raw.trim().split('\n').map((l) => <li key={l}><En text={l} /></li>)}</ul>
 );
 
-/** Câu tiếng Anh có nút nghe, nghĩa ở dòng dưới */
-const Sentences = ({ raw, voice = turn }: { raw: string; voice?: (i: number) => Voice }) => (
-  <ul className="lecture-says">
-    {readRows(raw).map(([en, vi], i) => (
-      <li key={en}>
-        <Speak text={spoken(en)} voice={voice(i)} />
-        <div>
-          <p lang="en"><En text={en} /></p>
-          <p className="vi">{vi}</p>
-        </div>
-      </li>
-    ))}
-  </ul>
-);
-
 const Note = ({ children }: { children: ReactNode }) => <p className="lecture-note"><b>Lưu ý:</b> {children}</p>;
 
-/** Phần Bài học của một Unit: giảng lần lượt theo các tiết của SGK, cuối bài nối sang phần luyện tập */
-export default function UnitLecture({ slug, tabs, lecture: L, words, practice }: {
+/** Câu hỏi của SimBook, chấm ngay trên trang */
+function Questions({ lines, task, title = 'Trả lời câu hỏi' }: { lines?: string[]; task?: BookTask; title?: string }) {
+  const [seen, setSeen] = useState(false);
+  if (!lines) return null;
+  return (
+    <div className="book-study">
+      <h4>{title}</h4>
+      <Work work={practiceOf(lines, task)} show={seen} />
+      <button type="button" className="btn btn-secondary" aria-pressed={seen} onClick={() => setSeen(!seen)}>{seen ? 'Ẩn đáp án' : 'Hiện đáp án'}</button>
+    </div>
+  );
+}
+
+/** Luyện tập thêm, phần Đọc và nghe: hội thoại, ví dụ, bài đọc, bài viết mẫu do SimBook soạn theo chủ đề của Unit */
+export default function UnitLecture({ slug, tabs, book, work, lecture: L, words, next }: {
   slug: LessonSlug;
   tabs: ReactNode;
+  /** đáp án cho các câu luyện cùng dạng với bài của sách */
+  book: UnitBook;
+  work: string;
   lecture: Lecture;
   words: Word[];
-  practice: { id: string; label: string; title: string }[];
+  /** liên kết sang các phần bài tập */
+  next: ReactNode;
 }) {
   const talk = readRows(L.start.talk);
   const reader = readerOf(slug);
+  const written = readWork(work);
+  /** các bài luyện cùng dạng với bài của sách, chia theo ngữ pháp hay từ vựng */
+  const drills = bookPeriods(book).flatMap((raw, i) => readBook(raw).flatMap((part) => part.tasks.map((task) => ({
+    key: `${PERIOD_KEYS[i]}.${task.no}`, task, grammar: PERIOD_KEYS[i] === 'look2' || part.name === 'Grammar',
+  })))).filter((d) => written[d.key]);
+  const drill = (grammar: boolean) => drills.filter((d) => d.grammar === grammar)
+    .map((d, i) => <Questions key={d.key} lines={written[d.key]} task={d.task} title={`Luyện tập ${i + 1}`} />);
   return (
     <>
       <LessonMasthead slug={slug} intro={getLesson(slug).summary}>{tabs}</LessonMasthead>
 
       <main className="lecture">
-        <nav className="lecture-nav" aria-label="Các tiết trong Unit">
+        <nav className="lecture-nav" aria-label="Các mục trong phần này">
           <ol>
-            {PERIODS.map((p) => (
-              <li key={p.id}><a href={`#${p.id}`}><span lang="en">{p.name}</span> <small>{p.vi}</small></a></li>
-            ))}
+            {SECTIONS.map((p) => <li key={p.id}><a href={`#${p.id}`}>{p.name}</a></li>)}
           </ol>
         </nav>
 
         <article className="lecture-paper">
           <section className="lecture-goals" aria-labelledby="muc-tieu">
             <h2 id="muc-tieu">Mục tiêu</h2>
-            <p>Học xong Unit này, em:</p>
+            <p>Phần này do SimBook soạn theo chủ đề và ngữ pháp của Unit, không có trong SGK. Học xong, em:</p>
             <Lines raw={L.goals} />
           </section>
 
@@ -92,6 +101,7 @@ export default function UnitLecture({ slug, tabs, lecture: L, words, practice }:
             </details>
             <h3>Để ý trong bài</h3>
             <Lines raw={L.start.notice} />
+            <Questions lines={written.talk} />
           </Period>
 
           <Period at={1}>
@@ -117,6 +127,7 @@ export default function UnitLecture({ slug, tabs, lecture: L, words, practice }:
               ))}
             </dl>
             <Note><En text={L.sounds.tip} /></Note>
+            {drill(false)}
           </Period>
 
           <Period at={2}>
@@ -125,17 +136,18 @@ export default function UnitLecture({ slug, tabs, lecture: L, words, practice }:
                 <h3>{g.name}</h3>
                 <p><En text={g.use} /></p>
                 <div className="lecture-form">{g.form.trim().split('\n').map((f) => <p key={f}>{f}</p>)}</div>
-                <Sentences raw={g.examples} />
+                <Sentences rows={readRows(g.examples)} />
                 <Note><En text={g.note} /></Note>
               </div>
             ))}
+            {drill(true)}
           </Period>
 
           <Period at={3}>
             <h3><span lang="en">{L.talk.title}</span>: {L.talk.vi.toLowerCase()}</h3>
             <div className="lecture-two">
-              <div><h4>Nói</h4><Sentences raw={L.talk.ask} voice={() => 'nu'} /></div>
-              <div><h4>Đáp lại</h4><Sentences raw={L.talk.reply} voice={() => 'nam'} /></div>
+              <div><h4>Nói</h4><Sentences rows={readRows(L.talk.ask)} voice={() => 'nu'} /></div>
+              <div><h4>Đáp lại</h4><Sentences rows={readRows(L.talk.reply)} voice={() => 'nam'} /></div>
             </div>
             <Note><En text={L.talk.note} /></Note>
           </Period>
@@ -145,6 +157,7 @@ export default function UnitLecture({ slug, tabs, lecture: L, words, practice }:
             <Speak text={L.read.text} voice={reader.read} label="Nghe bài đọc" />
             <p className="lecture-text" lang="en">{L.read.text}</p>
             <details><summary>Bản dịch</summary><p className="lecture-text">{L.read.vi}</p></details>
+            <Questions lines={written.read} />
             <h3>Cách đọc và gợi ý nói</h3>
             <p><En text={L.read.how} /></p>
           </Period>
@@ -161,19 +174,16 @@ export default function UnitLecture({ slug, tabs, lecture: L, words, practice }:
               <summary>Xem bài mẫu</summary>
               <div className="lecture-text" lang="en">{L.write.sample.split('\n').map((l) => <p key={l}>{l}</p>)}</div>
             </details>
+            <Questions lines={written.listen} />
           </Period>
 
           <Period at={6}>
-            <p>Đánh dấu những điều em đã làm được. Điều nào chưa chắc thì xem lại tiết đó.</p>
+            <p>Đánh dấu những điều em đã làm được. Điều nào chưa chắc thì xem lại mục đó.</p>
             <ul className="lecture-check">
               {L.goals.trim().split('\n').map((g) => <li key={g}><label><input type="checkbox" /><span><En text={g} /></span></label></li>)}
             </ul>
             <h3>Luyện tập</h3>
-            <div className="lecture-next">
-              {practice.map((p) => (
-                <a key={p.id} className="btn btn-secondary" href={`#${p.id}`} onClick={() => window.scrollTo(0, 0)}>{p.label}</a>
-              ))}
-            </div>
+            {next}
           </Period>
         </article>
       </main>

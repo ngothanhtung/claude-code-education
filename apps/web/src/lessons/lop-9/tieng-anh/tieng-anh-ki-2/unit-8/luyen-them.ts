@@ -1,6 +1,6 @@
 import type { UnitLecture } from '@/lib/english';
 
-/** Bài học theo trình tự SGK; hội thoại, ví dụ, bài đọc, bài viết do SimBook tự soạn (cách viết xem lib/english.ts) */
+/** Luyện tập thêm: hội thoại, ví dụ, bài đọc, bài viết do SimBook soạn theo chủ đề và ngữ pháp của Unit, không có trong SGK (cách viết xem lib/english.ts) */
 export const LECTURE: UnitLecture = {
   goals: `nói về các loại hình du lịch và việc chuẩn bị chuyến đi
 đặt đúng trọng âm của từ có đuôi **ic** và **ious**

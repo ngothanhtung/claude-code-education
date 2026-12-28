@@ -25,7 +25,7 @@ explorer | n | /ɪkˈsplɔːrə/ | nhà thám hiểm | The explorer found a new 
 admire | v | /ədˈmaɪə/ | ngắm nhìn, ngưỡng mộ | We stopped to admire the view.
 access | n, v | /ˈækses/ | lối vào, tiếp cận | There is no road access to the cave.
 possess | v | /pəˈzes/ | sở hữu, có | The island possesses rare plants.
-permit | n | /ˈpɜːmɪt/ | giấy phép | You need a permit to enter the park.
+permission | n | /pəˈmɪʃn/ | sự cho phép, giấy phép | You need permission to enter the park.
 urgent | adj | /ˈɜːdʒənt/ | khẩn cấp | The reef needs urgent protection.
 paradise | n | /ˈpærədaɪs/ | thiên đường | The beach is a paradise for swimmers.
 `);

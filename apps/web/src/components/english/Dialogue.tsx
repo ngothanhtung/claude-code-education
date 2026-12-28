@@ -2,17 +2,21 @@
 
 import { useState } from 'react';
 import { spoken, wordsOf } from '@/lib/english';
-import { audioFile, voiceOf } from '@/lib/speech';
+import { audioFile, castOf } from '@/lib/speech';
 import TIMING from '@/lib/speech-timing.json';
 import Speak, { type Progress } from './Speak';
 
 const starts = TIMING as Record<string, number[]>;
 
+/** Lời dài (bài đăng, lời kể): tên người nói đứng trên, đoạn văn ở dưới */
+const LONG = 200;
+
 /** Hội thoại có chữ chạy theo giọng đọc: từ đang đọc tô bút dạ, từ đã đọc đổi màu mực. `talk`: người nói, câu, nghĩa */
 export default function Dialogue({ talk }: { talk: string[][] }) {
   /** câu đang đọc và từ đang đọc trong câu (-1: chưa tới từ đầu, hoặc không có mốc) */
   const [now, setNow] = useState<{ line: number; word: number } | null>(null);
-  const lines = talk.map(([who, en]) => ({ text: spoken(en), voice: voiceOf(who) }));
+  const cast = castOf(talk);
+  const lines = talk.map(([, en], i) => ({ text: spoken(en), voice: cast[i] }));
 
   const follow = (p: Progress, from = 0) => {
     if (!p) return setNow(null);
@@ -25,7 +29,7 @@ export default function Dialogue({ talk }: { talk: string[][] }) {
   return (
     <>
       <Speak text={lines} label="Nghe cả bài" onProgress={follow} />
-      <dl className="lecture-talk" lang="en">
+      <dl className={`lecture-talk${talk.reduce((n, [, en]) => n + en.length, 0) > LONG * talk.length ? ' is-long' : ''}`} lang="en">
         {talk.map(([who, en], i) => {
           const at = now?.line === i ? now.word : null;
           return (

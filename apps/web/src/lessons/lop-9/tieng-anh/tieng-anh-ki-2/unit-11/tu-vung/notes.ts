@@ -23,7 +23,7 @@ wireless | adj | /ˈwaɪələs/ | không dây | I use wireless headphones.
 portable | adj | /ˈpɔːtəbl/ | dễ mang theo | This speaker is small and portable.
 stylish | adj | /ˈstaɪlɪʃ/ | hợp thời trang | The new phone looks stylish.
 virtual | adj | /ˈvɜːtʃuəl/ | ảo, qua mạng | We had a virtual meeting.
-aluminium | n | /ˌæləˈmɪniəm/ | nhôm | The laptop is made of aluminium.
+aluminium | n | /ˌæljəˈmɪniəm/ | nhôm | The laptop is made of aluminium.
 copper | n | /ˈkɒpə/ | đồng | Electric wires are made of copper.
 steel | n | /stiːl/ | thép | The tool is made of steel.
 leather | n | /ˈleðə/ | da | He bought a leather case.

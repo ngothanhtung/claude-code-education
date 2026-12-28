@@ -25,12 +25,12 @@ Người đi khám phá là **explorer**. || A famous *explorer<____* ^discovere
   {
     dang: 'Điền từ',
     de: `Chọn từ thích hợp điền vào chỗ trống.
-**You cannot enter the reserve without a ____ from the park office.**`,
-    buoc: `You cannot enter the reserve without a ____ from the park office.
-Phải có thứ này do văn phòng cấp mới được vào. || You ^cannot^ ^enter^ the reserve ^without^ a ____ from the park ^office^.
-Giấy phép là **permit**. || You ^cannot^ ^enter^ the reserve ^without^ a *permit<____* from the park ^office^.`,
-    dap: 'permit | peak | landscape | paradise',
-    vi: '**permit** là giấy phép. Các từ kia là đỉnh núi, phong cảnh, thiên đường.',
+**You cannot enter the reserve without ____ from the park office.**`,
+    buoc: `You cannot enter the reserve without ____ from the park office.
+Phải được văn phòng đồng ý mới được vào. || You ^cannot^ ^enter^ the reserve ^without^ ____ from the park ^office^.
+Sự cho phép là **permission**. || You ^cannot^ ^enter^ the reserve ^without^ *permission<____* from the park ^office^.`,
+    dap: 'permission | peak | landscape | paradise',
+    vi: '**permission** là sự cho phép. Các từ kia là đỉnh núi, phong cảnh, thiên đường.',
   },
   {
     dang: 'Điền từ',
@@ -50,6 +50,6 @@ Bền vững là **sustainable**. || *Sustainable<____* tourism ^protects^ ^natu
 Leo lên và of the mountain: một phần của ngọn núi. || It took us two days to ^climb^ to the ____ of the ^mountain^.
 Đỉnh núi là **peak**. || It took us two days to ^climb^ to the *peak<____* of the ^mountain^.`,
     dap: 'peak | seabed | access | permit',
-    vi: '**peak** là đỉnh núi. **seabed** là đáy biển, **access** là lối vào, **permit** là giấy phép.',
+    vi: '**peak** là đỉnh núi. **seabed** là đáy biển, **access** là lối vào, **permission** là sự cho phép.',
   },
 ];

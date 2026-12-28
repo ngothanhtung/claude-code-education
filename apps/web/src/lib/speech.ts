@@ -2,12 +2,34 @@
  * Giọng đọc phần Tiếng Anh: tệp MP3 tạo sẵn bằng Amazon Polly (scripts/english-audio.ts, `pnpm audio:make`),
  * đặt ở public/audio/en. Tên tệp suy ra từ giọng và nội dung, nên sửa câu nào thì phải tạo lại câu đó.
  */
-export type Voice = 'nu' | 'nam';
+/** Hai giọng nữ, hai giọng nam; `nu2`, `nam2` chỉ dùng khi một hội thoại có nhiều người cùng giới (xem `castOf`) */
+export type Voice = 'nu' | 'nam' | 'nu2' | 'nam2';
 export interface Line { text: string; voice: Voice }
 
-/** Nhân vật nam trong các hội thoại; các nhân vật còn lại dùng giọng nữ (mỗi hội thoại có một nam, một nữ) */
-const MEN = ['Nam', 'Phong', 'An', 'Bình', 'Khang', 'Quân', 'Đức', 'Huy', 'Sơn', 'Tú', 'Dũng', 'Kiên'];
-export const voiceOf = (who: string): Voice => (MEN.includes(who) ? 'nam' : 'nu');
+/** Người nói là nam trong các hội thoại, theo tên đứng đầu; những người còn lại dùng giọng nữ */
+const MEN = [
+  'Nam', 'Phong', 'An', 'Bình', 'Khang', 'Quân', 'Đức', 'Huy', 'Sơn', 'Tú', 'Dũng', 'Kiên',
+  // SGK
+  'Mr', 'Tom', 'Nick', 'Ben', 'Mike', 'Mark', 'Jack', 'Minh', 'Duong', 'Hoang', 'Binh', 'Thanh', 'Haruto', 'Sanjay', 'Asim',
+  'Dad', 'Son', 'Brother', 'Grandpa', 'Customer', 'Employee', 'Guard', 'Guide', 'President', 'Stranger', 'Student', 'Local',
+];
+const isMan = (who: string) => MEN.includes(who.split(/[ ’,]/)[0]);
+
+/**
+ * Giọng của từng lượt lời trong một hội thoại ([người nói, câu]): hai người cùng giới có hai giọng khác nhau.
+ * Từ người thứ ba cùng giới thì dùng lại giọng nào ít đứng cạnh người đó nhất.
+ */
+export function castOf(talk: string[][]): Voice[] {
+  const cast = new Map<string, Voice>();
+  for (const [who] of talk) {
+    if (cast.has(who)) continue;
+    const pair: Voice[] = isMan(who) ? ['nam', 'nam2'] : ['nu', 'nu2'];
+    const used = [...cast.values()];
+    const near = (v: Voice) => talk.filter(([a], i) => i > 0 && [[a, talk[i - 1][0]], [talk[i - 1][0], a]].some(([x, y]) => x === who && y !== who && cast.get(y) === v)).length;
+    cast.set(who, pair.find((v) => !used.includes(v)) ?? (near(pair[1]) < near(pair[0]) ? pair[1] : pair[0]));
+  }
+  return talk.map(([who]) => cast.get(who)!);
+}
 
 /** Các câu ví dụ đọc luân phiên nữ, nam */
 export const turn = (i: number): Voice => (i % 2 ? 'nam' : 'nu');

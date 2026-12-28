@@ -1,7 +1,11 @@
 'use client';
 
 import UnitLesson from '@/components/english/UnitLesson';
-import { LECTURE } from './bai-hoc';
+import { BOOK } from './bai-hoc';
+import { WORK } from './bai-lam';
+import { GLOSSARY } from './bang-tu';
+import { LECTURE } from './luyen-them';
+import { TEXT } from './sach';
 import { EXERCISES as WORD_EXERCISES } from './tu-vung/exercises';
 import * as words from './tu-vung/notes';
 import { EXERCISES as SOUND_EXERCISES } from './phat-am/exercises';
@@ -13,6 +17,10 @@ export default function Unit7Lesson() {
   return (
     <UnitLesson
       slug="unit-7"
+      book={BOOK}
+      text={TEXT}
+      work={WORK}
+      glossary={GLOSSARY}
       lecture={LECTURE}
       vocabulary={{ title: words.TITLE, exercises: WORD_EXERCISES, rules: words.RULES, words: words.WORDS }}
       pronunciation={{ title: sounds.TITLE, exercises: SOUND_EXERCISES, rules: sounds.RULES }}

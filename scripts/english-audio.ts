@@ -11,6 +11,7 @@ import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { promisify } from 'node:util';
 import { features, warp } from './align.ts';
+import type { BookText } from '../apps/web/src/lib/english-work.ts';
 import type { Line } from '../apps/web/src/lib/speech.ts';
 
 const web = join(import.meta.dirname, '../apps/web');
@@ -19,19 +20,23 @@ const out = join(web, 'public/audio/en');
 /** mốc bắt đầu (ms) của từng từ trong mỗi câu hội thoại */
 const timingFile = join(src, 'lib/speech-timing.json');
 registerHooks({
-  resolve: (id, ctx, next) => next(id.startsWith('@/') ? pathToFileURL(join(src, `${id.slice(2)}.ts`)).href : id, ctx),
+  resolve: (id, ctx, next) => next(id.startsWith('@/') ? pathToFileURL(join(src, `${id.slice(2)}.ts`)).href : /^\.\/[\w-]+$/.test(id) ? `${id}.ts` : id, ctx),
 });
-const { audioFile, readerOf, turn, voiceOf } = await import(join(src, 'lib/speech.ts'));
+const { audioFile, castOf, readerOf, turn } = await import(join(src, 'lib/speech.ts'));
 const en = await import(join(src, 'lib/english.ts'));
+const book = await import(join(src, 'lib/english-work.ts'));
 
-const VOICE = { nu: 'Amy', nam: 'Brian' } as const;
+const VOICE: Record<Line['voice'], string> = { nu: 'Amy', nam: 'Brian', nu2: 'Sadie', nam2: 'Arthur' };
+/** Giọng Neural để lấy mốc từng từ: Sadie chỉ có Generative nên mượn Emma */
+const MARKS: Record<Line['voice'], string> = { ...VOICE, nu2: 'Emma' };
 /** Từ mà máy đọc khác phiên âm trong bảng từ (vd. estimate động từ hay danh từ): ép theo IPA */
 const IPA: Record<string, string> = {
   estimate: 'ˈestɪmeɪt',
   economic: 'ˌiːkəˈnɒmɪk',
   communal: 'kəˈmjuːnl',
-  aluminium: 'ˌæləˈmɪniəm',
+  aluminium: 'ˌæljəˈmɪniəm',
   use: 'juːz',
+  permit: 'pəˈmɪt',
 };
 
 const lines = new Map<string, Line>();
@@ -47,11 +52,34 @@ function add(text: string, voice: Line['voice'] = 'nu') {
 for (let n = 1; n <= 12; n++) {
   const slug = `unit-${n}`;
   const dir = join(src, 'lessons/lop-9/tieng-anh', `tieng-anh-ki-${n <= 6 ? 1 : 2}`, slug);
-  const { LECTURE: L } = await import(join(dir, 'bai-hoc.ts'));
+  // Bài học theo SGK: hội thoại, bài đọc, bài nghe, câu đọc theo; bảng từ, câu mẫu
+  const { TEXT } = await import(join(dir, 'sach.ts'));
+  for (const [key, t] of Object.entries(book.readText(TEXT)) as [string, BookText][]) {
+    const talk: Line[] = book.talkLines(t);
+    talk.forEach((line, i) => {
+      if (en.wordsOf(t.talk[i][1]).length !== line.text.split(/\s+/).length) throw new Error(`${slug} ${key}: số từ hiện và đọc khác nhau: ${line.text}`);
+      sung.add(audioFile(line));
+    });
+    for (const l of [...talk, ...book.readLines(t), ...book.scriptLines(t), ...book.sayLines(t)]) add(l.text, l.voice);
+  }
+  const { BOOK } = await import(join(dir, 'bai-hoc.ts'));
+  const { GLOSSARY } = await import(join(dir, 'bang-tu.ts'));
+  for (const w of en.readWords(GLOSSARY)) add(en.glossarySpoken(w.word));
+  for (const part of en.bookPeriods(BOOK).flatMap(en.readBook)) {
+    for (const t of part.tasks) {
+      t.says.forEach((s: { en: string }, i: number) => add(en.spoken(s.en), turn(i)));
+      t.words.forEach((w: string, i: number) => add(en.spoken(w), /[.!?]$/.test(w) ? turn(i) : 'nu'));
+    }
+  }
+
+  // Luyện tập thêm
+  const { LECTURE: L } = await import(join(dir, 'luyen-them.ts'));
   const says = (raw: string, voice: (i: number) => Line['voice']) => en.readRows(raw).forEach(([s]: string[], i: number) => add(en.spoken(s), voice(i)));
 
-  for (const [who, s] of en.readRows(L.start.talk)) {
-    const line = { text: en.spoken(s), voice: voiceOf(who) };
+  const talk: string[][] = en.readRows(L.start.talk);
+  const cast = castOf(talk);
+  for (const [i, [, s]] of talk.entries()) {
+    const line: Line = { text: en.spoken(s), voice: cast[i] };
     if (en.wordsOf(s).length !== line.text.split(/\s+/).length) throw new Error(`Số từ hiện và đọc khác nhau: ${s}`);
     add(line.text, line.voice);
     sung.add(audioFile(line));
@@ -73,7 +101,7 @@ for (let n = 1; n <= 12; n++) {
 const chars = (sentence: boolean) => [...lines.values()].filter((l) => isSentence(l.text) === sentence).reduce((s, l) => s + l.text.length, 0);
 /** Câu dùng Generative (ngữ điệu tự nhiên); từ đơn dùng Neural (đọc ổn định, nhận được IPA) */
 function isSentence(text: string) {
-  return /[.!?”"]$/.test(text) || text.includes('\n');
+  return /[.!?…”"]$/.test(text) || text.includes('\n');
 }
 
 mkdirSync(out, { recursive: true });
@@ -103,7 +131,7 @@ if (process.argv.includes('--check')) {
       try {
         await run('aws', [
           'polly', 'synthesize-speech', '--language-code', 'en-GB', '--output-format', 'mp3',
-          '--voice-id', VOICE[voice], '--engine', isSentence(text) ? 'generative' : 'neural',
+          '--voice-id', VOICE[voice], '--engine', isSentence(text) || voice === 'nu2' ? 'generative' : 'neural',
           ...(ipa ? ['--text-type', 'ssml', '--text', `<speak><phoneme alphabet="ipa" ph="${ipa}">${esc(text)}</phoneme></speak>`] : ['--text', text]),
           tmp,
         ], { env });
@@ -121,14 +149,14 @@ if (process.argv.includes('--check')) {
     process.exit(1);
   }
 
-  // Polly không trả mốc từng từ cho Generative: đọc lại câu bằng Neural cùng giọng (có mốc) rồi khớp thời gian hai bản
+  // Polly không trả mốc từng từ cho Generative: đọc lại câu bằng Neural (có mốc) rồi khớp thời gian hai bản
   const tmpDir = mkdtempSync(join(tmpdir(), 'polly-'));
   const time = async () => {
     for (let f = untimed.pop(); f; f = untimed.pop()) {
       const { text, voice } = lines.get(f)!;
       const base = join(tmpDir, f);
       const polly = (file: string, ...more: string[]) =>
-        run('aws', ['polly', 'synthesize-speech', '--language-code', 'en-GB', '--voice-id', VOICE[voice], '--engine', 'neural', '--text', text, ...more, file], { env });
+        run('aws', ['polly', 'synthesize-speech', '--language-code', 'en-GB', '--voice-id', MARKS[voice], '--engine', 'neural', '--text', text, ...more, file], { env });
       await polly(base, '--output-format', 'mp3');
       await polly(`${base}.json`, '--speech-mark-types', 'word', '--output-format', 'json');
       const marks: { time: number; start: number }[] = readFileSync(`${base}.json`, 'utf8').trim().split('\n').map((l) => JSON.parse(l));
@@ -136,7 +164,8 @@ if (process.argv.includes('--check')) {
       const at = [...text.matchAll(/\S+/g)].map((m) => {
         const from = Buffer.byteLength(text.slice(0, m.index));
         const to = from + Buffer.byteLength(m[0]);
-        const mark = marks.find((k) => k.start >= from && k.start < to);
+        // dấu ba chấm hay gạch ngang đứng riêng không có mốc: sáng cùng lúc với từ sau (hoặc từ cuối)
+        const mark = marks.find((k) => k.start >= from && k.start < to) ?? (/[\p{L}\p{N}]/u.test(m[0]) ? undefined : (marks.find((k) => k.start >= from) ?? marks.at(-1)));
         if (!mark) throw new Error(`Không có mốc cho "${m[0]}" trong: ${text}`);
         return mark.time;
       });

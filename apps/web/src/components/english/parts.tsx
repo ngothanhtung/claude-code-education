@@ -2,7 +2,8 @@
 
 import { Fragment } from 'react';
 import { CheckIcon, XIcon } from 'lucide-react';
-import type { Option, Word } from '@/lib/english';
+import { glossarySpoken, spoken, type Option, type Word } from '@/lib/english';
+import { turn, type Voice } from '@/lib/speech';
 import Speak from './Speak';
 
 /** Phiên âm /ɑː/ không bị ngắt dòng ở dấu gạch chéo */
@@ -17,6 +18,32 @@ export function En({ text, hide = false }: { text: string; hide?: boolean }) {
     return i % 2 ? <b key={i} lang="en" className="en">{body}</b> : <Fragment key={i}>{body}</Fragment>;
   });
 }
+
+/** Các tiết của một Unit, đúng thứ tự trong SGK Global Success */
+export const PERIODS = [
+  { id: 'getting-started', name: 'Getting Started', vi: 'Hội thoại mở đầu' },
+  { id: 'a-closer-look-1', name: 'A Closer Look 1', vi: 'Từ vựng và phát âm' },
+  { id: 'a-closer-look-2', name: 'A Closer Look 2', vi: 'Ngữ pháp' },
+  { id: 'communication', name: 'Communication', vi: 'Giao tiếp' },
+  { id: 'skills-1', name: 'Skills 1', vi: 'Đọc và nói' },
+  { id: 'skills-2', name: 'Skills 2', vi: 'Nghe và viết' },
+  { id: 'looking-back', name: 'Looking Back', vi: 'Ôn lại' },
+] as const;
+
+/** Câu tiếng Anh có nút nghe, nghĩa ở dòng dưới; mỗi dòng [câu, nghĩa] */
+export const Sentences = ({ rows, voice = turn }: { rows: string[][]; voice?: (i: number) => Voice }) => (
+  <ul className="lecture-says">
+    {rows.map(([en, vi], i) => (
+      <li key={en}>
+        <Speak text={spoken(en)} voice={voice(i)} />
+        <div>
+          <p lang="en"><En text={en} /></p>
+          <p className="vi">{vi}</p>
+        </div>
+      </li>
+    ))}
+  </ul>
+);
 
 /** Các lựa chọn của bài: bấm là chấm ngay; đáp án đúng chỉ hiện khi chọn đúng hoặc khi mở đáp án */
 export function AnswerBox({ options, picked, show, why, onPick }: {
@@ -56,23 +83,24 @@ export function AnswerBox({ options, picked, show, why, onPick }: {
 /** Bảng từ vựng của Unit, từ đang dùng trong bài được tô nổi khi đã hiện đáp án */
 export function WordTable({ words, title, used = '', heading: Heading = 'h2' }: { words: Word[]; title: string; used?: string; heading?: 'h2' | 'h3' }) {
   const text = used.toLowerCase();
+  const examples = words.some((w) => w.ex);
   return (
     <section className="codon-table word-table" aria-labelledby="bang-tu">
       <Heading id="bang-tu">{title}</Heading>
       <div className="codon-scroll">
         <table>
           <thead>
-            <tr><th scope="col">Từ</th><th scope="col">Phiên âm</th><th scope="col">Nghĩa</th><th scope="col">Ví dụ</th></tr>
+            <tr><th scope="col">Từ</th><th scope="col">Phiên âm</th><th scope="col">Nghĩa</th>{examples && <th scope="col">Ví dụ</th>}</tr>
           </thead>
           <tbody>
             {words.map((w) => (
               <tr key={w.word} className={text.includes(w.word.toLowerCase()) ? 'on' : undefined}>
                 <th scope="row">
-                  <span className="word-cell"><Speak text={w.word} /><span lang="en">{w.word}</span> <em>({w.pos})</em></span>
+                  <span className="word-cell"><Speak text={glossarySpoken(w.word)} /><span lang="en">{w.word}</span> {w.pos && <em>({w.pos})</em>}</span>
                 </th>
                 <td className="ipa">{w.ipa}</td>
                 <td>{w.mean}</td>
-                <td lang="en">{w.ex}</td>
+                {examples && <td lang="en">{w.ex}</td>}
               </tr>
             ))}
           </tbody>

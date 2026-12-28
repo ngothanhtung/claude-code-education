@@ -33,8 +33,8 @@ export type SoundExercise = {
   vi: string;
 };
 
-/** Một từ trong bảng từ vựng: từ, từ loại, phiên âm (Anh-Anh), nghĩa, ví dụ */
-export interface Word { word: string; pos: string; ipa: string; mean: string; ex: string }
+/** Một từ trong bảng từ vựng: từ, từ loại, phiên âm (Anh-Anh), nghĩa, ví dụ (bảng từ của SGK không có ví dụ) */
+export interface Word { word: string; pos: string; ipa: string; mean: string; ex?: string }
 
 const split = (s: string) => s.split('|').map((x) => x.trim());
 
@@ -124,7 +124,101 @@ export const readTunes = (e: SoundExercise) =>
   split(e.tu).map((x) => ({ text: x.replace(/ (len|xuong)$/, ''), up: x.endsWith(' len') }));
 
 // ------------------------------------------------------------
-// Bài học: giảng theo trình tự các tiết của SGK (components/english/UnitLecture)
+// Bài học: bám đúng SGK (unit-N/bai-hoc.ts, components/english/UnitBook)
+// ------------------------------------------------------------
+/**
+ * Ghi mục, số bài, số trang, yêu cầu và quy tắc bằng tiếng Việt, đáp án (đối chiếu sách giáo viên) kèm giải thích.
+ * Nguyên văn tiếng Anh của sách (đề, hội thoại, bài đọc, lời bài nghe) ở unit-N/sach.ts, xem lib/english-work.ts.
+ * Mỗi tiết là một chuỗi, mỗi dòng:
+ *   `## tên mục`                 mục của sách (Vocabulary, Pronunciation, tên điểm ngữ pháp…)
+ *   `# số | trang | yêu cầu`     một bài của sách; các dòng sau thuộc bài đó
+ *   `> lời dẫn`                  tóm tắt, quy tắc, gợi ý (đứng sau dòng đáp án thì chỉ hiện cùng đáp án)
+ *   `= cấu trúc`                 mẫu câu
+ *   `* ý`                        gạch đầu dòng
+ *   `+ câu | nghĩa`              câu mẫu có nút nghe
+ *   `~ từ; từ`                   các từ (câu ngắn) để nghe và đọc theo
+ *   `nhãn | đáp án | giải thích` đáp án
+ */
+export interface UnitBook {
+  /** trang mở đầu Unit trong SGK */
+  page: number;
+  title: string;
+  /** khung THIS UNIT INCLUDES: `mục | nội dung; nội dung` */
+  includes: string;
+  start: string;
+  look1: string;
+  look2: string;
+  talk: string;
+  skills1: string;
+  skills2: string;
+  back: string;
+  /** `tên dự án | trang | cách làm` */
+  project: string;
+  /** bảng Now I can: `câu của sách | nghĩa` */
+  can: string;
+}
+
+export interface BookTask {
+  /** trống: phần dẫn trước bài đầu tiên của mục */
+  no: string;
+  page: number;
+  ask: string;
+  notes: string[];
+  forms: string[];
+  bullets: string[];
+  says: { en: string; vi: string }[];
+  words: string[];
+  answers: { label: string; text: string; why: string }[];
+  /** lời dẫn viết sau đáp án */
+  after: string[];
+}
+
+export interface BookPart { name: string; tasks: BookTask[] }
+
+/** Đọc một tiết của UnitBook */
+export function readBook(raw: string): BookPart[] {
+  const parts: BookPart[] = [];
+  let task: BookTask | null = null;
+  const open = (no = '', page = 0, ask = '') => {
+    if (!parts.length) parts.push({ name: '', tasks: [] });
+    task = { no, page, ask, notes: [], forms: [], bullets: [], says: [], words: [], answers: [], after: [] };
+    parts[parts.length - 1].tasks.push(task);
+    return task;
+  };
+  for (const line of raw.trim().split('\n')) {
+    const [, mark, body] = /^(##|[#>=+~]|\*(?!\*))? ?(.*)$/.exec(line)!;
+    if (mark === '##') {
+      parts.push({ name: body, tasks: [] });
+      task = null;
+    } else if (mark === '#') {
+      const [no, page, ask] = split(body);
+      open(no, Number(page), ask);
+    } else {
+      const t: BookTask = task ?? open();
+      if (mark === '>') (t.answers.length ? t.after : t.notes).push(body);
+      else if (mark === '=') t.forms.push(body);
+      else if (mark === '*') t.bullets.push(body);
+      else if (mark === '~') t.words.push(...body.split(';').map((w) => w.trim()));
+      else if (mark === '+') {
+        const [en, vi] = split(body);
+        t.says.push({ en, vi });
+      } else {
+        const [label, text, why = ''] = split(line);
+        t.answers.push({ label, text, why });
+      }
+    }
+  }
+  return parts;
+}
+
+/** Các tiết của một UnitBook, theo thứ tự trong sách */
+export const bookPeriods = (b: UnitBook) => [b.start, b.look1, b.look2, b.talk, b.skills1, b.skills2, b.back];
+
+/** Từ trong bảng Glossary để máy đọc: bỏ phần viết đầy đủ trong ngoặc của từ viết tắt */
+export const glossarySpoken = (w: string) => spoken(w.replace(/ \(application\)/, ''));
+
+// ------------------------------------------------------------
+// Luyện tập thêm: hội thoại, bài đọc, bài viết do SimBook soạn (unit-N/luyen-them.ts, components/english/UnitLecture)
 // ------------------------------------------------------------
 /** Một điểm ngữ pháp: khi nào dùng, cấu trúc (mỗi dòng một mẫu), ví dụ, lưu ý */
 export interface GrammarPoint {
@@ -170,5 +264,5 @@ export function wordsOf(s: string): { text: string; bold: boolean }[][] {
   return words.filter((x) => x.length);
 }
 
-/** Câu để máy đọc: bỏ dấu in đậm, dấu ngoặc, phiên âm, và phần câu gốc trước mũi tên */
-export const spoken = (s: string) => s.replace(/^.*→ /, '').replace(/\*\*/g, '').replace(/\/[^/\s]+\//g, '').replace(/[()]/g, '').trim();
+/** Câu để máy đọc: bỏ dấu in đậm, dấu gạch chân, dấu ngoặc, phiên âm, và phần câu gốc trước mũi tên */
+export const spoken = (s: string) => s.replace(/^.*→ /, '').replace(/\*\*/g, '').replace(/\/[^/\s]+\//g, '').replace(/[()[\]]/g, '').trim();
