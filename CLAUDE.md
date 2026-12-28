@@ -28,7 +28,19 @@ pnpm db:seed           # load catalog.json (idempotent)
 pnpm catalog:export    # regenerate catalog.json from the web registry; catalog:check verifies it
 ```
 
-Turbo builds `@simbook/types` first (`dependsOn: ^build`).
+First run: `cp apps/api/.env.example apps/api/.env`, then `infra:up`, `db:migrate`, `db:seed`.
+
+Single test (Vitest; sim packages and API only):
+
+```bash
+pnpm --filter @simbook/sim-physics exec vitest run src/circuit.spec.ts -t "<test name>"
+pnpm --filter @simbook/api test:unit                      # no Postgres needed
+pnpm --filter @simbook/api exec vitest run --config vitest.e2e.config.ts test/labs.e2e-spec.ts   # needs Postgres
+```
+
+There is no linter, and `apps/web` has no automated tests: check web changes with `pnpm typecheck`, `pnpm build` and by opening the page (projector width and 390px).
+
+Turbo builds the `packages/*` dependencies first (`dependsOn: ^build`): packages are consumed from `dist`, so after editing one, rebuild it or run `pnpm dev` before running an app or a dependent package on its own.
 
 **Vercel** (web only, no API; the user deploys by hand): Root Directory `apps/web`, Build Command `cd ../.. && pnpm turbo run build --filter=@simbook/web`, env `NEXT_PUBLIC_NO_API=1` (baked in at build time; API calls must be skipped when it is `1`). Vercel builds on Linux: import paths are case-sensitive.
 
@@ -38,7 +50,7 @@ Turbo builds `@simbook/types` first (`dependsOn: ^build`).
 - Layout: one folder per domain (`catalog/`: entities, service, controller, module), `database/` (`entities.ts` and `migrations/index.ts` are central registries), `bootstrap.ts` = HTTP setup shared by `main.ts` and e2e tests.
 - No accounts. `labs/`: `GET`/`PUT /labs/:experiment/progress` (table `lab_progress`, DTOs in `packages/types/src/lab.ts`), learner = anonymous uuid in the httpOnly cookie `simbook_learner`; never return that id in a response. Catalog endpoints are read-only: `GET /api/v1/health`, `/grades`, `/grades/:no/subjects/:slug`, `/lessons/:slug` (with exercises). Response types live in `packages/types/src/catalog.ts`; don't duplicate DTO shapes. No CORS: the web rewrites `/api/v1/*` to `API_INTERNAL_URL` (default `http://localhost:4000`, baked in at build time).
 - **The web registry is the single source** (`apps/web/src/lib/lessons.ts` + each `exercises.ts`): after changing lessons or exercises run `pnpm catalog:export`, then `pnpm db:seed`. Never edit `apps/api/src/database/seeds/catalog.json` by hand; the seed deletes rows missing from it. The web calls the API only for lab progress and must keep working when the API is down.
-- Schema changes only through migrations: edit the entity, from `apps/api` run `pnpm migration:generate src/database/migrations/<Name>`, add the class to `migrations/index.ts`. An e2e test fails if entities and migrations differ.
+- Schema changes only through migrations: edit the entity, from `apps/api`, with the dev DB fully migrated, run `pnpm migration:generate src/database/migrations/<Name>`, add the class to `migrations/index.ts`. An e2e test fails if entities and migrations differ.
 
 ## Simulation framework (`packages/sim-*`)
 
@@ -228,6 +240,8 @@ src/
 - **File names:** React component files (and `Lesson.tsx`) are PascalCase — `Controls.tsx`, `Notebook.tsx`, `Catalog.tsx`, `LessonLayout.tsx`; hooks are camelCase `useX.ts`; every other module (helpers, data, sketches, exercises) is lowercase/kebab-case — `format.ts`, `sketch.ts`, `exercises.ts`, `units.ts`; folders are lowercase kebab-case (Next.js route groups `(lop-9)` included). The macOS file system ignores case: rename with `git mv -f` (or via a temp name) and check imports with `pnpm typecheck`.
 
 - **Bài tập (Vật lý 9, every lesson):** one theory per lesson (động năng, thế năng, cơ năng, công, công suất… are separate lessons) and exactly 5 preset exercises in `exercises.ts` next to the lesson (`EXERCISES: Params[]`, `Params` exported from Lesson.tsx) (mix the "Dạng đề" variants, include unit conversions, keep values inside slider ranges, avoid identical answers). Use `const ex = useExercises(EXERCISES, fix?)`, `q = ex.params`, `useSimulation({ …, resetOn: ex.params })`, change numbers with `ex.edit(patch)` (no local `update` helper, no manual `sim.reset()`), and pass `exercises={ex}` to LessonLayout, which renders the Bài 1…5 picker in the sidebar and the tag next to "Đề bài" ("Bài tập N" or "Số liệu tự đặt").
+
+- **Theory pages:** a lesson has theory when its slug is in `lib/lesson-theory.ts` (definition, formulas, example). Then `<slug>/page.tsx` renders `LessonTheoryPage` and the simulation moves to `<slug>/mo-phong/page.tsx`; without theory, `<slug>/page.tsx` is the simulation. Add the entry and both pages together.
 
 - **Folder layout (grade → subject → topic):** lesson code lives in `src/lessons/<grade id>/<subject slug>/<topic id>/<slug>/` (e.g. `src/lessons/lop-9/vat-ly/quang-hoc/thau-kinh/`), pages in `src/app/lop/<no>/<subject slug>/(<topic id>)/<slug>/page.tsx` (URL `/lop/<no>/<subject slug>/<slug>`). Folder names must match the ids in `lessons.ts`; if a lesson moves topic, move both folders.
 - **Toán 9 (Bài 1–32):** shared helpers `lib/alg.ts` (fractions `q`/`qTex`, polynomials `lin`/`quad`/`sum`, `surd`, `roots`; `uni()` turns simple TeX into canvas text), `lib/draw/math9.ts` (coordinate plane, `graph`, `legend`, circles, angles, number axis, table, `halo` = text with a white outline when it lies on lines), `lib/draw/quadratic.ts`, `lib/stats9.ts` (fixed-seed shuffle), thumbnails in `thumbs-toan-9.tsx`. `ParamField` (Controls) binds a slider to `ex.params[k]`. `Answer lead="Vậy …"` replaces "Đáp số:" with a concluding sentence; `Summary split` puts each given on its own line.
