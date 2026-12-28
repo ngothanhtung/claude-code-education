@@ -49,7 +49,7 @@ const lop9 = (hk1: ExamData[], hk2: ExamData[]): Record<string, ExamData> => {
   return Object.fromEntries([hk1, hk2].flatMap((list, t) => list.map((d, i) => [termSlug(t + 1, i + 1), full(d)])));
 };
 
-const DATA: Record<SubjectId, Record<string, ExamData>> = {
+const DATA: Partial<Record<SubjectId, Record<string, ExamData>>> = {
   'toan-5': Object.fromEntries(
     Object.entries(toan5 as unknown as Record<string, RawExam>).map(([slug, d]) => [slug, {
       cau: d.cau.map((c, i) => complete<Question>(c, DAP_AN[slug].cau[i])),
@@ -63,4 +63,4 @@ const DATA: Record<SubjectId, Record<string, ExamData>> = {
   'sinh-hoc-9': lop9([sinhHoc9hk1, ...sinhHoc9Them1], [sinhHoc9hk2, ...sinhHoc9Them2]),
 };
 
-export const examData = (e: Exam): ExamData => DATA[e.subject][e.slug];
+export const examData = (e: Exam): ExamData => DATA[e.subject]![e.slug];

@@ -82,7 +82,7 @@
 }
 
 /*
- * Preflight thu gọn, CHỈ cho các phần của shadcn: sidebar, ngăn kéo (sheet) trên điện thoại, menu, tooltip, nút ☰.
+ * Preflight thu gọn, CHỈ cho các phần của shadcn: sidebar, ngăn kéo (sheet) trên điện thoại, menu, tooltip, nút ☰, Button, Select.
  * Không dùng [data-slot] * vì SidebarProvider bọc cả trang: nội dung bài học phải giữ nguyên CSS của globals.css.
  */
 @layer base {
@@ -92,7 +92,7 @@
   }
 
   :is([data-slot='sidebar'], [data-slot='sheet-content'], [data-slot='sheet-overlay'], [data-slot^='dropdown-menu-'],
-    [data-slot='tooltip-content'], [data-slot='sidebar-trigger'], [data-slot='site-header']),
+    [data-slot='tooltip-content'], [data-slot='sidebar-trigger'], [data-slot='site-header'], [data-slot='button'], [data-slot^='select-']),
   :is([data-slot='sidebar'], [data-slot='sheet-content'], [data-slot^='dropdown-menu-'], [data-slot='tooltip-content'],
     [data-slot='site-header']) :is(*, ::before, ::after) {
     box-sizing: border-box;
@@ -103,7 +103,8 @@
 
   :is([data-slot='sidebar'], [data-slot='sheet-content'], [data-slot^='dropdown-menu-'], [data-slot='site-header'])
     :where(button, input),
-  :where(button)[data-slot='sidebar-trigger'] {
+  :where(button)[data-slot='sidebar-trigger'],
+  :where(button):is([data-slot='button'], [data-slot='select-trigger']) {
     font: inherit;
     color: inherit;
     background-color: transparent;
@@ -121,7 +122,7 @@
   }
 
   :is([data-slot='sidebar'], [data-slot='sheet-content'], [data-slot^='dropdown-menu-'], [data-slot='site-header'],
-    [data-slot='sidebar-trigger']) :where(svg) {
+    [data-slot='sidebar-trigger'], [data-slot='button'], [data-slot^='select-']) :where(svg) {
     display: block;
     vertical-align: middle;
   }

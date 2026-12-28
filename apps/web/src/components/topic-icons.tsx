@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import {
+  BriefcaseIcon, BuildingIcon, EarthIcon, HeartPulseIcon, HouseIcon, LandmarkIcon, LanguagesIcon, MountainSnowIcon, PlaneIcon, SmartphoneIcon, StoreIcon, TentTreeIcon,
   BoxIcon, CalculatorIcon, CarIcon, ChartColumnIcon, ChartPieIcon, ChartSplineIcon, CircleDotIcon, CylinderIcon, DecimalsArrowRightIcon, DicesIcon, FuelIcon, GaugeIcon, HammerIcon, LandPlotIcon,
   BabyIcon, DnaIcon, FlowerIcon, FootprintsIcon, LightbulbIcon, MagnetIcon, MountainIcon, PackageOpenIcon, PentagonIcon, PercentIcon, PizzaIcon, RadicalIcon, ScaleIcon, ShapesIcon, TriangleRightIcon, VariableIcon, WheatIcon, WindIcon, WineIcon, ZapIcon,
 } from 'lucide-react';
@@ -41,4 +42,16 @@ export const TOPIC_ICON: Record<TopicId, ReactNode> = {
   'di-truyen-nhiem-sac-the': <DnaIcon />,
   'di-truyen-doi-song': <BabyIcon />,
   'tien-hoa': <FootprintsIcon />,
+  'unit-1': <StoreIcon />,
+  'unit-2': <BuildingIcon />,
+  'unit-3': <HeartPulseIcon />,
+  'unit-4': <LandmarkIcon />,
+  'unit-5': <TentTreeIcon />,
+  'unit-6': <HouseIcon />,
+  'unit-7': <MountainSnowIcon />,
+  'unit-8': <PlaneIcon />,
+  'unit-9': <LanguagesIcon />,
+  'unit-10': <EarthIcon />,
+  'unit-11': <SmartphoneIcon />,
+  'unit-12': <BriefcaseIcon />,
 };

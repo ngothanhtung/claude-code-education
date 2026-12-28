@@ -47,6 +47,11 @@ export const SUBJECTS = [
     note: 'Phần Sinh học trong SGK Khoa học tự nhiên 9, bộ Kết nối tri thức với cuộc sống (chương 11 đến 14). Mỗi bài ghi số bài tương ứng trong sách.',
     calculator: true, periodicTable: false,
   },
+  {
+    id: 'tieng-anh-9', slug: 'tieng-anh', grade: 'lop-9', title: 'Tiếng Anh',
+    note: 'Theo 12 Unit của SGK Tiếng Anh 9 Global Success, bộ Kết nối tri thức với cuộc sống. Mỗi Unit có ba bài: từ vựng, phát âm và ngữ pháp. Câu ví dụ và bài tập do SimBook tự soạn.',
+    calculator: false, periodicTable: false,
+  },
 ] as const satisfies readonly {
   id: string; slug: string; grade: GradeId; title: string; note: string; calculator: boolean; periodicTable: boolean;
 }[];
@@ -257,6 +262,79 @@ export const TOPICS = [
     subject: 'sinh-hoc-9',
     title: 'Tiến hóa',
     intro: 'Theo dõi quần thể thay đổi qua các thế hệ và quay ngược thời gian về lúc sự sống bắt đầu.',
+  },
+  // Tiếng Anh 9: mỗi Unit của SGK Global Success là một chủ đề
+  {
+    id: 'unit-1',
+    subject: 'tieng-anh-9',
+    title: 'Local community',
+    intro: 'Cộng đồng địa phương: người giúp đỡ cộng đồng, nghề thủ công và đặc sản quê em.',
+  },
+  {
+    id: 'unit-2',
+    subject: 'tieng-anh-9',
+    title: 'City life',
+    intro: 'Cuộc sống thành thị: giao thông, tiện ích và những vấn đề của thành phố.',
+  },
+  {
+    id: 'unit-3',
+    subject: 'tieng-anh-9',
+    title: 'Healthy living for teens',
+    intro: 'Lối sống lành mạnh: sức khỏe thể chất, tinh thần và cách sắp xếp thời gian.',
+  },
+  {
+    id: 'unit-4',
+    subject: 'tieng-anh-9',
+    title: 'Remembering the past',
+    intro: 'Nhớ về quá khứ: di sản, phong tục và cuộc sống ngày xưa.',
+  },
+  {
+    id: 'unit-5',
+    subject: 'tieng-anh-9',
+    title: 'Our experiences',
+    intro: 'Những trải nghiệm: các chuyến đi, khóa học và cảm xúc khi trải nghiệm.',
+  },
+  {
+    id: 'unit-6',
+    subject: 'tieng-anh-9',
+    title: 'Vietnamese lifestyle: Then and now',
+    intro: 'Lối sống người Việt xưa và nay: thay đổi trong gia đình, cách học và cách sống.',
+  },
+  {
+    id: 'unit-7',
+    subject: 'tieng-anh-9',
+    title: 'Natural wonders of the world',
+    intro: 'Kì quan thiên nhiên thế giới: cảnh đẹp thiên nhiên và việc giữ gìn chúng.',
+  },
+  {
+    id: 'unit-8',
+    subject: 'tieng-anh-9',
+    title: 'Tourism',
+    intro: 'Du lịch: các loại hình du lịch và việc chuẩn bị chuyến đi.',
+  },
+  {
+    id: 'unit-9',
+    subject: 'tieng-anh-9',
+    title: 'World Englishes',
+    intro: 'Tiếng Anh trên thế giới: các biến thể tiếng Anh, từ mượn và cách học ngoại ngữ.',
+  },
+  {
+    id: 'unit-10',
+    subject: 'tieng-anh-9',
+    title: 'Planet Earth',
+    intro: 'Hành tinh Trái Đất: môi trường sống, chuỗi thức ăn và mối đe dọa với Trái Đất.',
+  },
+  {
+    id: 'unit-11',
+    subject: 'tieng-anh-9',
+    title: 'Electronic devices',
+    intro: 'Thiết bị điện tử: thiết bị, chất liệu và tính năng.',
+  },
+  {
+    id: 'unit-12',
+    subject: 'tieng-anh-9',
+    title: 'Career choices',
+    intro: 'Chọn nghề: nghề nghiệp, tính chất công việc và con đường học nghề.',
   },
 ] as const satisfies readonly { id: string; subject: SubjectId; title: string; intro: string }[];
 
@@ -1423,6 +1501,368 @@ export const LESSONS = [
     summary:
       'Nén lịch sử Trái Đất vào một ngày 24 giờ để thấy sinh vật nhân sơ, nhân thực, khủng long và loài người xuất hiện lúc nào.',
     rule: { term: 'Các giai đoạn', text: 'tiến hóa hóa học, tiến hóa tiền sinh học, tiến hóa sinh học' },
+  },
+
+  // ---------------- Tiếng Anh 9 ----------------
+  {
+    slug: 'unit-1-tu-vung',
+    topic: 'unit-1',
+    sgk: 'Unit 1, A Closer Look 1',
+    nav: 'Từ vựng Unit 1',
+    title: 'Từ vựng: Cộng đồng địa phương',
+    summary:
+      '15 từ của Unit 1 có phiên âm, nghĩa, ví dụ và nút nghe: artisan, handicraft, craft village, pottery… Tìm dấu hiệu trong câu để chọn đúng từ.',
+    rule: { term: 'Người làm việc cho cộng đồng', text: 'garbage collector, electrician, firefighter, police officer, delivery person' },
+  },
+  {
+    slug: 'unit-1-phat-am',
+    topic: 'unit-1',
+    sgk: 'Unit 1, A Closer Look 1',
+    nav: 'Phát âm Unit 1',
+    title: 'Âm /æ/, /ɑː/ và /e/',
+    summary:
+      'Xếp từng từ vào đúng cột âm, nghe và tìm từ phát âm khác các từ còn lại.',
+    rule: { term: '/æ/', text: 'miệng mở rộng sang hai bên, đọc ngắn: hand, map, traffic' },
+  },
+  {
+    slug: 'unit-1-ngu-phap',
+    topic: 'unit-1',
+    sgk: 'Unit 1, A Closer Look 2',
+    nav: 'Ngữ pháp Unit 1',
+    title: 'Từ để hỏi trước to V, cụm động từ',
+    summary:
+      'Câu biến đổi từng bước: các từ tự thêm, bớt, đổi dạng và đổi chỗ, kèm lời giải thích.',
+    rule: { term: 'Từ để hỏi trước to V', text: 'S + V + what, where, when, how, who, whether + to V' },
+  },
+  {
+    slug: 'unit-2-tu-vung',
+    topic: 'unit-2',
+    sgk: 'Unit 2, A Closer Look 1',
+    nav: 'Từ vựng Unit 2',
+    title: 'Từ vựng: Cuộc sống thành thị',
+    summary:
+      '15 từ của Unit 2 có phiên âm, nghĩa, ví dụ và nút nghe: bustling, congested, packed, liveable… Tìm dấu hiệu trong câu để chọn đúng từ.',
+    rule: { term: 'Từ tả thành phố', text: 'bustling (nhộn nhịp), packed (chật kín), congested (tắc nghẽn), liveable (đáng sống)' },
+  },
+  {
+    slug: 'unit-2-phat-am',
+    topic: 'unit-2',
+    sgk: 'Unit 2, A Closer Look 1',
+    nav: 'Phát âm Unit 2',
+    title: 'Âm /aʊ/, /əʊ/ và /eə/',
+    summary:
+      'Xếp từng từ vào đúng cột âm, nghe và tìm từ phát âm khác các từ còn lại.',
+    rule: { term: '/aʊ/', text: 'bắt đầu từ a rồi tròn môi: town, house, crowded' },
+  },
+  {
+    slug: 'unit-2-ngu-phap',
+    topic: 'unit-2',
+    sgk: 'Unit 2, A Closer Look 2',
+    nav: 'Ngữ pháp Unit 2',
+    title: 'So sánh kép, cụm động từ',
+    summary:
+      'Câu biến đổi từng bước: các từ tự thêm, bớt, đổi dạng và đổi chỗ, kèm lời giải thích.',
+    rule: { term: 'So sánh kép', text: 'The + so sánh hơn + S + V, the + so sánh hơn + S + V' },
+  },
+  {
+    slug: 'unit-3-tu-vung',
+    topic: 'unit-3',
+    sgk: 'Unit 3, A Closer Look 1',
+    nav: 'Từ vựng Unit 3',
+    title: 'Từ vựng: Lối sống lành mạnh',
+    summary:
+      '15 từ của Unit 3 có phiên âm, nghĩa, ví dụ và nút nghe: physical, mental, well-balanced, priority… Tìm dấu hiệu trong câu để chọn đúng từ.',
+    rule: { term: 'Sức khỏe', text: 'physical health (thể chất), mental health (tinh thần), well-balanced (cân bằng)' },
+  },
+  {
+    slug: 'unit-3-phat-am',
+    topic: 'unit-3',
+    sgk: 'Unit 3, A Closer Look 1',
+    nav: 'Phát âm Unit 3',
+    title: 'Âm /h/ và /r/',
+    summary:
+      'Xếp từng từ vào đúng cột âm, nghe và tìm từ phát âm khác các từ còn lại.',
+    rule: { term: '/h/', text: 'đẩy hơi nhẹ từ cổ họng: health, habit, who' },
+  },
+  {
+    slug: 'unit-3-ngu-phap',
+    topic: 'unit-3',
+    sgk: 'Unit 3, A Closer Look 2',
+    nav: 'Ngữ pháp Unit 3',
+    title: 'Động từ khuyết thiếu trong câu điều kiện loại 1',
+    summary:
+      'Câu biến đổi từng bước: các từ tự thêm, bớt, đổi dạng và đổi chỗ, kèm lời giải thích.',
+    rule: { term: 'Câu điều kiện loại 1', text: 'If + S + V (hiện tại đơn), S + can, must, may, might, should + V' },
+  },
+  {
+    slug: 'unit-4-tu-vung',
+    topic: 'unit-4',
+    sgk: 'Unit 4, A Closer Look 1',
+    nav: 'Từ vựng Unit 4',
+    title: 'Từ vựng: Nhớ về quá khứ',
+    summary:
+      '15 từ của Unit 4 có phiên âm, nghĩa, ví dụ và nút nghe: ancient, heritage, monument, castle… Tìm dấu hiệu trong câu để chọn đúng từ.',
+    rule: { term: 'Di sản', text: 'heritage (di sản), monument (công trình tưởng niệm), castle (lâu đài), temple (đền)' },
+  },
+  {
+    slug: 'unit-4-phat-am',
+    topic: 'unit-4',
+    sgk: 'Unit 4, A Closer Look 1',
+    nav: 'Phát âm Unit 4',
+    title: 'Âm /m/ và /l/',
+    summary:
+      'Xếp từng từ vào đúng cột âm, nghe và tìm từ phát âm khác các từ còn lại.',
+    rule: { term: '/m/', text: 'hai môi khép, hơi ra đường mũi: milk, monument, calm' },
+  },
+  {
+    slug: 'unit-4-ngu-phap',
+    topic: 'unit-4',
+    sgk: 'Unit 4, A Closer Look 2',
+    nav: 'Ngữ pháp Unit 4',
+    title: 'Quá khứ tiếp diễn, câu ước với wish',
+    summary:
+      'Câu biến đổi từng bước: các từ tự thêm, bớt, đổi dạng và đổi chỗ, kèm lời giải thích.',
+    rule: { term: 'Quá khứ tiếp diễn', text: 'S + was, were + V-ing' },
+  },
+  {
+    slug: 'unit-5-tu-vung',
+    topic: 'unit-5',
+    sgk: 'Unit 5, A Closer Look 1',
+    nav: 'Từ vựng Unit 5',
+    title: 'Từ vựng: Những trải nghiệm',
+    summary:
+      '15 từ của Unit 5 có phiên âm, nghĩa, ví dụ và nút nghe: memorable, amazing, brilliant, exhilarating… Tìm dấu hiệu trong câu để chọn đúng từ.',
+    rule: { term: 'Tính từ khen', text: 'amazing, brilliant, exhilarating, thrilling, memorable' },
+  },
+  {
+    slug: 'unit-5-phat-am',
+    topic: 'unit-5',
+    sgk: 'Unit 5, A Closer Look 1',
+    nav: 'Phát âm Unit 5',
+    title: 'Âm /j/ và /w/',
+    summary:
+      'Xếp từng từ vào đúng cột âm, nghe và tìm từ phát âm khác các từ còn lại.',
+    rule: { term: '/j/', text: 'lưỡi nâng gần vòm miệng, giống âm d nhẹ của miền Nam: yes, use, music' },
+  },
+  {
+    slug: 'unit-5-ngu-phap',
+    topic: 'unit-5',
+    sgk: 'Unit 5, A Closer Look 2',
+    nav: 'Ngữ pháp Unit 5',
+    title: 'Thì hiện tại hoàn thành',
+    summary:
+      'Câu biến đổi từng bước: các từ tự thêm, bớt, đổi dạng và đổi chỗ, kèm lời giải thích.',
+    rule: { term: 'Hiện tại hoàn thành', text: 'S + have, has + V3' },
+  },
+  {
+    slug: 'unit-6-tu-vung',
+    topic: 'unit-6',
+    sgk: 'Unit 6, A Closer Look 1',
+    nav: 'Từ vựng Unit 6',
+    title: 'Từ vựng: Lối sống người Việt xưa và nay',
+    summary:
+      '15 từ của Unit 6 có phiên âm, nghĩa, ví dụ và nút nghe: extended family, nuclear family, generation gap, privacy… Tìm dấu hiệu trong câu để chọn đúng từ.',
+    rule: { term: 'Gia đình', text: 'nuclear family (gia đình hai thế hệ), extended family (gia đình nhiều thế hệ)' },
+  },
+  {
+    slug: 'unit-6-phat-am',
+    topic: 'unit-6',
+    sgk: 'Unit 6, A Closer Look 1',
+    nav: 'Phát âm Unit 6',
+    title: 'Cụm âm /fl/ và /fr/',
+    summary:
+      'Xếp từng từ vào đúng cột âm, nghe và tìm từ phát âm khác các từ còn lại.',
+    rule: { term: '/fl/', text: 'răng trên chạm môi dưới, rồi đưa đầu lưỡi lên chân răng: flower, fly' },
+  },
+  {
+    slug: 'unit-6-ngu-phap',
+    topic: 'unit-6',
+    sgk: 'Unit 6, A Closer Look 2',
+    nav: 'Ngữ pháp Unit 6',
+    title: 'Động từ đi với to V và V-ing',
+    summary:
+      'Câu biến đổi từng bước: các từ tự thêm, bớt, đổi dạng và đổi chỗ, kèm lời giải thích.',
+    rule: { term: 'Động từ đi với to V', text: 'want, decide, plan, hope, promise, agree, learn, need, would like' },
+  },
+  {
+    slug: 'unit-7-tu-vung',
+    topic: 'unit-7',
+    sgk: 'Unit 7, A Closer Look 1',
+    nav: 'Từ vựng Unit 7',
+    title: 'Từ vựng: Kì quan thiên nhiên thế giới',
+    summary:
+      '15 từ của Unit 7 có phiên âm, nghĩa, ví dụ và nút nghe: natural wonder, landscape, peak, majestic… Tìm dấu hiệu trong câu để chọn đúng từ.',
+    rule: { term: 'Tả cảnh đẹp', text: 'majestic (hùng vĩ), breathtaking, world-famous; paradise (thiên đường)' },
+  },
+  {
+    slug: 'unit-7-phat-am',
+    topic: 'unit-7',
+    sgk: 'Unit 7, A Closer Look 1',
+    nav: 'Phát âm Unit 7',
+    title: 'Cụm âm /sl/ và /sn/',
+    summary:
+      'Xếp từng từ vào đúng cột âm, nghe và tìm từ phát âm khác các từ còn lại.',
+    rule: { term: '/sl/', text: 'đọc s rồi đưa đầu lưỡi lên chân răng, hơi thoát hai bên: slow, sleep' },
+  },
+  {
+    slug: 'unit-7-ngu-phap',
+    topic: 'unit-7',
+    sgk: 'Unit 7, A Closer Look 2',
+    nav: 'Ngữ pháp Unit 7',
+    title: 'Tường thuật câu hỏi Yes/No',
+    summary:
+      'Câu biến đổi từng bước: các từ tự thêm, bớt, đổi dạng và đổi chỗ, kèm lời giải thích.',
+    rule: { term: 'Tường thuật câu hỏi Yes/No', text: 'S + asked (somebody) + if, whether + S + V (lùi thì)' },
+  },
+  {
+    slug: 'unit-8-tu-vung',
+    topic: 'unit-8',
+    sgk: 'Unit 8, A Closer Look 1',
+    nav: 'Từ vựng Unit 8',
+    title: 'Từ vựng: Du lịch',
+    summary:
+      '15 từ của Unit 8 có phiên âm, nghĩa, ví dụ và nút nghe: package holiday, self-guided tour, homestay, food tour… Tìm dấu hiệu trong câu để chọn đúng từ.',
+    rule: { term: 'Loại hình du lịch', text: 'package holiday (trọn gói), self-guided tour (tự đi theo hướng dẫn), food tour, homestay' },
+  },
+  {
+    slug: 'unit-8-phat-am',
+    topic: 'unit-8',
+    sgk: 'Unit 8, A Closer Look 1',
+    nav: 'Phát âm Unit 8',
+    title: 'Trọng âm của từ có đuôi -ic và -ious',
+    summary:
+      'Bong bóng to dần trên âm tiết được nhấn; tìm từ có vị trí trọng âm khác.',
+    rule: { term: 'Từ kết thúc bằng ic', text: 'trọng âm rơi vào âm tiết ngay trước ic: roMANtic, hisTOric' },
+  },
+  {
+    slug: 'unit-8-ngu-phap',
+    topic: 'unit-8',
+    sgk: 'Unit 8, A Closer Look 2',
+    nav: 'Ngữ pháp Unit 8',
+    title: 'Đại từ quan hệ which, who, whose',
+    summary:
+      'Câu biến đổi từng bước: các từ tự thêm, bớt, đổi dạng và đổi chỗ, kèm lời giải thích.',
+    rule: { term: 'who', text: 'thay cho người, làm chủ ngữ hoặc tân ngữ của mệnh đề' },
+  },
+  {
+    slug: 'unit-9-tu-vung',
+    topic: 'unit-9',
+    sgk: 'Unit 9, A Closer Look 1',
+    nav: 'Từ vựng Unit 9',
+    title: 'Từ vựng: Tiếng Anh trên thế giới',
+    summary:
+      '15 từ của Unit 9 có phiên âm, nghĩa, ví dụ và nút nghe: variety, first language, official language, bilingual… Tìm dấu hiệu trong câu để chọn đúng từ.',
+    rule: { term: 'Các loại tiếng Anh', text: 'first language (tiếng mẹ đẻ), second language, official language (ngôn ngữ chính thức)' },
+  },
+  {
+    slug: 'unit-9-phat-am',
+    topic: 'unit-9',
+    sgk: 'Unit 9, A Closer Look 1',
+    nav: 'Phát âm Unit 9',
+    title: 'Trọng âm của từ có đuôi -ion và -ity',
+    summary:
+      'Bong bóng to dần trên âm tiết được nhấn; tìm từ có vị trí trọng âm khác.',
+    rule: { term: 'Từ kết thúc bằng ion', text: 'trọng âm rơi vào âm tiết ngay trước ion: traDItion, popuLAtion' },
+  },
+  {
+    slug: 'unit-9-ngu-phap',
+    topic: 'unit-9',
+    sgk: 'Unit 9, A Closer Look 2',
+    nav: 'Ngữ pháp Unit 9',
+    title: 'Mệnh đề quan hệ xác định',
+    summary:
+      'Câu biến đổi từng bước: các từ tự thêm, bớt, đổi dạng và đổi chỗ, kèm lời giải thích.',
+    rule: { term: 'Mệnh đề quan hệ xác định', text: 'cho biết đang nói về ai, vật nào; bỏ đi thì câu không rõ nghĩa' },
+  },
+  {
+    slug: 'unit-10-tu-vung',
+    topic: 'unit-10',
+    sgk: 'Unit 10, A Closer Look 1',
+    nav: 'Từ vựng Unit 10',
+    title: 'Từ vựng: Hành tinh Trái Đất',
+    summary:
+      '15 từ của Unit 10 có phiên âm, nghĩa, ví dụ và nút nghe: habitat, grassland, nature reserve, climate change… Tìm dấu hiệu trong câu để chọn đúng từ.',
+    rule: { term: 'Môi trường sống', text: 'habitat, grassland (đồng cỏ), nature reserve (khu bảo tồn), landform (địa hình)' },
+  },
+  {
+    slug: 'unit-10-phat-am',
+    topic: 'unit-10',
+    sgk: 'Unit 10, A Closer Look 1',
+    nav: 'Phát âm Unit 10',
+    title: 'Nhịp của câu',
+    summary:
+      'Quả bóng nảy theo phách trên các âm tiết được nhấn của câu.',
+    rule: { term: 'Nhịp câu', text: 'các âm tiết nhấn cách nhau những khoảng thời gian gần bằng nhau' },
+  },
+  {
+    slug: 'unit-10-ngu-phap',
+    topic: 'unit-10',
+    sgk: 'Unit 10, A Closer Look 2',
+    nav: 'Ngữ pháp Unit 10',
+    title: 'Mệnh đề quan hệ không xác định',
+    summary:
+      'Câu biến đổi từng bước: các từ tự thêm, bớt, đổi dạng và đổi chỗ, kèm lời giải thích.',
+    rule: { term: 'Mệnh đề quan hệ không xác định', text: 'bổ sung thông tin cho danh từ đã rõ; bỏ đi câu vẫn đủ nghĩa' },
+  },
+  {
+    slug: 'unit-11-tu-vung',
+    topic: 'unit-11',
+    sgk: 'Unit 11, A Closer Look 1',
+    nav: 'Từ vựng Unit 11',
+    title: 'Từ vựng: Thiết bị điện tử',
+    summary:
+      '15 từ của Unit 11 có phiên âm, nghĩa, ví dụ và nút nghe: smartwatch, e-reader, 3D printer, robotic vacuum cleaner… Tìm dấu hiệu trong câu để chọn đúng từ.',
+    rule: { term: 'Thiết bị', text: 'smartwatch, e-reader, 3D printer, robotic vacuum cleaner, camcorder' },
+  },
+  {
+    slug: 'unit-11-phat-am',
+    topic: 'unit-11',
+    sgk: 'Unit 11, A Closer Look 1',
+    nav: 'Phát âm Unit 11',
+    title: 'Nhấn tất cả các từ trong câu',
+    summary:
+      'Quả bóng nảy theo phách trên các âm tiết được nhấn của câu.',
+    rule: { term: 'Nhấn mọi từ', text: 'câu ngắn chỉ gồm các từ mang nội dung thì từ nào cũng được nhấn' },
+  },
+  {
+    slug: 'unit-11-ngu-phap',
+    topic: 'unit-11',
+    sgk: 'Unit 11, A Closer Look 2',
+    nav: 'Ngữ pháp Unit 11',
+    title: 'suggest, advise, recommend',
+    summary:
+      'Câu biến đổi từng bước: các từ tự thêm, bớt, đổi dạng và đổi chỗ, kèm lời giải thích.',
+    rule: { term: 'suggest, recommend', text: 'S + suggest, recommend + V-ing: đề nghị cùng làm hoặc khuyên làm' },
+  },
+  {
+    slug: 'unit-12-tu-vung',
+    topic: 'unit-12',
+    sgk: 'Unit 12, A Closer Look 1',
+    nav: 'Từ vựng Unit 12',
+    title: 'Từ vựng: Chọn nghề',
+    summary:
+      '15 từ của Unit 12 có phiên âm, nghĩa, ví dụ và nút nghe: surgeon, mechanic, tailor, cashier… Tìm dấu hiệu trong câu để chọn đúng từ.',
+    rule: { term: 'Nghề nghiệp', text: 'surgeon, mechanic, tailor, cashier, hairdresser, software engineer, garment worker' },
+  },
+  {
+    slug: 'unit-12-phat-am',
+    topic: 'unit-12',
+    sgk: 'Unit 12, A Closer Look 1',
+    nav: 'Phát âm Unit 12',
+    title: 'Ngữ điệu của câu kể dùng để hỏi',
+    summary:
+      'Đường cao độ đi lên hay đi xuống ở cuối câu cho biết đang hỏi hay đang kể.',
+    rule: { term: 'Câu kể bình thường', text: 'xuống giọng ở cuối câu: You are a chef.' },
+  },
+  {
+    slug: 'unit-12-ngu-phap',
+    topic: 'unit-12',
+    sgk: 'Unit 12, A Closer Look 2',
+    nav: 'Ngữ pháp Unit 12',
+    title: 'Mệnh đề trạng ngữ chỉ nhượng bộ, kết quả, nguyên nhân',
+    summary:
+      'Câu biến đổi từng bước: các từ tự thêm, bớt, đổi dạng và đổi chỗ, kèm lời giải thích.',
+    rule: { term: 'Nhượng bộ', text: 'although, though, even though + S + V: mặc dù. Không dùng cùng but' },
   },
 ] as const satisfies readonly {
   slug: string;

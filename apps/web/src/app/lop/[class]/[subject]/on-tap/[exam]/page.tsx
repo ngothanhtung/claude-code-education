@@ -35,5 +35,5 @@ export default async function ExamPage({ params }: Props) {
   const r = await resolve(params);
   if (!r) notFound();
   const data = examData(r.exam);
-  return <Quiz key={r.exam.slug} exam={r.exam} data={data} rev={revision(data)} source={REVIEW[r.subject.id].source} />;
+  return <Quiz key={r.exam.slug} exam={r.exam} data={data} rev={revision(data)} source={REVIEW[r.subject.id]?.source} />;
 }

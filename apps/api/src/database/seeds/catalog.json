@@ -58,6 +58,15 @@
       "note": "Phần Sinh học trong SGK Khoa học tự nhiên 9, bộ Kết nối tri thức với cuộc sống (chương 11 đến 14). Mỗi bài ghi số bài tương ứng trong sách.",
       "calculator": true,
       "periodicTable": false
+    },
+    {
+      "id": "tieng-anh-9",
+      "slug": "tieng-anh",
+      "grade": "lop-9",
+      "title": "Tiếng Anh",
+      "note": "Theo 12 Unit của SGK Tiếng Anh 9 Global Success, bộ Kết nối tri thức với cuộc sống. Mỗi Unit có ba bài: từ vựng, phát âm và ngữ pháp. Câu ví dụ và bài tập do SimBook tự soạn.",
+      "calculator": false,
+      "periodicTable": false
     }
   ],
   "topics": [
@@ -264,6 +273,78 @@
       "subject": "sinh-hoc-9",
       "title": "Tiến hóa",
       "intro": "Theo dõi quần thể thay đổi qua các thế hệ và quay ngược thời gian về lúc sự sống bắt đầu."
+    },
+    {
+      "id": "unit-1",
+      "subject": "tieng-anh-9",
+      "title": "Local community",
+      "intro": "Cộng đồng địa phương: người giúp đỡ cộng đồng, nghề thủ công và đặc sản quê em."
+    },
+    {
+      "id": "unit-2",
+      "subject": "tieng-anh-9",
+      "title": "City life",
+      "intro": "Cuộc sống thành thị: giao thông, tiện ích và những vấn đề của thành phố."
+    },
+    {
+      "id": "unit-3",
+      "subject": "tieng-anh-9",
+      "title": "Healthy living for teens",
+      "intro": "Lối sống lành mạnh: sức khỏe thể chất, tinh thần và cách sắp xếp thời gian."
+    },
+    {
+      "id": "unit-4",
+      "subject": "tieng-anh-9",
+      "title": "Remembering the past",
+      "intro": "Nhớ về quá khứ: di sản, phong tục và cuộc sống ngày xưa."
+    },
+    {
+      "id": "unit-5",
+      "subject": "tieng-anh-9",
+      "title": "Our experiences",
+      "intro": "Những trải nghiệm: các chuyến đi, khóa học và cảm xúc khi trải nghiệm."
+    },
+    {
+      "id": "unit-6",
+      "subject": "tieng-anh-9",
+      "title": "Vietnamese lifestyle: Then and now",
+      "intro": "Lối sống người Việt xưa và nay: thay đổi trong gia đình, cách học và cách sống."
+    },
+    {
+      "id": "unit-7",
+      "subject": "tieng-anh-9",
+      "title": "Natural wonders of the world",
+      "intro": "Kì quan thiên nhiên thế giới: cảnh đẹp thiên nhiên và việc giữ gìn chúng."
+    },
+    {
+      "id": "unit-8",
+      "subject": "tieng-anh-9",
+      "title": "Tourism",
+      "intro": "Du lịch: các loại hình du lịch và việc chuẩn bị chuyến đi."
+    },
+    {
+      "id": "unit-9",
+      "subject": "tieng-anh-9",
+      "title": "World Englishes",
+      "intro": "Tiếng Anh trên thế giới: các biến thể tiếng Anh, từ mượn và cách học ngoại ngữ."
+    },
+    {
+      "id": "unit-10",
+      "subject": "tieng-anh-9",
+      "title": "Planet Earth",
+      "intro": "Hành tinh Trái Đất: môi trường sống, chuỗi thức ăn và mối đe dọa với Trái Đất."
+    },
+    {
+      "id": "unit-11",
+      "subject": "tieng-anh-9",
+      "title": "Electronic devices",
+      "intro": "Thiết bị điện tử: thiết bị, chất liệu và tính năng."
+    },
+    {
+      "id": "unit-12",
+      "subject": "tieng-anh-9",
+      "title": "Career choices",
+      "intro": "Chọn nghề: nghề nghiệp, tính chất công việc và con đường học nghề."
     }
   ],
   "lessons": [
@@ -5270,6 +5351,1794 @@
           "form": "khoang",
           "a": "khung-long",
           "b": "tuyet-chung"
+        }
+      ]
+    },
+    {
+      "slug": "unit-1-tu-vung",
+      "topic": "unit-1",
+      "nav": "Từ vựng Unit 1",
+      "title": "Từ vựng: Cộng đồng địa phương",
+      "summary": "15 từ của Unit 1 có phiên âm, nghĩa, ví dụ và nút nghe: artisan, handicraft, craft village, pottery… Tìm dấu hiệu trong câu để chọn đúng từ.",
+      "rule": {
+        "term": "Người làm việc cho cộng đồng",
+        "text": "garbage collector, electrician, firefighter, police officer, delivery person"
+      },
+      "exercises": [
+        {
+          "dang": "Điền từ",
+          "de": "Chọn từ thích hợp điền vào chỗ trống.\n**The ____ takes away our rubbish every evening.**",
+          "buoc": "The ____ takes away our rubbish every evening.\nTìm dấu hiệu: người này mang rác đi. || The ____ ^takes^ ^away^ our ^rubbish^ every evening.\nNgười thu gom rác là **garbage collector**. || The *garbage collector<____* ^takes^ ^away^ our ^rubbish^ every evening.",
+          "dap": "garbage collector | electrician | firefighter | artisan",
+          "vi": "**garbage collector** là người thu gom rác. **electrician** sửa điện, **firefighter** chữa cháy, **artisan** làm đồ thủ công."
+        },
+        {
+          "dang": "Điền từ",
+          "de": "Chọn từ thích hợp điền vào chỗ trống.\n**My grandfather is an ____ who makes bamboo baskets by hand.**",
+          "buoc": "My grandfather is an ____ who makes bamboo baskets by hand.\nTìm dấu hiệu: ông làm giỏ tre bằng tay. || My grandfather is an ____ who ^makes^ bamboo baskets ^by^ ^hand^.\nNgười làm đồ thủ công là **artisan**, bắt đầu bằng nguyên âm nên đi với an. || My grandfather is an *artisan<____* who ^makes^ bamboo baskets ^by^ ^hand^.",
+          "dap": "artisan | electrician | officer | engineer",
+          "vi": "Chỉ **artisan** là người làm đồ thủ công bằng tay. Ba từ kia cũng đi được với **an** nhưng sai nghĩa."
+        },
+        {
+          "dang": "Từ loại",
+          "de": "Chọn dạng đúng của từ **special**.\n**Lotus tea is a ____ of this area.**",
+          "buoc": "Lotus tea is a ____ of this area.\nTrước chỗ trống có mạo từ, sau có of: cần một danh từ. || Lotus tea is ^a^ ____ ^of^ this area.\nDanh từ của **special** là **speciality** (đặc sản). || Lotus tea is ^a^ *speciality<____* ^of^ this area.",
+          "dap": "speciality | special | specially | specialise",
+          "vi": "Sau **a** và trước **of** phải là danh từ: **speciality**. **special** là tính từ, **specially** là trạng từ, **specialise** là động từ."
+        },
+        {
+          "dang": "Điền từ",
+          "de": "Chọn từ thích hợp điền vào chỗ trống.\n**We need to ____ this old craft so that our children can learn it.**",
+          "buoc": "We need to ____ this old craft so that our children can learn it.\nSau need to là động từ. Mục đích: để con cháu còn học được nghề. || We ^need^ ^to^ ____ this old craft so that our ^children^ can ^learn^ it.\nĐộng từ mang nghĩa giữ gìn là **preserve**. || We ^need^ ^to^ *preserve<____* this old craft so that our ^children^ can ^learn^ it.",
+          "dap": "preserve | forget | deliver | replace",
+          "vi": "Muốn con cháu học được nghề thì phải giữ gìn nó: **preserve**. **forget** (quên), **deliver** (giao hàng), **replace** (thay thế) trái với mục đích của câu."
+        },
+        {
+          "dang": "Điền từ",
+          "de": "Chọn từ thích hợp điền vào chỗ trống.\n**Our town has good sports ____, such as a pool and a football pitch.**",
+          "buoc": "Our town has good sports ____, such as a pool and a football pitch.\nHồ bơi và sân bóng là ví dụ cho từ cần tìm. || Our town has good sports ____, ^such^ ^as^ a ^pool^ and a ^football^ ^pitch^.\nCơ sở vật chất phục vụ mọi người là **facilities**. || Our town has good sports *facilities<____*, ^such^ ^as^ a ^pool^ and a ^football^ ^pitch^.",
+          "dap": "facilities | fragrances | suburbs | handicrafts",
+          "vi": "**sports facilities** là cơ sở thể thao như hồ bơi, sân bóng. Ba từ còn lại nghĩa là hương thơm, vùng ngoại ô, đồ thủ công."
+        }
+      ]
+    },
+    {
+      "slug": "unit-1-phat-am",
+      "topic": "unit-1",
+      "nav": "Phát âm Unit 1",
+      "title": "Âm /æ/, /ɑː/ và /e/",
+      "summary": "Xếp từng từ vào đúng cột âm, nghe và tìm từ phát âm khác các từ còn lại.",
+      "rule": {
+        "term": "/æ/",
+        "text": "miệng mở rộng sang hai bên, đọc ngắn: hand, map, traffic"
+      },
+      "exercises": [
+        {
+          "kieu": "xep",
+          "de": "Từ nào có phần gạch chân phát âm khác ba từ còn lại?",
+          "tu": "[a]rtisan /ˌɑːtɪˈzæn/ 2 | tr[a]ffic /ˈtræfɪk/ 1 | f[a]mily /ˈfæməli/ 1 | tr[a]vel /ˈtrævl/ 1",
+          "cot": "/æ/ | /ɑː/",
+          "dap": "",
+          "vi": "Chữ a đứng trước r trong **artisan** đọc là /ɑː/. Ba từ còn lại đọc /æ/."
+        },
+        {
+          "kieu": "xep",
+          "de": "Từ nào có phần gạch chân phát âm khác ba từ còn lại?",
+          "tu": "[a]ny /ˈeni/ 2 | h[a]nd /hænd/ 1 | m[a]p /mæp/ 1 | j[a]cket /ˈdʒækɪt/ 1",
+          "cot": "/æ/ | /e/",
+          "dap": "",
+          "vi": "**any** là trường hợp đặc biệt: chữ a đọc /e/. Ba từ còn lại đọc /æ/."
+        },
+        {
+          "kieu": "xep",
+          "de": "Từ nào có phần gạch chân phát âm khác ba từ còn lại?",
+          "tu": "h[ea]rt /hɑːt/ 2 | br[ea]d /bred/ 1 | h[ea]d /hed/ 1 | w[ea]ther /ˈweðə/ 1",
+          "cot": "/e/ | /ɑː/",
+          "dap": "",
+          "vi": "**heart** đọc /ɑː/ dù viết ea. Ba từ còn lại đọc /e/."
+        },
+        {
+          "kieu": "xep",
+          "de": "Từ nào có phần gạch chân phát âm khác ba từ còn lại?",
+          "tu": "c[a]ndle /ˈkændl/ 2 | cr[a]ft /krɑːft/ 1 | f[a]st /fɑːst/ 1 | gl[a]ss /ɡlɑːs/ 1",
+          "cot": "/ɑː/ | /æ/",
+          "dap": "",
+          "vi": "Theo giọng Anh, a trong **craft**, **fast**, **glass** đọc /ɑː/. **candle** đọc /æ/."
+        },
+        {
+          "kieu": "xep",
+          "de": "Từ nào có phần gạch chân phát âm khác ba từ còn lại?",
+          "tu": "m[a]ny /ˈmeni/ 2 | f[a]rm /fɑːm/ 1 | g[a]rden /ˈɡɑːdn/ 1 | m[a]rket /ˈmɑːkɪt/ 1",
+          "cot": "/ɑː/ | /e/",
+          "dap": "",
+          "vi": "**many** đọc /e/ giống **any**. Ba từ còn lại có a trước r nên đọc /ɑː/."
+        }
+      ]
+    },
+    {
+      "slug": "unit-1-ngu-phap",
+      "topic": "unit-1",
+      "nav": "Ngữ pháp Unit 1",
+      "title": "Từ để hỏi trước to V, cụm động từ",
+      "summary": "Câu biến đổi từng bước: các từ tự thêm, bớt, đổi dạng và đổi chỗ, kèm lời giải thích.",
+      "rule": {
+        "term": "Từ để hỏi trước to V",
+        "text": "S + V + what, where, when, how, who, whether + to V"
+      },
+      "exercises": [
+        {
+          "dang": "Từ để hỏi trước to V",
+          "de": "Chọn câu viết lại đúng, nghĩa không đổi.\n**I don’t know what I should buy as a souvenir.**",
+          "buoc": "I don’t know what I should buy as a souvenir.\nHai vế cùng chủ ngữ I và có should nên rút gọn được. Bỏ chủ ngữ và should ở vế sau. || I don’t know ^what^ ~I~ ~should~ buy as a souvenir.\nGiữ từ để hỏi, dùng **to buy** thay cho phần vừa bỏ. || I don’t know ^what^ *to* *buy* as a souvenir.",
+          "dap": "I don’t know what to buy as a souvenir. | I don’t know what buying as a souvenir. | I don’t know what buy as a souvenir. | I don’t know to buy what as a souvenir.",
+          "vi": "Mẫu câu là từ để hỏi đứng trước **to V**. Không dùng V-ing hay động từ thiếu **to**, và từ để hỏi đứng trước **to**."
+        },
+        {
+          "dang": "Từ để hỏi trước to V",
+          "de": "Chọn cụm từ đúng điền vào chỗ trống.\n**The artisan showed us ____ a clay pot.**",
+          "buoc": "The artisan showed us ____ a clay pot.\nShowed us: chỉ cho chúng tôi cách làm. Chỗ trống cần từ để hỏi và một động từ. || The artisan ^showed^ ^us^ ____ a clay pot.\nChỉ cách làm dùng **how to make**. || The artisan ^showed^ ^us^ *how to make<____* a clay pot.",
+          "dap": "how to make | how making | how make | to how make",
+          "vi": "Sau **how** là **to V**: **show somebody how to do something** (chỉ cho ai cách làm việc gì)."
+        },
+        {
+          "dang": "Từ để hỏi trước to V",
+          "de": "Chọn câu viết lại đúng, nghĩa không đổi.\n**Could you tell me where I should park my bike?**",
+          "buoc": "Could you tell me where I should park my bike?\nBỏ chủ ngữ và should ở vế sau. || Could you tell me ^where^ ~I~ ~should~ park my bike?\nGiữ từ để hỏi, dùng **to park**. || Could you tell me ^where^ *to* *park* my bike?",
+          "dap": "Could you tell me where to park my bike? | Could you tell me where parking my bike? | Could you tell me to park where my bike? | Could you tell me where park my bike?",
+          "vi": "**where I should park** rút gọn thành **where to park**."
+        },
+        {
+          "dang": "Cụm động từ",
+          "de": "Chọn cụm động từ đúng điền vào chỗ trống.\n**They ____ their pottery skills from generation to generation.**",
+          "buoc": "They ____ their pottery skills from generation to generation.\nDấu hiệu: từ thế hệ này sang thế hệ khác. || They ____ their pottery skills ^from^ ^generation^ ^to^ ^generation^.\nTruyền lại cho đời sau là **pass down**. || They *pass down<____* their pottery skills ^from^ ^generation^ ^to^ ^generation^.",
+          "dap": "pass down | run out of | close down | look around",
+          "vi": "**pass down** (hoặc **hand down**) nghĩa là truyền lại. **run out of** là hết, **close down** là đóng cửa hẳn, **look around** là đi xem quanh."
+        },
+        {
+          "dang": "Cụm động từ",
+          "de": "Chọn câu có nghĩa gần nhất với câu đã cho.\n**The old workshop stopped its business last year.**",
+          "buoc": "The old workshop stopped its business last year.\nTìm cụm cần thay: ngừng kinh doanh. || The old workshop ^stopped^ ^its^ ^business^ last year.\nNgừng kinh doanh là **close down**, quá khứ là **closed down**. || The old workshop *closed down<stopped* ~its~ ~business~ last year.\nCâu hoàn chỉnh. || The old workshop *closed down* last year.",
+          "dap": "The old workshop closed down last year. | The old workshop got on with last year. | The old workshop came back last year. | The old workshop looked around last year.",
+          "vi": "**close down** là ngừng hoạt động hẳn. **come back** là quay lại, trái nghĩa. **get on with** là hòa thuận với ai, **look around** là đi xem quanh."
+        }
+      ]
+    },
+    {
+      "slug": "unit-2-tu-vung",
+      "topic": "unit-2",
+      "nav": "Từ vựng Unit 2",
+      "title": "Từ vựng: Cuộc sống thành thị",
+      "summary": "15 từ của Unit 2 có phiên âm, nghĩa, ví dụ và nút nghe: bustling, congested, packed, liveable… Tìm dấu hiệu trong câu để chọn đúng từ.",
+      "rule": {
+        "term": "Từ tả thành phố",
+        "text": "bustling (nhộn nhịp), packed (chật kín), congested (tắc nghẽn), liveable (đáng sống)"
+      },
+      "exercises": [
+        {
+          "dang": "Điền từ",
+          "de": "Chọn từ thích hợp điền vào chỗ trống.\n**The bus was so ____ that I had to stand all the way.**",
+          "buoc": "The bus was so ____ that I had to stand all the way.\nTôi phải đứng suốt đường đi vì xe rất đông. || The bus was so ____ that I ^had^ ^to^ ^stand^ all the way.\nChật kín người là **packed**. || The bus was so *packed<____* that I ^had^ ^to^ ^stand^ all the way.",
+          "dap": "packed | liveable | empty | quiet",
+          "vi": "Phải đứng vì xe chật kín: **packed**. **empty** là vắng, trái nghĩa. **liveable** dùng cho nơi ở."
+        },
+        {
+          "dang": "Kết hợp từ",
+          "de": "Chọn từ thích hợp điền vào chỗ trống.\n**I leave home at six to avoid the rush ____.**",
+          "buoc": "I leave home at six to avoid the rush ____.\nĐi sớm để tránh lúc đông xe. Từ cần tìm đi cùng rush. || I leave home ^at^ ^six^ to ^avoid^ the ^rush^ ____.\n**rush hour** là giờ cao điểm. || I leave home ^at^ ^six^ to ^avoid^ the ^rush^ *hour<____*.",
+          "dap": "hour | time | day | minute",
+          "vi": "Cụm cố định là **rush hour**. Các từ kia cũng chỉ thời gian nhưng không ghép với **rush** theo nghĩa giờ cao điểm."
+        },
+        {
+          "dang": "Từ loại",
+          "de": "Chọn dạng đúng của từ **entertain**.\n**Young people move to big cities for jobs and ____.**",
+          "buoc": "Young people move to big cities for jobs and ____.\nAnd nối hai từ cùng loại: jobs là danh từ. || Young people move to big cities for ^jobs^ ^and^ ____.\nDanh từ của **entertain** là **entertainment**. || Young people move to big cities for ^jobs^ ^and^ *entertainment<____*.",
+          "dap": "entertainment | entertain | entertaining | entertained",
+          "vi": "Song song với danh từ **jobs** phải là danh từ **entertainment**. **entertaining** là tính từ (thú vị), **entertained** là dạng quá khứ."
+        },
+        {
+          "dang": "Điền từ",
+          "de": "Chọn từ thích hợp điền vào chỗ trống.\n**With clean air and many parks, Da Lat is a very ____ city.**",
+          "buoc": "With clean air and many parks, Da Lat is a very ____ city.\nKhông khí sạch, nhiều công viên: những điều tốt cho người dân. || With ^clean^ ^air^ and many ^parks^, Da Lat is a very ____ city.\nThành phố đáng sống là **liveable** city. || With ^clean^ ^air^ and many ^parks^, Da Lat is a very *liveable<____* city.",
+          "dap": "liveable | congested | polluted | dusty",
+          "vi": "Các dấu hiệu đều tích cực nên chọn **liveable**. Ba từ kia tiêu cực: tắc nghẽn, ô nhiễm, nhiều bụi."
+        },
+        {
+          "dang": "Điền từ",
+          "de": "Chọn từ thích hợp điền vào chỗ trống.\n**There is a lot of noise and dust from the ____ next to our school.**",
+          "buoc": "There is a lot of noise and dust from the ____ next to our school.\nNơi gây ra tiếng ồn và bụi. || There is a lot of ^noise^ and ^dust^ from the ____ next to our school.\nCông trường xây dựng là **construction site**. || There is a lot of ^noise^ and ^dust^ from the *construction site<____* next to our school.",
+          "dap": "construction site | art gallery | public library | leftover",
+          "vi": "**construction site** gây ồn và bụi. Phòng tranh, thư viện là nơi yên tĩnh, còn **leftover** là thức ăn thừa."
+        }
+      ]
+    },
+    {
+      "slug": "unit-2-phat-am",
+      "topic": "unit-2",
+      "nav": "Phát âm Unit 2",
+      "title": "Âm /aʊ/, /əʊ/ và /eə/",
+      "summary": "Xếp từng từ vào đúng cột âm, nghe và tìm từ phát âm khác các từ còn lại.",
+      "rule": {
+        "term": "/aʊ/",
+        "text": "bắt đầu từ a rồi tròn môi: town, house, crowded"
+      },
+      "exercises": [
+        {
+          "kieu": "xep",
+          "de": "Từ nào có phần gạch chân phát âm khác ba từ còn lại?",
+          "tu": "sn[ow] /snəʊ/ 2 | t[ow]n /taʊn/ 1 | cr[ow]ded /ˈkraʊdɪd/ 1 | br[ow]n /braʊn/ 1",
+          "cot": "/aʊ/ | /əʊ/",
+          "dap": "",
+          "vi": "Chữ ow trong **snow** đọc /əʊ/. Ba từ còn lại đọc /aʊ/."
+        },
+        {
+          "kieu": "xep",
+          "de": "Từ nào có phần gạch chân phát âm khác ba từ còn lại?",
+          "tu": "n[ear] /nɪə/ 2 | w[ear] /weə/ 1 | b[ear] /beə/ 1 | p[ear] /peə/ 1",
+          "cot": "/eə/ | /ɪə/",
+          "dap": "",
+          "vi": "**near** đọc /ɪə/. Ba từ **wear**, **bear**, **pear** đọc /eə/."
+        },
+        {
+          "kieu": "xep",
+          "de": "Từ nào có phần gạch chân phát âm khác ba từ còn lại?",
+          "tu": "sh[ou]lder /ˈʃəʊldə/ 2 | h[ou]se /haʊs/ 1 | l[ou]d /laʊd/ 1 | cl[ou]d /klaʊd/ 1",
+          "cot": "/aʊ/ | /əʊ/",
+          "dap": "",
+          "vi": "Chữ ou trong **shoulder** đọc /əʊ/. Ba từ còn lại đọc /aʊ/."
+        },
+        {
+          "kieu": "xep",
+          "de": "Từ nào có phần gạch chân phát âm khác ba từ còn lại?",
+          "tu": "n[ow] /naʊ/ 2 | sh[ow] /ʃəʊ/ 1 | sl[ow] /sləʊ/ 1 | wind[ow] /ˈwɪndəʊ/ 1",
+          "cot": "/əʊ/ | /aʊ/",
+          "dap": "",
+          "vi": "**now** đọc /aʊ/. Ba từ còn lại đọc /əʊ/."
+        },
+        {
+          "kieu": "xep",
+          "de": "Từ nào có phần gạch chân phát âm khác ba từ còn lại?",
+          "tu": "br[oa]d /brɔːd/ 2 | b[oa]t /bəʊt/ 1 | r[oa]d /rəʊd/ 1 | c[oa]t /kəʊt/ 1",
+          "cot": "/əʊ/ | /ɔː/",
+          "dap": "",
+          "vi": "Chữ oa thường đọc /əʊ/. **broad** là ngoại lệ, đọc /ɔː/."
+        }
+      ]
+    },
+    {
+      "slug": "unit-2-ngu-phap",
+      "topic": "unit-2",
+      "nav": "Ngữ pháp Unit 2",
+      "title": "So sánh kép, cụm động từ",
+      "summary": "Câu biến đổi từng bước: các từ tự thêm, bớt, đổi dạng và đổi chỗ, kèm lời giải thích.",
+      "rule": {
+        "term": "So sánh kép",
+        "text": "The + so sánh hơn + S + V, the + so sánh hơn + S + V"
+      },
+      "exercises": [
+        {
+          "dang": "So sánh kép",
+          "de": "Chọn câu nối đúng hai câu đã cho.\n**The city gets bigger. The traffic gets worse.**",
+          "buoc": "The city gets bigger. The traffic gets worse.\nTìm hai so sánh hơn cùng thay đổi. || The city gets ^bigger^. The traffic gets ^worse^.\nĐưa mỗi so sánh hơn lên đầu vế của nó, thêm **the**. || *The* ^bigger^ the city gets, *the* ^worse^ the traffic gets.",
+          "dap": "The bigger the city gets, the worse the traffic gets. | The city gets bigger, the traffic gets the worse. | Bigger the city gets, worse the traffic gets. | The bigger gets the city, the worse gets traffic.",
+          "vi": "Mỗi vế đều có **the** và so sánh hơn đứng đầu, rồi đến chủ ngữ và động từ theo trật tự thường."
+        },
+        {
+          "dang": "So sánh kép",
+          "de": "Chọn cụm từ đúng điền vào chỗ trống.\n**The more modern a city is, ____ life there becomes.**",
+          "buoc": "The more modern a city is, ____ life there becomes.\nVế đầu có the more modern: đây là so sánh kép. || ^The^ ^more^ ^modern^ a city is, ____ life there becomes.\nExpensive là tính từ dài nên dùng **the more expensive**. || ^The^ ^more^ ^modern^ a city is, *the more expensive<____* life there becomes.",
+          "dap": "the more expensive | the most expensive | more expensive | the expensiver",
+          "vi": "Vế sau cũng cần **the** và so sánh hơn. **the most** là so sánh nhất. Tính từ dài không thêm er."
+        },
+        {
+          "dang": "So sánh kép",
+          "de": "Chọn cụm từ đúng điền vào chỗ trống.\n**The earlier we leave, ____ we will get downtown.**",
+          "buoc": "The earlier we leave, ____ we will get downtown.\nVế đầu có the và so sánh hơn. || ^The^ ^earlier^ we leave, ____ we will get downtown.\nSoon là từ ngắn: thêm er thành **the sooner**. || ^The^ ^earlier^ we leave, *the sooner<____* we will get downtown.",
+          "dap": "the sooner | the soonest | sooner | the more soon",
+          "vi": "So sánh kép cần **the** và so sánh hơn: **the sooner**. **soon** có một âm tiết nên không dùng **more**."
+        },
+        {
+          "dang": "Cụm động từ",
+          "de": "Chọn cụm động từ đúng điền vào chỗ trống.\n**It is easy to ____ this city by sky train.**",
+          "buoc": "It is easy to ____ this city by sky train.\nDấu hiệu: bằng tàu điện trên cao. || It is easy to ____ this city ^by^ ^sky^ ^train^.\nĐi lại trong thành phố là **get around**. || It is easy to *get around<____* this city ^by^ ^sky^ ^train^.",
+          "dap": "get around | hang out with | carry out | cut down on",
+          "vi": "**get around** là đi lại. **hang out with** là đi chơi với ai, **carry out** là tiến hành, **cut down on** là cắt giảm."
+        },
+        {
+          "dang": "Cụm động từ",
+          "de": "Chọn câu có nghĩa gần nhất với câu đã cho.\n**We should reduce the use of private cars.**",
+          "buoc": "We should reduce the use of private cars.\nTìm từ cần thay: reduce, giảm bớt. || We should ^reduce^ the use of private cars.\nGiảm bớt là **cut down on**. || We should *cut down on<reduce* the use of private cars.",
+          "dap": "We should cut down on the use of private cars. | We should carry out the use of private cars. | We should get around the use of private cars. | We should hang out with the use of private cars.",
+          "vi": "**cut down on** đồng nghĩa với **reduce**. Ba cụm kia nghĩa là tiến hành, đi lại, đi chơi với."
+        }
+      ]
+    },
+    {
+      "slug": "unit-3-tu-vung",
+      "topic": "unit-3",
+      "nav": "Từ vựng Unit 3",
+      "title": "Từ vựng: Lối sống lành mạnh",
+      "summary": "15 từ của Unit 3 có phiên âm, nghĩa, ví dụ và nút nghe: physical, mental, well-balanced, priority… Tìm dấu hiệu trong câu để chọn đúng từ.",
+      "rule": {
+        "term": "Sức khỏe",
+        "text": "physical health (thể chất), mental health (tinh thần), well-balanced (cân bằng)"
+      },
+      "exercises": [
+        {
+          "dang": "Điền từ",
+          "de": "Chọn từ thích hợp điền vào chỗ trống.\n**Turn off your phone. It is a big ____ when you study.**",
+          "buoc": "Turn off your phone. It is a big ____ when you study.\nPhải tắt điện thoại khi học: nó ảnh hưởng xấu. || ^Turn^ ^off^ your ^phone^. It is a big ____ when you ^study^.\nĐiều gây mất tập trung là **distraction**. || ^Turn^ ^off^ your ^phone^. It is a big *distraction<____* when you ^study^.",
+          "dap": "distraction | priority | deadline | counsellor",
+          "vi": "**distraction** là điều làm mất tập trung. Các từ kia là việc ưu tiên, hạn nộp, người tư vấn."
+        },
+        {
+          "dang": "Kết hợp từ",
+          "de": "Chọn từ thích hợp điền vào chỗ trống.\n**She planned her work carefully to ____ the deadline.**",
+          "buoc": "She planned her work carefully to ____ the deadline.\nCần động từ đi cùng deadline. || She ^planned^ her work carefully to ____ the ^deadline^.\nKịp thời hạn là **meet the deadline**. || She ^planned^ her work carefully to *meet<____* the ^deadline^.",
+          "dap": "meet | miss | see | go",
+          "vi": "**meet a deadline** là hoàn thành đúng hạn. **miss a deadline** là trễ hạn, trái với việc lên kế hoạch cẩn thận."
+        },
+        {
+          "dang": "Từ loại",
+          "de": "Chọn dạng đúng của từ **anxious**.\n**Listening to soft music can reduce your ____.**",
+          "buoc": "Listening to soft music can reduce your ____.\nSau tính từ sở hữu your cần danh từ. || Listening to soft music can ^reduce^ ^your^ ____.\nDanh từ của **anxious** là **anxiety**. || Listening to soft music can ^reduce^ ^your^ *anxiety<____*.",
+          "dap": "anxiety | anxious | anxiously | more anxious",
+          "vi": "Sau **your** phải là danh từ: **anxiety**. **anxious** là tính từ, **anxiously** là trạng từ."
+        },
+        {
+          "dang": "Điền từ",
+          "de": "Chọn từ thích hợp điền vào chỗ trống.\n**If you feel worried, talk to the school ____. She will give you advice.**",
+          "buoc": "If you feel worried, talk to the school ____. She will give you advice.\nĐây là một người ở trường, đưa ra lời khuyên. || If you feel worried, talk to the school ____. ^She^ will ^give^ you ^advice^.\nNgười tư vấn là **counsellor**. || If you feel worried, talk to the school *counsellor<____*. ^She^ will ^give^ you ^advice^.",
+          "dap": "counsellor | assignment | distraction | mood",
+          "vi": "Câu sau có **She** nên cần từ chỉ người: **counsellor**."
+        },
+        {
+          "dang": "Điền từ",
+          "de": "Chọn từ thích hợp điền vào chỗ trống.\n**Sleep and exercise come first for me. Health is my top ____.**",
+          "buoc": "Sleep and exercise come first for me. Health is my top ____.\nCome first: đứng hàng đầu. || Sleep and exercise ^come^ ^first^ for me. Health is my ^top^ ____.\nƯu tiên hàng đầu là **top priority**. || Sleep and exercise ^come^ ^first^ for me. Health is my ^top^ *priority<____*.",
+          "dap": "priority | anxiety | due date | deadline",
+          "vi": "**top priority** là ưu tiên hàng đầu, hợp với **come first**."
+        }
+      ]
+    },
+    {
+      "slug": "unit-3-phat-am",
+      "topic": "unit-3",
+      "nav": "Phát âm Unit 3",
+      "title": "Âm /h/ và /r/",
+      "summary": "Xếp từng từ vào đúng cột âm, nghe và tìm từ phát âm khác các từ còn lại.",
+      "rule": {
+        "term": "/h/",
+        "text": "đẩy hơi nhẹ từ cổ họng: health, habit, who"
+      },
+      "exercises": [
+        {
+          "kieu": "xep",
+          "de": "Từ nào có phần gạch chân phát âm khác ba từ còn lại?",
+          "tu": "[h]our /ˈaʊə/ 2 | [h]ealthy /ˈhelθi/ 1 | [h]abit /ˈhæbɪt/ 1 | [h]appy /ˈhæpi/ 1",
+          "cot": "/h/ | h câm",
+          "dap": "",
+          "vi": "Chữ h trong **hour** không đọc, nên ta nói **an hour**."
+        },
+        {
+          "kieu": "xep",
+          "de": "Từ nào có phần gạch chân phát âm khác ba từ còn lại?",
+          "tu": "[wh]o /huː/ 2 | [wh]en /wen/ 1 | [wh]ite /waɪt/ 1 | [wh]at /wɒt/ 1",
+          "cot": "/w/ | /h/",
+          "dap": "",
+          "vi": "Chữ wh trước o trong **who** đọc /h/. Ba từ còn lại đọc /w/."
+        },
+        {
+          "kieu": "xep",
+          "de": "Từ nào có phần gạch chân phát âm khác ba từ còn lại, theo giọng Anh?",
+          "tu": "wo[r]k /wɜːk/ 2 | [r]elax /rɪˈlæks/ 1 | st[r]ess /stres/ 1 | b[r]eath /breθ/ 1",
+          "cot": "/r/ | r câm",
+          "dap": "",
+          "vi": "Trong **work**, sau r là phụ âm nên giọng Anh không đọc r. Ba từ còn lại có r đứng trước nguyên âm nên đọc /r/."
+        },
+        {
+          "kieu": "xep",
+          "de": "Từ nào có phần gạch chân phát âm khác ba từ còn lại?",
+          "tu": "ve[h]icle /ˈviːəkl/ 2 | be[h]ave /bɪˈheɪv/ 1 | per[h]aps /pəˈhæps/ 1 | un[h]appy /ʌnˈhæpi/ 1",
+          "cot": "/h/ | h câm",
+          "dap": "",
+          "vi": "Chữ h trong **vehicle** không đọc. Ba từ còn lại đọc /h/."
+        },
+        {
+          "kieu": "xep",
+          "de": "Từ nào có phần gạch chân phát âm khác ba từ còn lại?",
+          "tu": "[h]onest /ˈɒnɪst/ 2 | [h]ospital /ˈhɒspɪtl/ 1 | [h]obby /ˈhɒbi/ 1 | [h]omework /ˈhəʊmwɜːk/ 1",
+          "cot": "/h/ | h câm",
+          "dap": "",
+          "vi": "Chữ h trong **honest** không đọc: **an honest person**."
+        }
+      ]
+    },
+    {
+      "slug": "unit-3-ngu-phap",
+      "topic": "unit-3",
+      "nav": "Ngữ pháp Unit 3",
+      "title": "Động từ khuyết thiếu trong câu điều kiện loại 1",
+      "summary": "Câu biến đổi từng bước: các từ tự thêm, bớt, đổi dạng và đổi chỗ, kèm lời giải thích.",
+      "rule": {
+        "term": "Câu điều kiện loại 1",
+        "text": "If + S + V (hiện tại đơn), S + can, must, may, might, should + V"
+      },
+      "exercises": [
+        {
+          "dang": "Chọn động từ khuyết thiếu",
+          "de": "Mẹ cho phép em đi chơi khi đã làm xong bài. Chọn từ đúng.\n**If you finish your homework early, you ____ play badminton.**",
+          "buoc": "If you finish your homework early, you ____ play badminton.\nVế if ở hiện tại đơn: câu điều kiện loại 1. || ^If^ you ^finish^ your homework early, you ____ play badminton.\nCho phép làm gì thì dùng **can**. || ^If^ you ^finish^ your homework early, you *can<____* play badminton.",
+          "dap": "can | must | mustn’t | needn’t",
+          "vi": "Cho phép thì dùng **can**. **must** là bắt buộc, **mustn’t** là cấm, **needn’t** là không cần."
+        },
+        {
+          "dang": "Chọn động từ khuyết thiếu",
+          "de": "Em khuyên bạn đang mệt. Chọn từ đúng.\n**If you feel tired, you ____ go to bed earlier.**",
+          "buoc": "If you feel tired, you ____ go to bed earlier.\nVế if ở hiện tại đơn, vế sau là lời khuyên. || ^If^ you ^feel^ ^tired^, you ____ go to bed earlier.\nLời khuyên dùng **should**. || ^If^ you ^feel^ ^tired^, you *should<____* go to bed earlier.",
+          "dap": "should | shouldn’t | might not | can’t",
+          "vi": "Khuyên nên làm thì dùng **should**. Ba lựa chọn kia mang nghĩa phủ định, không hợp lời khuyên đi ngủ sớm."
+        },
+        {
+          "dang": "Chọn động từ khuyết thiếu",
+          "de": "Đây là điều kiện bắt buộc để vào phòng thi. Chọn từ đúng.\n**If you want to enter the exam room, you ____ show your student card.**",
+          "buoc": "If you want to enter the exam room, you ____ show your student card.\nQuy định của phòng thi: bắt buộc. || ^If^ you ^want^ to enter the ^exam^ ^room^, you ____ show your student card.\nBắt buộc dùng **must**. || ^If^ you ^want^ to enter the ^exam^ ^room^, you *must<____* show your student card.",
+          "dap": "must | might | mustn’t | could",
+          "vi": "Quy định bắt buộc dùng **must**. **might** và **could** chỉ khả năng, **mustn’t** là cấm."
+        },
+        {
+          "dang": "Viết lại câu",
+          "de": "Chọn câu viết lại đúng, nghĩa không đổi.\n**Eat breakfast, or you may feel hungry in class.**",
+          "buoc": "Eat breakfast, or you may feel hungry in class.\nOr nghĩa là nếu không thì. Đổi thành vế if ở dạng phủ định. || Eat breakfast, ^or^ you may feel hungry in class.\nThêm **If you don’t** trước động từ, bỏ **or**. || *If* *you* *don’t* eat breakfast, you may feel hungry in class.",
+          "dap": "If you don’t eat breakfast, you may feel hungry in class. | If you eat breakfast, you may feel hungry in class. | If you won’t eat breakfast, you may feel hungry in class. | If you didn’t eat breakfast, you may feel hungry in class.",
+          "vi": "Mệnh lệnh đi với **or** đổi thành **If you don’t**. Vế if dùng hiện tại đơn, không dùng **won’t** hay **didn’t**."
+        },
+        {
+          "dang": "Dạng của động từ",
+          "de": "Chọn dạng đúng của động từ **manage**.\n**If Lan ____ her time well, she can join the music club.**",
+          "buoc": "If Lan ____ her time well, she can join the music club.\nVế chính có can: câu điều kiện loại 1, vế if ở hiện tại đơn. || ^If^ ^Lan^ ____ her time well, she ^can^ join the music club.\nChủ ngữ Lan là ngôi thứ ba số ít nên động từ thêm s: **manages**. || ^If^ ^Lan^ *manages<____* her time well, she ^can^ join the music club.",
+          "dap": "manages | manage | will manage | managed",
+          "vi": "Vế **if** dùng hiện tại đơn, không dùng **will**. Chủ ngữ **Lan** số ít nên động từ thêm s."
+        }
+      ]
+    },
+    {
+      "slug": "unit-4-tu-vung",
+      "topic": "unit-4",
+      "nav": "Từ vựng Unit 4",
+      "title": "Từ vựng: Nhớ về quá khứ",
+      "summary": "15 từ của Unit 4 có phiên âm, nghĩa, ví dụ và nút nghe: ancient, heritage, monument, castle… Tìm dấu hiệu trong câu để chọn đúng từ.",
+      "rule": {
+        "term": "Di sản",
+        "text": "heritage (di sản), monument (công trình tưởng niệm), castle (lâu đài), temple (đền)"
+      },
+      "exercises": [
+        {
+          "dang": "Điền từ",
+          "de": "Chọn từ thích hợp điền vào chỗ trống.\n**On this day, we ____ to the soldiers who died for our country.**",
+          "buoc": "On this day, we ____ to the soldiers who died for our country.\nNgười được nhắc đến là các liệt sĩ, sau chỗ trống có to. || On this day, we ____ ^to^ the ^soldiers^ who ^died^ for our country.\nTỏ lòng tôn kính là **pay tribute to**. || On this day, we *pay tribute<____* ^to^ the ^soldiers^ who ^died^ for our country.",
+          "dap": "pay tribute | take a photo | go barefoot | give orders",
+          "vi": "**pay tribute to** là tưởng nhớ, tôn vinh. Ba cụm kia là chụp ảnh, đi chân trần, ra lệnh."
+        },
+        {
+          "dang": "Từ loại",
+          "de": "Chọn dạng đúng của từ **magnificence**.\n**The king lived in a ____ castle on the hill.**",
+          "buoc": "The king lived in a ____ castle on the hill.\nĐứng giữa a và danh từ castle: cần tính từ. || The king lived in ^a^ ____ ^castle^ on the hill.\nTính từ của **magnificence** là **magnificent**. || The king lived in ^a^ *magnificent<____* ^castle^ on the hill.",
+          "dap": "magnificent | magnificence | magnificently | magnify",
+          "vi": "Trước danh từ **castle** cần tính từ **magnificent**. **magnificently** là trạng từ, **magnify** là động từ (phóng to)."
+        },
+        {
+          "dang": "Điền từ",
+          "de": "Chọn từ thích hợp điền vào chỗ trống.\n**The recipe has been in my family for four ____.**",
+          "buoc": "The recipe has been in my family for four ____.\nCó số đếm four nên cần danh từ số nhiều chỉ khoảng thời gian của gia đình. || The recipe has been in my ^family^ for ^four^ ____.\nBốn thế hệ là **four generations**. || The recipe has been in my ^family^ for ^four^ *generations<____*.",
+          "dap": "generations | monuments | temples | castles",
+          "vi": "Công thức nấu ăn truyền qua các thế hệ: **generations**. Ba từ kia là công trình."
+        },
+        {
+          "dang": "Động từ dễ nhầm",
+          "de": "Chọn dạng đúng của động từ.\n**The hospital was ____ in 1902 by a famous doctor.**",
+          "buoc": "The hospital was ____ in 1902 by a famous doctor.\nCâu bị động: was và quá khứ phân từ. Nghĩa cần là thành lập. || The hospital ^was^ ____ in 1902 ^by^ a famous doctor.\n**found** (thành lập) là động từ có quy tắc nên dùng **founded**. || The hospital ^was^ *founded<____* in 1902 ^by^ a famous doctor.",
+          "dap": "founded | found | finding | find",
+          "vi": "**found, founded, founded** là thành lập. **find, found, found** là tìm thấy, không hợp nghĩa ở đây."
+        },
+        {
+          "dang": "Từ đồng nghĩa",
+          "de": "Chọn từ có nghĩa gần nhất với từ gạch chân.\n**Hoi An is an [ancient] town in central Viet Nam.**",
+          "buoc": "Hoi An is an ancient town in central Viet Nam.\nTừ cần thay: ancient, đã có từ rất lâu. || Hoi An is an ^ancient^ town in central Viet Nam.\nTừ gần nghĩa là **very old**. || Hoi An is a *very old<ancient* town in central Viet Nam.",
+          "dap": "very old | very small | very noisy | very modern",
+          "vi": "**ancient** nghĩa là rất cổ. **very modern** là trái nghĩa."
+        }
+      ]
+    },
+    {
+      "slug": "unit-4-phat-am",
+      "topic": "unit-4",
+      "nav": "Phát âm Unit 4",
+      "title": "Âm /m/ và /l/",
+      "summary": "Xếp từng từ vào đúng cột âm, nghe và tìm từ phát âm khác các từ còn lại.",
+      "rule": {
+        "term": "/m/",
+        "text": "hai môi khép, hơi ra đường mũi: milk, monument, calm"
+      },
+      "exercises": [
+        {
+          "kieu": "xep",
+          "de": "Từ nào có phần gạch chân phát âm khác ba từ còn lại?",
+          "tu": "wa[l]k /wɔːk/ 2 | tru[l]y /ˈtruːli/ 1 | o[l]d /əʊld/ 1 | bui[l]d /bɪld/ 1",
+          "cot": "/l/ | l câm",
+          "dap": "",
+          "vi": "Chữ l trong **walk** không đọc, giống **talk**. Ba từ còn lại đọc /l/."
+        },
+        {
+          "kieu": "xep",
+          "de": "Từ nào có phần gạch chân phát âm khác ba từ còn lại?",
+          "tu": "ca[l]m /kɑːm/ 2 | he[l]p /help/ 1 | mi[l]k /mɪlk/ 1 | wor[l]d /wɜːld/ 1",
+          "cot": "/l/ | l câm",
+          "dap": "",
+          "vi": "Chữ l trong **calm** không đọc. Ba từ còn lại đọc /l/."
+        },
+        {
+          "kieu": "xep",
+          "de": "Từ nào có phần gạch chân phát âm khác ba từ còn lại?",
+          "tu": "autum[n] /ˈɔːtəm/ 2 | tow[n] /taʊn/ 1 | garde[n] /ˈɡɑːdn/ 1 | ru[n] /rʌn/ 1",
+          "cot": "/n/ | n câm",
+          "dap": "",
+          "vi": "Từ **autumn** kết thúc bằng âm /m/, chữ n không đọc."
+        },
+        {
+          "kieu": "xep",
+          "de": "Từ nào có phần gạch chân phát âm khác ba từ còn lại?",
+          "tu": "num[b]er /ˈnʌmbə/ 2 | clim[b] /klaɪm/ 1 | com[b] /kəʊm/ 1 | lam[b] /læm/ 1",
+          "cot": "b câm | /b/",
+          "dap": "",
+          "vi": "Chữ b sau m ở cuối từ không đọc. Trong **number**, b ở giữa từ nên đọc /b/."
+        },
+        {
+          "kieu": "xep",
+          "de": "Từ nào có phần gạch chân phát âm khác ba từ còn lại?",
+          "tu": "cou[l]d /kʊd/ 2 | go[l]d /ɡəʊld/ 1 | fie[l]d /fiːld/ 1 | chi[l]d /tʃaɪld/ 1",
+          "cot": "/l/ | l câm",
+          "dap": "",
+          "vi": "Chữ l trong **could**, **would**, **should** không đọc."
+        }
+      ]
+    },
+    {
+      "slug": "unit-4-ngu-phap",
+      "topic": "unit-4",
+      "nav": "Ngữ pháp Unit 4",
+      "title": "Quá khứ tiếp diễn, câu ước với wish",
+      "summary": "Câu biến đổi từng bước: các từ tự thêm, bớt, đổi dạng và đổi chỗ, kèm lời giải thích.",
+      "rule": {
+        "term": "Quá khứ tiếp diễn",
+        "text": "S + was, were + V-ing"
+      },
+      "exercises": [
+        {
+          "dang": "Quá khứ tiếp diễn",
+          "de": "Chọn dạng đúng của động từ **watch**.\n**At eight o’clock last night, we ____ a film about old Ha Noi.**",
+          "buoc": "At eight o’clock last night, we ____ a film about old Ha Noi.\nCó một thời điểm xác định trong quá khứ. || ^At^ ^eight^ ^o’clock^ ^last^ ^night^, we ____ a film about old Ha Noi.\nHành động đang diễn ra lúc đó: quá khứ tiếp diễn. Chủ ngữ we đi với **were**. || ^At^ ^eight^ ^o’clock^ ^last^ ^night^, we *were watching<____* a film about old Ha Noi.",
+          "dap": "were watching | was watching | are watching | watch",
+          "vi": "Thời điểm cụ thể trong quá khứ dùng quá khứ tiếp diễn. **we** đi với **were**."
+        },
+        {
+          "dang": "When và while",
+          "de": "Chọn dạng đúng của động từ **ring**.\n**My grandma was telling a story when the phone ____.**",
+          "buoc": "My grandma was telling a story when the phone ____.\nHành động dài đang diễn ra: was telling. || My grandma ^was^ ^telling^ a story ^when^ the phone ____.\nHành động ngắn xen vào chia quá khứ đơn: **rang**. || My grandma ^was^ ^telling^ a story ^when^ the phone *rang<____*.",
+          "dap": "rang | was ringing | rings | has rung",
+          "vi": "Hành động ngắn xen vào hành động đang diễn ra dùng quá khứ đơn: **rang**."
+        },
+        {
+          "dang": "When và while",
+          "de": "Chọn cách nối đúng hai câu, dùng **while**.\n**We were visiting the temple. It started to rain.**",
+          "buoc": "We were visiting the temple. It started to rain.\nHành động dài đi sau **while**. || We ^were^ ^visiting^ the temple. It started to rain.\nThêm **while** trước hành động dài, nối hai vế bằng dấu phẩy. || *While* we ^were^ ^visiting^ the temple, it started to rain.",
+          "dap": "While we were visiting the temple, it started to rain. | While we visited the temple, it was starting to rain. | While it started to rain, we visited the temple. | While we are visiting the temple, it started to rain.",
+          "vi": "Sau **while** là hành động dài ở quá khứ tiếp diễn, hành động ngắn ở quá khứ đơn."
+        },
+        {
+          "dang": "Câu ước với wish",
+          "de": "Chọn câu ước đúng với tình huống.\n**I don’t live in an ancient town.** (Em muốn điều ngược lại.)",
+          "buoc": "I don’t live in an ancient town.\nSự thật ở hiện tại, dạng phủ định. || I ^don’t^ ^live^ in an ancient town.\nƯớc điều ngược lại: thêm **I wish**, chuyển thành khẳng định. || *I* *wish* I live in an ancient town.\nLùi động từ về quá khứ đơn: **lived**. || *I* *wish* I *lived<live* in an ancient town.",
+          "dap": "I wish I lived in an ancient town. | I wish I live in an ancient town. | I wish I didn’t live in an ancient town. | I wish I will live in an ancient town.",
+          "vi": "Ước trái với hiện tại dùng **wish** và quá khứ đơn, ý ngược với sự thật."
+        },
+        {
+          "dang": "Câu ước với wish",
+          "de": "Chọn câu ước đúng với tình huống.\n**My grandfather is not here with us.** (Em muốn điều ngược lại.)",
+          "buoc": "My grandfather is not here with us.\nSự thật ở hiện tại, có động từ to be. || My grandfather ^is^ ^not^ here with us.\nƯớc điều ngược lại: thêm **I wish**, bỏ not. || *I* *wish* my grandfather ^is^ ~not~ here with us.\nSau wish dùng **were** cho mọi ngôi. || *I* *wish* my grandfather *were<is* here with us.",
+          "dap": "I wish my grandfather were here with us. | I wish my grandfather is here with us. | I wish my grandfather weren’t here with us. | I wish my grandfather will be here with us.",
+          "vi": "Sau **wish** động từ **to be** thường dùng **were** cho mọi ngôi."
+        }
+      ]
+    },
+    {
+      "slug": "unit-5-tu-vung",
+      "topic": "unit-5",
+      "nav": "Từ vựng Unit 5",
+      "title": "Từ vựng: Những trải nghiệm",
+      "summary": "15 từ của Unit 5 có phiên âm, nghĩa, ví dụ và nút nghe: memorable, amazing, brilliant, exhilarating… Tìm dấu hiệu trong câu để chọn đúng từ.",
+      "rule": {
+        "term": "Tính từ khen",
+        "text": "amazing, brilliant, exhilarating, thrilling, memorable"
+      },
+      "exercises": [
+        {
+          "dang": "Tính từ đuôi ed và ing",
+          "de": "Chọn từ thích hợp điền vào chỗ trống.\n**I called my teacher Mum by mistake. It was so ____!**",
+          "buoc": "I called my teacher Mum by mistake. It was so ____!\nChủ ngữ It là sự việc, không phải người. || I called my teacher Mum ^by^ ^mistake^. ^It^ was so ____!\nSự việc gây cảm giác dùng đuôi ing: **embarrassing**. || I called my teacher Mum ^by^ ^mistake^. ^It^ was so *embarrassing<____*!",
+          "dap": "embarrassing | embarrassed | embarrass | embarrassment",
+          "vi": "**It** chỉ sự việc nên dùng **embarrassing**. **embarrassed** dùng cho người cảm thấy xấu hổ."
+        },
+        {
+          "dang": "Điền từ",
+          "de": "Chọn từ thích hợp điền vào chỗ trống.\n**We will never forget that trip. It was really ____.**",
+          "buoc": "We will never forget that trip. It was really ____.\nNever forget: không bao giờ quên. || We will ^never^ ^forget^ that trip. It was really ____.\nĐáng nhớ là **memorable**. || We will ^never^ ^forget^ that trip. It was really *memorable<____*.",
+          "dap": "memorable | helpless | boring | unpleasant",
+          "vi": "**never forget** ứng với **memorable** (đáng nhớ). Ba từ kia không nói về việc nhớ lâu."
+        },
+        {
+          "dang": "Điền từ",
+          "de": "Chọn từ thích hợp điền vào chỗ trống.\n**The national park is famous for its ____, especially rare monkeys and birds.**",
+          "buoc": "The national park is famous for its ____, especially rare monkeys and birds.\nVí dụ đi kèm là khỉ và chim: động vật. || The national park is famous for its ____, especially rare ^monkeys^ and ^birds^.\nHệ động vật là **fauna**. || The national park is famous for its *fauna<____*, especially rare ^monkeys^ and ^birds^.",
+          "dap": "fauna | flora | seabed | campus",
+          "vi": "**fauna** là động vật, **flora** là thực vật. **seabed** là đáy biển, **campus** là khuôn viên trường."
+        },
+        {
+          "dang": "Từ loại",
+          "de": "Chọn dạng đúng của từ **confident**.\n**Speaking in front of the class gave me more ____.**",
+          "buoc": "Speaking in front of the class gave me more ____.\nGave me more: cho tôi thêm cái gì, cần danh từ. || Speaking in front of the class ^gave^ ^me^ ^more^ ____.\nDanh từ của **confident** là **confidence**. || Speaking in front of the class ^gave^ ^me^ ^more^ *confidence<____*.",
+          "dap": "confidence | confident | confidently | confide",
+          "vi": "Sau **gave me more** cần danh từ: **confidence**. **confident** là tính từ, **confidently** là trạng từ."
+        },
+        {
+          "dang": "Điền từ",
+          "de": "Chọn từ thích hợp điền vào chỗ trống.\n**We went ____ and saw many colourful fish near the coral reef.**",
+          "buoc": "We went ____ and saw many colourful fish near the coral reef.\nSau went cần hoạt động đuôi ing, nơi có cá và san hô. || We ^went^ ____ and saw many colourful ^fish^ near the ^coral^ ^reef^.\nLặn có ống thở là **snorkelling**. || We ^went^ *snorkelling<____* and saw many colourful ^fish^ near the ^coral^ ^reef^.",
+          "dap": "snorkelling | camping | cycling | shopping",
+          "vi": "Muốn nhìn thấy cá gần rạn san hô thì đi **snorkelling**. Ba hoạt động kia ở trên bờ."
+        }
+      ]
+    },
+    {
+      "slug": "unit-5-phat-am",
+      "topic": "unit-5",
+      "nav": "Phát âm Unit 5",
+      "title": "Âm /j/ và /w/",
+      "summary": "Xếp từng từ vào đúng cột âm, nghe và tìm từ phát âm khác các từ còn lại.",
+      "rule": {
+        "term": "/j/",
+        "text": "lưỡi nâng gần vòm miệng, giống âm d nhẹ của miền Nam: yes, use, music"
+      },
+      "exercises": [
+        {
+          "kieu": "xep",
+          "de": "Từ nào có phần gạch chân phát âm khác ba từ còn lại?",
+          "tu": "[u]mbrella /ʌmˈbrelə/ 2 | [u]niversity /ˌjuːnɪˈvɜːsəti/ 1 | [u]seful /ˈjuːsfl/ 1 | [u]nit /ˈjuːnɪt/ 1",
+          "cot": "/juː/ | /ʌ/",
+          "dap": "",
+          "vi": "**umbrella** bắt đầu bằng nguyên âm /ʌ/ nên nói **an umbrella**. Ba từ còn lại bắt đầu bằng /j/ nên nói **a unit**."
+        },
+        {
+          "kieu": "xep",
+          "de": "Từ nào có phần gạch chân phát âm khác ba từ còn lại?",
+          "tu": "[w]rite /raɪt/ 2 | [w]ater /ˈwɔːtə/ 1 | [w]indow /ˈwɪndəʊ/ 1 | [w]onderful /ˈwʌndəfl/ 1",
+          "cot": "/w/ | w câm",
+          "dap": "",
+          "vi": "Chữ w trước r không đọc: **write**, **wrong**."
+        },
+        {
+          "kieu": "xep",
+          "de": "Từ nào có phần gạch chân phát âm khác ba từ còn lại?",
+          "tu": "ans[w]er /ˈɑːnsə/ 2 | s[w]im /swɪm/ 1 | t[w]elve /twelv/ 1 | a[w]ay /əˈweɪ/ 1",
+          "cot": "/w/ | w câm",
+          "dap": "",
+          "vi": "Chữ w trong **answer** không đọc. Ba từ còn lại đọc /w/."
+        },
+        {
+          "kieu": "xep",
+          "de": "Từ nào có phần gạch chân phát âm khác ba từ còn lại?",
+          "tu": "[o]ne /wʌn/ 2 | [o]nly /ˈəʊnli/ 1 | [o]pen /ˈəʊpən/ 1 | [o]ver /ˈəʊvə/ 1",
+          "cot": "/əʊ/ | /wʌ/",
+          "dap": "",
+          "vi": "**one** bắt đầu bằng âm /w/ dù viết bằng chữ o, nên nói **a one-day trip**."
+        },
+        {
+          "kieu": "xep",
+          "de": "Từ nào có phần gạch chân phát âm khác ba từ còn lại?",
+          "tu": "r[u]de /ruːd/ 2 | m[u]sic /ˈmjuːzɪk/ 1 | h[u]ge /hjuːdʒ/ 1 | c[u]te /kjuːt/ 1",
+          "cot": "/juː/ | /uː/",
+          "dap": "",
+          "vi": "Sau r, chữ u đọc /uː/, không có /j/. Ba từ còn lại đọc /juː/."
+        }
+      ]
+    },
+    {
+      "slug": "unit-5-ngu-phap",
+      "topic": "unit-5",
+      "nav": "Ngữ pháp Unit 5",
+      "title": "Thì hiện tại hoàn thành",
+      "summary": "Câu biến đổi từng bước: các từ tự thêm, bớt, đổi dạng và đổi chỗ, kèm lời giải thích.",
+      "rule": {
+        "term": "Hiện tại hoàn thành",
+        "text": "S + have, has + V3"
+      },
+      "exercises": [
+        {
+          "dang": "for và since",
+          "de": "Chọn từ đúng điền vào chỗ trống.\n**My sister has learned to dance ____ 2022.**",
+          "buoc": "My sister has learned to dance ____ 2022.\n2022 là một mốc thời gian. || My sister ^has^ ^learned^ to dance ____ ^2022^.\nTrước mốc thời gian dùng **since**. || My sister ^has^ ^learned^ to dance *since<____* ^2022^.",
+          "dap": "since | for | in | ago",
+          "vi": "**since** đi với mốc thời gian, **for** đi với khoảng thời gian. **in 2022** đi với quá khứ đơn, không đi với hiện tại hoàn thành."
+        },
+        {
+          "dang": "Dạng của động từ",
+          "de": "Chọn dạng đúng của động từ **see**.\n**I ____ never ____ such a beautiful coral reef before.**",
+          "buoc": "I ____ never ____ such a beautiful coral reef before.\nNever và before: trải nghiệm từ trước tới nay. || I ____ ^never^ ____ such a beautiful coral reef ^before^.\nChủ ngữ I đi với **have**, động từ see ở dạng V3 là **seen**. || I *have<____* ^never^ *seen<____* such a beautiful coral reef ^before^.",
+          "dap": "have … seen | have … saw | has … seen | am … seeing",
+          "vi": "Hiện tại hoàn thành: **have** và V3. V3 của **see** là **seen**, còn **saw** là quá khứ đơn."
+        },
+        {
+          "dang": "Viết lại câu",
+          "de": "Chọn câu viết lại đúng, nghĩa không đổi.\n**I have never eaten this dish before.**",
+          "buoc": "I have never eaten this dish before.\nChưa từng ăn trước đây, tức là lần này là lần đầu. || I have ^never^ eaten this dish ^before^.\nMở đầu bằng **This is the first time**, bỏ never và before. || *This* *is* *the* *first* *time* I have eaten this dish.",
+          "dap": "This is the first time I have eaten this dish. | This is the first time I ate this dish. | This is the first time I eat this dish. | This is the first time I haven’t eaten this dish.",
+          "vi": "Sau **This is the first time** dùng hiện tại hoàn thành ở dạng khẳng định."
+        },
+        {
+          "dang": "for và since",
+          "de": "Chọn câu viết lại đúng, nghĩa không đổi.\n**He started working here five years ago.**",
+          "buoc": "He started working here five years ago.\nBắt đầu 5 năm trước và nay vẫn làm. || He ^started^ working here ^five^ ^years^ ^ago^.\nViệc còn kéo dài: đổi sang hiện tại hoàn thành. || He *has* *worked<working* here five years ~ago~.\nKhoảng thời gian đi với **for**, bỏ ago. || He *has* *worked* here *for* five years.",
+          "dap": "He has worked here for five years. | He has worked here since five years. | He worked here for five years ago. | He has worked here five years ago.",
+          "vi": "Khoảng thời gian đi với **for**. **ago** không dùng với hiện tại hoàn thành."
+        },
+        {
+          "dang": "been và gone",
+          "de": "Chọn từ đúng điền vào chỗ trống.\n**Nam is not at home. He has ____ to the campsite.**",
+          "buoc": "Nam is not at home. He has ____ to the campsite.\nNam không có ở nhà: đã đi và chưa về. || Nam ^is^ ^not^ ^at^ ^home^. He ^has^ ____ to the campsite.\nĐã đi, chưa về dùng **gone to**. || Nam ^is^ ^not^ ^at^ ^home^. He ^has^ *gone<____* to the campsite.",
+          "dap": "gone | been | went | go",
+          "vi": "**has gone to**: đã đi, chưa về. **has been to**: đã từng đến và đã về. **went** không đứng sau **has**."
+        }
+      ]
+    },
+    {
+      "slug": "unit-6-tu-vung",
+      "topic": "unit-6",
+      "nav": "Từ vựng Unit 6",
+      "title": "Từ vựng: Lối sống người Việt xưa và nay",
+      "summary": "15 từ của Unit 6 có phiên âm, nghĩa, ví dụ và nút nghe: extended family, nuclear family, generation gap, privacy… Tìm dấu hiệu trong câu để chọn đúng từ.",
+      "rule": {
+        "term": "Gia đình",
+        "text": "nuclear family (gia đình hai thế hệ), extended family (gia đình nhiều thế hệ)"
+      },
+      "exercises": [
+        {
+          "dang": "Điền từ",
+          "de": "Chọn từ thích hợp điền vào chỗ trống.\n**My grandparents, parents, uncle and I live together. We are an ____ family.**",
+          "buoc": "My grandparents, parents, uncle and I live together. We are an ____ family.\nÔng bà, bố mẹ, chú cùng sống: nhiều thế hệ. || My ^grandparents^, ^parents^, ^uncle^ and I live together. We are an ____ family.\nGia đình nhiều thế hệ là **extended family**. || My ^grandparents^, ^parents^, ^uncle^ and I live together. We are an *extended<____* family.",
+          "dap": "extended | nuclear | small | private",
+          "vi": "**extended family** có ông bà, chú bác cùng sống. **nuclear family** chỉ có bố mẹ và con."
+        },
+        {
+          "dang": "Từ loại",
+          "de": "Chọn dạng đúng của từ **private**.\n**Please knock on my door. I need some ____.**",
+          "buoc": "Please knock on my door. I need some ____.\nSau need some cần danh từ. || Please ^knock^ on my door. I ^need^ ^some^ ____.\nDanh từ của **private** là **privacy**. || Please ^knock^ on my door. I ^need^ ^some^ *privacy<____*.",
+          "dap": "privacy | private | privately | privatise",
+          "vi": "Sau **some** cần danh từ: **privacy** (sự riêng tư)."
+        },
+        {
+          "dang": "Từ trái nghĩa",
+          "de": "Chọn từ trái nghĩa với từ gạch chân.\n**Young children are [dependent] on their parents.**",
+          "buoc": "Young children are dependent on their parents.\nTừ gốc nghĩa là phụ thuộc. || Young children are ^dependent^ on their parents.\nThêm tiền tố in để có nghĩa ngược lại: **independent**. || Adults are usually *independent<dependent* of their parents.",
+          "dap": "independent | democratic | helpful | traditional",
+          "vi": "**independent** (tự lập) trái nghĩa với **dependent** (phụ thuộc). Chú ý giới từ: **dependent on**, **independent of**."
+        },
+        {
+          "dang": "Điền từ",
+          "de": "Chọn từ thích hợp điền vào chỗ trống.\n**Emails and messages have ____ handwritten letters.**",
+          "buoc": "Emails and messages have ____ handwritten letters.\nThư điện tử dùng thay cho thư tay. || ^Emails^ and ^messages^ have ____ ^handwritten^ ^letters^.\nThay thế là **replace**, V3 là **replaced**. || ^Emails^ and ^messages^ have *replaced<____* ^handwritten^ ^letters^.",
+          "dap": "replaced | memorised | pursued | worshipped",
+          "vi": "**replace** là thay thế. Ba từ kia là học thuộc, theo đuổi, thờ cúng."
+        },
+        {
+          "dang": "Điền từ",
+          "de": "Chọn từ thích hợp điền vào chỗ trống.\n**My parents and I often disagree about clothes and music. It is a ____.**",
+          "buoc": "My parents and I often disagree about clothes and music. It is a ____.\nBố mẹ và con hay bất đồng ý kiến. || My ^parents^ and I often ^disagree^ about clothes and music. It is a ____.\nKhoảng cách thế hệ là **generation gap**. || My ^parents^ and I often ^disagree^ about clothes and music. It is a *generation gap<____*.",
+          "dap": "generation gap | nuclear family | craft village | due date",
+          "vi": "Bất đồng do khác thế hệ là **generation gap**."
+        }
+      ]
+    },
+    {
+      "slug": "unit-6-phat-am",
+      "topic": "unit-6",
+      "nav": "Phát âm Unit 6",
+      "title": "Cụm âm /fl/ và /fr/",
+      "summary": "Xếp từng từ vào đúng cột âm, nghe và tìm từ phát âm khác các từ còn lại.",
+      "rule": {
+        "term": "/fl/",
+        "text": "răng trên chạm môi dưới, rồi đưa đầu lưỡi lên chân răng: flower, fly"
+      },
+      "exercises": [
+        {
+          "kieu": "xep",
+          "de": "Từ nào có cụm phụ âm gạch chân phát âm khác ba từ còn lại?",
+          "tu": "[fr]eedom /ˈfriːdəm/ 2 | [fl]ower /ˈflaʊə/ 1 | [fl]exible /ˈfleksəbl/ 1 | [fl]oor /flɔː/ 1",
+          "cot": "/fl/ | /fr/",
+          "dap": "",
+          "vi": "**freedom** bắt đầu bằng /fr/. Ba từ còn lại bắt đầu bằng /fl/."
+        },
+        {
+          "kieu": "xep",
+          "de": "Từ nào có cụm phụ âm gạch chân phát âm khác ba từ còn lại?",
+          "tu": "[fl]uent /ˈfluːənt/ 2 | [fr]ont /frʌnt/ 1 | [fr]esh /freʃ/ 1 | [fr]iendly /ˈfrendli/ 1",
+          "cot": "/fr/ | /fl/",
+          "dap": "",
+          "vi": "**fluent** bắt đầu bằng /fl/. Ba từ còn lại bắt đầu bằng /fr/."
+        },
+        {
+          "kieu": "xep",
+          "de": "Từ nào có nguyên âm gạch chân phát âm khác ba từ còn lại?",
+          "tu": "fl[oo]d /flʌd/ 2 | fl[u]te /fluːt/ 1 | fr[ui]t /fruːt/ 1 | fl[u]ent /ˈfluːənt/ 1",
+          "cot": "/uː/ | /ʌ/",
+          "dap": "",
+          "vi": "**flood** đọc /ʌ/, giống **blood**. Ba từ còn lại đọc /uː/."
+        },
+        {
+          "kieu": "xep",
+          "de": "Từ nào có nguyên âm gạch chân phát âm khác ba từ còn lại?",
+          "tu": "fr[ie]nd /frend/ 2 | fr[y] /fraɪ/ 1 | fl[y] /flaɪ/ 1 | fl[igh]t /flaɪt/ 1",
+          "cot": "/aɪ/ | /e/",
+          "dap": "",
+          "vi": "**friend** đọc /e/. Ba từ còn lại đọc /aɪ/."
+        },
+        {
+          "kieu": "xep",
+          "de": "Từ nào có nguyên âm gạch chân phát âm khác ba từ còn lại?",
+          "tu": "fl[ow]er /ˈflaʊə/ 2 | fl[ow] /fləʊ/ 1 | fl[oa]t /fləʊt/ 1 | fr[o]zen /ˈfrəʊzn/ 1",
+          "cot": "/əʊ/ | /aʊ/",
+          "dap": "",
+          "vi": "Chữ ow trong **flower** đọc /aʊ/, còn trong **flow** đọc /əʊ/."
+        }
+      ]
+    },
+    {
+      "slug": "unit-6-ngu-phap",
+      "topic": "unit-6",
+      "nav": "Ngữ pháp Unit 6",
+      "title": "Động từ đi với to V và V-ing",
+      "summary": "Câu biến đổi từng bước: các từ tự thêm, bớt, đổi dạng và đổi chỗ, kèm lời giải thích.",
+      "rule": {
+        "term": "Động từ đi với to V",
+        "text": "want, decide, plan, hope, promise, agree, learn, need, would like"
+      },
+      "exercises": [
+        {
+          "dang": "to V hay V-ing",
+          "de": "Chọn dạng đúng của động từ **live**.\n**My brother has decided ____ alone near his university.**",
+          "buoc": "My brother has decided ____ alone near his university.\nĐộng từ đứng trước là decide. || My brother has ^decided^ ____ alone near his university.\n**decide** đi với to V: **to live**. || My brother has ^decided^ *to live<____* alone near his university.",
+          "dap": "to live | living | live | lived",
+          "vi": "**decide to do something**: quyết định làm gì."
+        },
+        {
+          "dang": "to V hay V-ing",
+          "de": "Chọn dạng đúng của động từ **listen**.\n**My grandparents enjoy ____ to folk songs.**",
+          "buoc": "My grandparents enjoy ____ to folk songs.\nĐộng từ đứng trước là enjoy. || My grandparents ^enjoy^ ____ to folk songs.\n**enjoy** đi với V-ing: **listening**. || My grandparents ^enjoy^ *listening<____* to folk songs.",
+          "dap": "listening | to listen | listen | listened",
+          "vi": "**enjoy doing something**: thích làm gì. Không dùng **enjoy to do**."
+        },
+        {
+          "dang": "to V hay V-ing",
+          "de": "Chọn dạng đúng của động từ **use**.\n**Try to avoid ____ your phone at dinner.**",
+          "buoc": "Try to avoid ____ your phone at dinner.\nĐộng từ đứng ngay trước chỗ trống là avoid. || Try to ^avoid^ ____ your phone at dinner.\n**avoid** đi với V-ing: **using**. || Try to ^avoid^ *using<____* your phone at dinner.",
+          "dap": "using | to use | use | used",
+          "vi": "**avoid doing something**: tránh làm gì. **try to** đi với **avoid**, không quyết định dạng của **use**."
+        },
+        {
+          "dang": "Dạng phủ định",
+          "de": "Chọn dạng đúng điền vào chỗ trống.\n**She promised ____ late for the family dinner again.**",
+          "buoc": "She promised ____ late for the family dinner again.\nĐộng từ đứng trước là promise, đi với to V. || She ^promised^ ____ late for the family dinner ^again^.\nHứa không đến muộn: đặt **not** trước to V. || She ^promised^ *not to be<____* late for the family dinner ^again^.",
+          "dap": "not to be | to not being | not being | don’t be",
+          "vi": "**promise to do**, phủ định là **promise not to do**: **not** đứng trước **to**."
+        },
+        {
+          "dang": "Hai động từ trong một câu",
+          "de": "Chọn cặp từ đúng điền vào hai chỗ trống.\n**I want ____ the piano, and I don’t mind ____ every day.**",
+          "buoc": "I want ____ the piano, and I don’t mind ____ every day.\nChỗ thứ nhất theo sau want, chỗ thứ hai theo sau mind. || I ^want^ ____ the piano, and I don’t ^mind^ ____ every day.\n**want** đi với to V. || I ^want^ *to learn<____* the piano, and I don’t ^mind^ ____ every day.\n**mind** đi với V-ing. || I ^want^ *to learn* the piano, and I don’t ^mind^ *practising<____* every day.",
+          "dap": "to learn … practising | learning … to practise | to learn … to practise | learning … practising",
+          "vi": "**want to do** và **mind doing**. Phải đúng cả hai chỗ."
+        }
+      ]
+    },
+    {
+      "slug": "unit-7-tu-vung",
+      "topic": "unit-7",
+      "nav": "Từ vựng Unit 7",
+      "title": "Từ vựng: Kì quan thiên nhiên thế giới",
+      "summary": "15 từ của Unit 7 có phiên âm, nghĩa, ví dụ và nút nghe: natural wonder, landscape, peak, majestic… Tìm dấu hiệu trong câu để chọn đúng từ.",
+      "rule": {
+        "term": "Tả cảnh đẹp",
+        "text": "majestic (hùng vĩ), breathtaking, world-famous; paradise (thiên đường)"
+      },
+      "exercises": [
+        {
+          "dang": "Điền từ",
+          "de": "Chọn từ thích hợp điền vào chỗ trống.\n**The festival is held every year. It is an ____ event.**",
+          "buoc": "The festival is held every year. It is an ____ event.\nEvery year: mỗi năm một lần. || The festival is held ^every^ ^year^. It is an ____ event.\nHằng năm là **annual**. || The festival is held ^every^ ^year^. It is an *annual<____* event.",
+          "dap": "annual | urgent | unpleasant | ancient",
+          "vi": "**annual** nghĩa là diễn ra mỗi năm một lần. **urgent** là khẩn cấp, **unpleasant** là khó chịu, **ancient** là cổ xưa."
+        },
+        {
+          "dang": "Từ loại",
+          "de": "Chọn dạng đúng của từ **explore**.\n**A famous ____ discovered this cave in 1991.**",
+          "buoc": "A famous ____ discovered this cave in 1991.\nChủ ngữ của discovered phải là người. || A famous ____ ^discovered^ this cave in 1991.\nNgười đi khám phá là **explorer**. || A famous *explorer<____* ^discovered^ this cave in 1991.",
+          "dap": "explorer | exploration | explore | exploring",
+          "vi": "Cần danh từ chỉ người: **explorer**. **exploration** là việc thám hiểm, không thể tự phát hiện ra hang."
+        },
+        {
+          "dang": "Điền từ",
+          "de": "Chọn từ thích hợp điền vào chỗ trống.\n**You cannot enter the reserve without a ____ from the park office.**",
+          "buoc": "You cannot enter the reserve without a ____ from the park office.\nPhải có thứ này do văn phòng cấp mới được vào. || You ^cannot^ ^enter^ the reserve ^without^ a ____ from the park ^office^.\nGiấy phép là **permit**. || You ^cannot^ ^enter^ the reserve ^without^ a *permit<____* from the park ^office^.",
+          "dap": "permit | peak | landscape | paradise",
+          "vi": "**permit** là giấy phép. Các từ kia là đỉnh núi, phong cảnh, thiên đường."
+        },
+        {
+          "dang": "Điền từ",
+          "de": "Chọn từ thích hợp điền vào chỗ trống.\n**____ tourism protects nature for the future.**",
+          "buoc": "____ tourism protects nature for the future.\nDu lịch bảo vệ thiên nhiên cho tương lai. || ____ tourism ^protects^ ^nature^ for the ^future^.\nBền vững là **sustainable**. || *Sustainable<____* tourism ^protects^ ^nature^ for the ^future^.",
+          "dap": "Sustainable | Crowded | Harmful | Urgent",
+          "vi": "**sustainable tourism** là du lịch bền vững. **crowded** và **harmful** gây hại cho thiên nhiên, **urgent** không ghép với **tourism**."
+        },
+        {
+          "dang": "Điền từ",
+          "de": "Chọn từ thích hợp điền vào chỗ trống.\n**It took us two days to climb to the ____ of the mountain.**",
+          "buoc": "It took us two days to climb to the ____ of the mountain.\nLeo lên và of the mountain: một phần của ngọn núi. || It took us two days to ^climb^ to the ____ of the ^mountain^.\nĐỉnh núi là **peak**. || It took us two days to ^climb^ to the *peak<____* of the ^mountain^.",
+          "dap": "peak | seabed | access | permit",
+          "vi": "**peak** là đỉnh núi. **seabed** là đáy biển, **access** là lối vào, **permit** là giấy phép."
+        }
+      ]
+    },
+    {
+      "slug": "unit-7-phat-am",
+      "topic": "unit-7",
+      "nav": "Phát âm Unit 7",
+      "title": "Cụm âm /sl/ và /sn/",
+      "summary": "Xếp từng từ vào đúng cột âm, nghe và tìm từ phát âm khác các từ còn lại.",
+      "rule": {
+        "term": "/sl/",
+        "text": "đọc s rồi đưa đầu lưỡi lên chân răng, hơi thoát hai bên: slow, sleep"
+      },
+      "exercises": [
+        {
+          "kieu": "xep",
+          "de": "Từ nào có cụm phụ âm gạch chân phát âm khác ba từ còn lại?",
+          "tu": "[sn]ow /snəʊ/ 2 | [sl]ow /sləʊ/ 1 | [sl]eep /sliːp/ 1 | [sl]ope /sləʊp/ 1",
+          "cot": "/sl/ | /sn/",
+          "dap": "",
+          "vi": "**snow** bắt đầu bằng /sn/. Ba từ còn lại bắt đầu bằng /sl/."
+        },
+        {
+          "kieu": "xep",
+          "de": "Từ nào có cụm phụ âm gạch chân phát âm khác ba từ còn lại?",
+          "tu": "[sl]ide /slaɪd/ 2 | [sn]ake /sneɪk/ 1 | [sn]ack /snæk/ 1 | [sn]orkel /ˈsnɔːkl/ 1",
+          "cot": "/sn/ | /sl/",
+          "dap": "",
+          "vi": "**slide** bắt đầu bằng /sl/. Ba từ còn lại bắt đầu bằng /sn/."
+        },
+        {
+          "kieu": "xep",
+          "de": "Từ nào có phần gạch chân phát âm khác ba từ còn lại?",
+          "tu": "i[sl]and /ˈaɪlənd/ 2 | a[sl]eep /əˈsliːp/ 1 | [sl]ippery /ˈslɪpəri/ 1 | [sl]ice /slaɪs/ 1",
+          "cot": "/sl/ | /l/",
+          "dap": "",
+          "vi": "Chữ s trong **island** không đọc nên chỉ còn /l/."
+        },
+        {
+          "kieu": "xep",
+          "de": "Từ nào có nguyên âm gạch chân phát âm khác ba từ còn lại?",
+          "tu": "sn[a]ck /snæk/ 2 | sn[a]ke /sneɪk/ 1 | sn[ai]l /sneɪl/ 1 | sl[a]te /sleɪt/ 1",
+          "cot": "/eɪ/ | /æ/",
+          "dap": "",
+          "vi": "**snack** đọc /æ/. Ba từ còn lại đọc /eɪ/."
+        },
+        {
+          "kieu": "xep",
+          "de": "Từ nào có nguyên âm gạch chân phát âm khác ba từ còn lại?",
+          "tu": "sl[e]pt /slept/ 2 | sl[ee]p /sliːp/ 1 | sl[ee]ve /sliːv/ 1 | sn[ee]ze /sniːz/ 1",
+          "cot": "/iː/ | /e/",
+          "dap": "",
+          "vi": "**slept** là quá khứ của **sleep**, đọc /e/. Ba từ còn lại đọc /iː/."
+        }
+      ]
+    },
+    {
+      "slug": "unit-7-ngu-phap",
+      "topic": "unit-7",
+      "nav": "Ngữ pháp Unit 7",
+      "title": "Tường thuật câu hỏi Yes/No",
+      "summary": "Câu biến đổi từng bước: các từ tự thêm, bớt, đổi dạng và đổi chỗ, kèm lời giải thích.",
+      "rule": {
+        "term": "Tường thuật câu hỏi Yes/No",
+        "text": "S + asked (somebody) + if, whether + S + V (lùi thì)"
+      },
+      "exercises": [
+        {
+          "dang": "Tường thuật câu hỏi Yes/No",
+          "de": "Chọn câu tường thuật đúng.\n**“Do you like Ha Long Bay?” Mai asked me.**",
+          "buoc": "“Do you like Ha Long Bay?” Mai asked me.\nĐưa mệnh đề tường thuật lên trước, nối bằng **if**. || Mai asked me *if* do you like Ha Long Bay.\nBỏ trợ động từ do, trở lại trật tự câu kể. || Mai asked me *if* ~do~ you like Ha Long Bay.\nĐổi ngôi you thành **I** vì người nghe là me; lùi thì like thành **liked**. || Mai asked me *if* *I<you* *liked<like* Ha Long Bay.",
+          "dap": "Mai asked me if I liked Ha Long Bay. | Mai asked me did I like Ha Long Bay. | Mai asked me if did I like Ha Long Bay. | Mai asked me if you like Ha Long Bay.",
+          "vi": "Sau **if** là trật tự câu kể, không có **do** hay **did**. **you** đổi thành **I**, động từ lùi về quá khứ."
+        },
+        {
+          "dang": "Tường thuật câu hỏi Yes/No",
+          "de": "Chọn câu tường thuật đúng.\n**“Are you a tour guide?” she asked him.**",
+          "buoc": "“Are you a tour guide?” she asked him.\nĐưa mệnh đề tường thuật lên trước, nối bằng **whether**. || She asked him *whether* are you a tour guide.\nTrật tự câu kể: chủ ngữ đứng trước động từ. || She asked him *whether* you are a tour guide.\nĐổi ngôi you thành **he**, lùi thì are thành **was**. || She asked him *whether* *he<you* *was<are* a tour guide.",
+          "dap": "She asked him whether he was a tour guide. | She asked him whether was he a tour guide. | She asked him whether he is being a tour guide. | She asked him that he was a tour guide.",
+          "vi": "Sau **whether**, chủ ngữ đứng trước động từ. Không dùng **that** để tường thuật câu hỏi."
+        },
+        {
+          "dang": "Tường thuật câu hỏi Yes/No",
+          "de": "Chọn câu tường thuật đúng.\n**“Can we swim here?” the boys asked the guide.**",
+          "buoc": "“Can we swim here?” the boys asked the guide.\nĐưa mệnh đề tường thuật lên trước, nối bằng **if**. || The boys asked the guide *if* can we swim here.\nTrật tự câu kể: chủ ngữ đứng trước can. || The boys asked the guide *if* we can swim here.\nĐổi we thành **they**, can thành **could**, here thành **there**. || The boys asked the guide *if* *they<we* *could<can* swim *there<here*.",
+          "dap": "The boys asked the guide if they could swim there. | The boys asked the guide if could they swim there. | The boys asked the guide if we can swim here. | The boys asked the guide could they swim there.",
+          "vi": "Đổi đủ ba chỗ: ngôi, động từ khuyết thiếu và từ chỉ nơi chốn. Sau **if** dùng trật tự câu kể."
+        },
+        {
+          "dang": "Tường thuật câu hỏi Yes/No",
+          "de": "Chọn câu tường thuật đúng.\n**“Will you visit the cave tomorrow?” he asked us.**",
+          "buoc": "“Will you visit the cave tomorrow?” he asked us.\nĐưa mệnh đề tường thuật lên trước, nối bằng **if**, trả về trật tự câu kể. || He asked us *if* you will visit the cave tomorrow.\nĐổi you thành **we**, will thành **would**. || He asked us *if* *we<you* *would<will* visit the cave tomorrow.\nĐổi tomorrow thành **the next day**. || He asked us *if* *we* *would* visit the cave *the next day<tomorrow*.",
+          "dap": "He asked us if we would visit the cave the next day. | He asked us if we will visit the cave tomorrow. | He asked us if would we visit the cave the next day. | He asked us if you would visit the cave the next day.",
+          "vi": "**you** ở đây là **us** nên đổi thành **we**. **will** đổi thành **would**, **tomorrow** đổi thành **the next day**."
+        },
+        {
+          "dang": "Chuyển về câu trực tiếp",
+          "de": "Chọn câu hỏi mà Lan đã nói.\n**Lan asked me if I was tired then.**",
+          "buoc": "Lan asked me if I was tired then.\nBỏ phần tường thuật và if. || ~Lan~ ~asked~ ~me~ ~if~ I was tired then.\nĐổi ngược lại: I thành **you**, was thành **are**, then thành **now**. || *You<I* *are<was* tired *now<then*.\nCâu hỏi Yes/No: đưa động từ to be lên trước chủ ngữ. || *Are* *you* tired *now?<now*",
+          "dap": "“Are you tired now?” | “You are tired now?” | “Were you tired then?” | “Do you tired now?”",
+          "vi": "Lùi thì ngược lại: **was** trở về **are**, **then** trở về **now**. **tired** là tính từ nên dùng **are**, không dùng **do**."
+        }
+      ]
+    },
+    {
+      "slug": "unit-8-tu-vung",
+      "topic": "unit-8",
+      "nav": "Từ vựng Unit 8",
+      "title": "Từ vựng: Du lịch",
+      "summary": "15 từ của Unit 8 có phiên âm, nghĩa, ví dụ và nút nghe: package holiday, self-guided tour, homestay, food tour… Tìm dấu hiệu trong câu để chọn đúng từ.",
+      "rule": {
+        "term": "Loại hình du lịch",
+        "text": "package holiday (trọn gói), self-guided tour (tự đi theo hướng dẫn), food tour, homestay"
+      },
+      "exercises": [
+        {
+          "dang": "Điền từ",
+          "de": "Chọn từ thích hợp điền vào chỗ trống.\n**Flights, hotel and meals are all included in our ____.**",
+          "buoc": "Flights, hotel and meals are all included in our ____.\nVé máy bay, khách sạn, bữa ăn đều đã gồm: trọn gói. || Flights, hotel and meals are ^all^ ^included^ in our ____.\nKì nghỉ trọn gói là **package holiday**. || Flights, hotel and meals are ^all^ ^included^ in our *package holiday<____*.",
+          "dap": "package holiday | self-guided tour | brochure | low season",
+          "vi": "**package holiday** đã gồm mọi dịch vụ. Với **self-guided tour**, khách tự đi và tự lo."
+        },
+        {
+          "dang": "Từ loại",
+          "de": "Chọn dạng đúng của từ **tour**.\n**____ brings many jobs to people in this area.**",
+          "buoc": "____ brings many jobs to people in this area.\nChủ ngữ số ít, không có mạo từ, động từ brings. || ____ ^brings^ many ^jobs^ to people in this area.\nNgành du lịch là **tourism**, danh từ không đếm được. || *Tourism<____* ^brings^ many ^jobs^ to people in this area.",
+          "dap": "Tourism | Tourist | Tourists | Touring",
+          "vi": "**tourism** (ngành du lịch) không cần mạo từ. **Tourist** đếm được nên phải có **a** hoặc **the**; **Tourists** không đi với **brings**."
+        },
+        {
+          "dang": "Điền từ",
+          "de": "Chọn từ thích hợp điền vào chỗ trống.\n**Hotel rooms are much cheaper in the ____ because there are fewer visitors.**",
+          "buoc": "Hotel rooms are much cheaper in the ____ because there are fewer visitors.\nRẻ hơn và ít khách hơn. || Hotel rooms are much ^cheaper^ in the ____ because there are ^fewer^ ^visitors^.\nMùa vắng khách là **low season**. || Hotel rooms are much ^cheaper^ in the *low season<____* because there are ^fewer^ ^visitors^.",
+          "dap": "low season | high season | peak season | rush hour",
+          "vi": "Ít khách, giá rẻ là **low season**. **high season** và **peak season** đều là mùa đông khách."
+        },
+        {
+          "dang": "Điền từ",
+          "de": "Chọn từ thích hợp điền vào chỗ trống.\n**We stayed with a local family and cooked with them. The ____ was fun.**",
+          "buoc": "We stayed with a local family and cooked with them. The ____ was fun.\nỞ và nấu ăn cùng gia đình người địa phương. || We ^stayed^ ^with^ a ^local^ ^family^ and cooked with them. The ____ was fun.\nHình thức ở cùng nhà dân là **homestay**. || We ^stayed^ ^with^ a ^local^ ^family^ and cooked with them. The *homestay<____* was fun.",
+          "dap": "homestay | cruise | agency | flight",
+          "vi": "**homestay** là ở cùng nhà dân. **cruise** là chuyến đi bằng tàu thủy, **agency** là công ty, **flight** là chuyến bay."
+        },
+        {
+          "dang": "Điền từ",
+          "de": "Chọn từ thích hợp điền vào chỗ trống.\n**According to our ____, we will visit the museum on day two.**",
+          "buoc": "According to our ____, we will visit the museum on day two.\nOn day two: kế hoạch chia theo từng ngày. || ^According^ ^to^ our ____, we will visit the museum ^on^ ^day^ ^two^.\nLịch trình là **itinerary**. || ^According^ ^to^ our *itinerary<____*, we will visit the museum ^on^ ^day^ ^two^.",
+          "dap": "itinerary | souvenir | suitcase | passport",
+          "vi": "**itinerary** là lịch trình từng ngày. Các từ kia là quà lưu niệm, va li, hộ chiếu."
+        }
+      ]
+    },
+    {
+      "slug": "unit-8-phat-am",
+      "topic": "unit-8",
+      "nav": "Phát âm Unit 8",
+      "title": "Trọng âm của từ có đuôi -ic và -ious",
+      "summary": "Bong bóng to dần trên âm tiết được nhấn; tìm từ có vị trí trọng âm khác.",
+      "rule": {
+        "term": "Từ kết thúc bằng ic",
+        "text": "trọng âm rơi vào âm tiết ngay trước ic: roMANtic, hisTOric"
+      },
+      "exercises": [
+        {
+          "kieu": "trong-am",
+          "de": "Từ nào có vị trí trọng âm khác ba từ còn lại?",
+          "tu": "'pub-lic /ˈpʌblɪk/ | fan-'tas-tic /fænˈtæstɪk/ | ro-'man-tic /rəʊˈmæntɪk/ | do-'mes-tic /dəˈmestɪk/",
+          "cot": "",
+          "dap": "",
+          "vi": "Trọng âm đều đứng ngay trước **ic**. **public** chỉ có hai âm tiết nên trọng âm ở âm tiết thứ nhất, ba từ còn lại ở âm tiết thứ hai."
+        },
+        {
+          "kieu": "trong-am",
+          "de": "Từ nào có vị trí trọng âm khác ba từ còn lại?",
+          "tu": "sci-en-'tif-ic /ˌsaɪənˈtɪfɪk/ | his-'tor-ic /hɪˈstɒrɪk/ | dra-'mat-ic /drəˈmætɪk/ | e-'lec-tric /ɪˈlektrɪk/",
+          "cot": "",
+          "dap": "",
+          "vi": "**scientific** có bốn âm tiết nên âm tiết trước **ic** là âm tiết thứ ba. Ba từ còn lại nhấn âm tiết thứ hai."
+        },
+        {
+          "kieu": "trong-am",
+          "de": "Từ nào có vị trí trọng âm khác ba từ còn lại?",
+          "tu": "'se-ri-ous /ˈsɪəriəs/ | de-'li-cious /dɪˈlɪʃəs/ | am-'bi-tious /æmˈbɪʃəs/ | re-'li-gious /rɪˈlɪdʒəs/",
+          "cot": "",
+          "dap": "",
+          "vi": "**serious** nhấn âm tiết thứ nhất, đứng ngay trước **ious**. Ba từ còn lại nhấn âm tiết thứ hai."
+        },
+        {
+          "kieu": "trong-am",
+          "de": "Từ nào có vị trí trọng âm khác ba từ còn lại?",
+          "tu": "mys-'te-ri-ous /mɪˈstɪəriəs/ | 'va-ri-ous /ˈveəriəs/ | 'pre-vi-ous /ˈpriːviəs/ | 'cu-ri-ous /ˈkjʊəriəs/",
+          "cot": "",
+          "dap": "",
+          "vi": "**mysterious** có thêm một âm tiết ở đầu nên nhấn âm tiết thứ hai. Ba từ còn lại nhấn âm tiết thứ nhất."
+        },
+        {
+          "kieu": "trong-am",
+          "de": "Từ nào có vị trí trọng âm khác ba từ còn lại?",
+          "tu": "e-co-'nom-ic /ˌiːkəˈnɒmɪk/ | 'traf-fic /ˈtræfɪk/ | 'gra-cious /ˈɡreɪʃəs/ | 'top-ic /ˈtɒpɪk/",
+          "cot": "",
+          "dap": "",
+          "vi": "**economic** nhấn âm tiết thứ ba. Ba từ còn lại có hai âm tiết, nhấn âm tiết thứ nhất."
+        }
+      ]
+    },
+    {
+      "slug": "unit-8-ngu-phap",
+      "topic": "unit-8",
+      "nav": "Ngữ pháp Unit 8",
+      "title": "Đại từ quan hệ which, who, whose",
+      "summary": "Câu biến đổi từng bước: các từ tự thêm, bớt, đổi dạng và đổi chỗ, kèm lời giải thích.",
+      "rule": {
+        "term": "who",
+        "text": "thay cho người, làm chủ ngữ hoặc tân ngữ của mệnh đề"
+      },
+      "exercises": [
+        {
+          "dang": "Nối câu với đại từ quan hệ",
+          "de": "Chọn câu nối đúng.\n**The guide was friendly. He showed us around.**",
+          "buoc": "The guide was friendly. He showed us around.\nHe ở câu sau chính là the guide ở câu trước, là người. || ^The^ ^guide^ was friendly. ^He^ showed us around.\nThay He bằng **who**, đặt cả mệnh đề ngay sau the guide. || ^The^ ^guide^ *who<He* showed us around was friendly.",
+          "dap": "The guide who showed us around was friendly. | The guide which showed us around was friendly. | The guide who he showed us around was friendly. | The guide was friendly who showed us around.",
+          "vi": "Thay người dùng **who**. Đã có **who** thì bỏ **he**, và mệnh đề phải đứng ngay sau **the guide**."
+        },
+        {
+          "dang": "Chọn đại từ quan hệ",
+          "de": "Chọn từ đúng điền vào chỗ trống.\n**We took the bus ____ goes along the coast.**",
+          "buoc": "We took the bus ____ goes along the coast.\nDanh từ đứng trước là the bus, một vật. || We took ^the^ ^bus^ ____ goes along the coast.\nThay vật dùng **which**. || We took ^the^ ^bus^ *which<____* goes along the coast.",
+          "dap": "which | who | whose | where",
+          "vi": "**the bus** là vật và chỗ trống làm chủ ngữ của **goes** nên dùng **which**."
+        },
+        {
+          "dang": "Chọn đại từ quan hệ",
+          "de": "Chọn từ đúng điền vào chỗ trống.\n**I met a tourist ____ bag was stolen.**",
+          "buoc": "I met a tourist ____ bag was stolen.\nSau chỗ trống là danh từ bag không có mạo từ. || I met ^a^ ^tourist^ ____ ^bag^ was stolen.\nTúi của người khách: quan hệ sở hữu, dùng **whose**. || I met ^a^ ^tourist^ *whose<____* ^bag^ was stolen.",
+          "dap": "whose | who | which | who’s",
+          "vi": "**whose bag** nghĩa là túi của người đó. **who’s** là viết tắt của **who is** hoặc **who has**."
+        },
+        {
+          "dang": "Nối câu với đại từ quan hệ",
+          "de": "Chọn câu nối đúng.\n**That is the family. Their homestay won a prize.**",
+          "buoc": "That is the family. Their homestay won a prize.\nTheir homestay: nhà của gia đình đó, quan hệ sở hữu. || That is ^the^ ^family^. ^Their^ homestay won a prize.\nThay Their bằng **whose**, nối liền hai câu. || That is ^the^ ^family^ *whose<Their* homestay won a prize.",
+          "dap": "That is the family whose homestay won a prize. | That is the family who homestay won a prize. | That is the family whose their homestay won a prize. | That is the family which homestay won a prize.",
+          "vi": "**whose** thay cho **their** nên không viết cả hai từ."
+        },
+        {
+          "dang": "Tìm và sửa lỗi",
+          "de": "Câu sau có một lỗi. Chọn cách sửa đúng.\n**The brochure who I read has beautiful photos.**",
+          "buoc": "The brochure who I read has beautiful photos.\nDanh từ đứng trước là the brochure, một vật. || ^The^ ^brochure^ ~who~ I read has beautiful photos.\nThay vật dùng **which**. || ^The^ ^brochure^ *which* I read has beautiful photos.",
+          "dap": "đổi who thành which | đổi who thành whose | đổi has thành have | đổi read thành reads",
+          "vi": "**brochure** là vật nên dùng **which**. **has** đúng vì chủ ngữ **the brochure** số ít."
+        }
+      ]
+    },
+    {
+      "slug": "unit-9-tu-vung",
+      "topic": "unit-9",
+      "nav": "Từ vựng Unit 9",
+      "title": "Từ vựng: Tiếng Anh trên thế giới",
+      "summary": "15 từ của Unit 9 có phiên âm, nghĩa, ví dụ và nút nghe: variety, first language, official language, bilingual… Tìm dấu hiệu trong câu để chọn đúng từ.",
+      "rule": {
+        "term": "Các loại tiếng Anh",
+        "text": "first language (tiếng mẹ đẻ), second language, official language (ngôn ngữ chính thức)"
+      },
+      "exercises": [
+        {
+          "dang": "Điền từ",
+          "de": "Chọn từ thích hợp điền vào chỗ trống.\n**Ben speaks English and Vietnamese equally well. He is ____.**",
+          "buoc": "Ben speaks English and Vietnamese equally well. He is ____.\nNói giỏi như nhau hai thứ tiếng. || Ben speaks ^English^ ^and^ ^Vietnamese^ ^equally^ ^well^. He is ____.\nNói được hai thứ tiếng là **bilingual**. || Ben speaks ^English^ ^and^ ^Vietnamese^ ^equally^ ^well^. He is *bilingual<____*.",
+          "dap": "bilingual | standard | official | borrowed",
+          "vi": "**bilingual** là song ngữ, dùng cho người. Ba từ kia là chuẩn, chính thức, được mượn."
+        },
+        {
+          "dang": "Cụm động từ",
+          "de": "Chọn cụm động từ đúng điền vào chỗ trống.\n**If you don’t know a word, ____ it ____ in a dictionary.**",
+          "buoc": "If you don’t know a word, ____ it ____ in a dictionary.\nKhông biết từ, dùng từ điển. || If you ^don’t^ ^know^ a word, ____ it ____ in a ^dictionary^.\nTra từ là **look up**; đại từ it đứng giữa động từ và **up**. || If you ^don’t^ ^know^ a word, *look<____* it *up<____* in a ^dictionary^.",
+          "dap": "look … up | pick … up | go … over | give … up",
+          "vi": "**look up** là tra cứu. **pick up** là học được tự nhiên, **go over** là ôn lại, **give up** là từ bỏ."
+        },
+        {
+          "dang": "Từ loại",
+          "de": "Chọn dạng đúng của từ **translate**.\n**This is a good ____ of a famous English poem.**",
+          "buoc": "This is a good ____ of a famous English poem.\nSau a good và trước of cần danh từ. || This is ^a^ ^good^ ____ ^of^ a famous English poem.\nBản dịch là **translation**. || This is ^a^ ^good^ *translation<____* ^of^ a famous English poem.",
+          "dap": "translation | translator | translate | translated",
+          "vi": "**translation** là bản dịch. **translator** là người dịch, không hợp với **This** và **of a poem**."
+        },
+        {
+          "dang": "Điền từ",
+          "de": "Chọn từ thích hợp điền vào chỗ trống.\n**She speaks Spanish without stopping to think. She is ____ in Spanish.**",
+          "buoc": "She speaks Spanish without stopping to think. She is ____ in Spanish.\nNói không cần dừng lại để nghĩ. || She speaks Spanish ^without^ ^stopping^ to think. She is ____ ^in^ Spanish.\nTrôi chảy là **fluent**, đi với giới từ in. || She speaks Spanish ^without^ ^stopping^ to think. She is *fluent<____* ^in^ Spanish.",
+          "dap": "fluent | weak | official | nervous",
+          "vi": "**be fluent in** một ngôn ngữ: nói trôi chảy. **weak in** là kém, trái nghĩa."
+        },
+        {
+          "dang": "Điền từ",
+          "de": "Chọn từ thích hợp điền vào chỗ trống.\n**The English word piano is ____ from Italian.**",
+          "buoc": "The English word piano is ____ from Italian.\nTừ này có gốc tiếng Ý, sau chỗ trống là from. || The English word piano is ____ ^from^ ^Italian^.\nĐược mượn từ là **borrowed from**. || The English word piano is *borrowed<____* ^from^ ^Italian^.",
+          "dap": "borrowed | consisted | looked up | established",
+          "vi": "**be borrowed from** là được mượn từ. **consist** đi với **of**, không đi với **from**."
+        }
+      ]
+    },
+    {
+      "slug": "unit-9-phat-am",
+      "topic": "unit-9",
+      "nav": "Phát âm Unit 9",
+      "title": "Trọng âm của từ có đuôi -ion và -ity",
+      "summary": "Bong bóng to dần trên âm tiết được nhấn; tìm từ có vị trí trọng âm khác.",
+      "rule": {
+        "term": "Từ kết thúc bằng ion",
+        "text": "trọng âm rơi vào âm tiết ngay trước ion: traDItion, popuLAtion"
+      },
+      "exercises": [
+        {
+          "kieu": "trong-am",
+          "de": "Từ nào có vị trí trọng âm khác ba từ còn lại?",
+          "tu": "po-pu-'la-tion /ˌpɒpjuˈleɪʃn/ | tra-'di-tion /trəˈdɪʃn/ | so-'lu-tion /səˈluːʃn/ | col-'lec-tion /kəˈlekʃn/",
+          "cot": "",
+          "dap": "",
+          "vi": "**population** có bốn âm tiết nên trọng âm ở âm tiết thứ ba. Ba từ còn lại nhấn âm tiết thứ hai."
+        },
+        {
+          "kieu": "trong-am",
+          "de": "Từ nào có vị trí trọng âm khác ba từ còn lại?",
+          "tu": "'na-tion /ˈneɪʃn/ | de-'ci-sion /dɪˈsɪʒn/ | pro-'fes-sion /prəˈfeʃn/ | dis-'cus-sion /dɪˈskʌʃn/",
+          "cot": "",
+          "dap": "",
+          "vi": "**nation** chỉ có hai âm tiết nên nhấn âm tiết thứ nhất. Ba từ còn lại nhấn âm tiết thứ hai."
+        },
+        {
+          "kieu": "trong-am",
+          "de": "Từ nào có vị trí trọng âm khác ba từ còn lại?",
+          "tu": "'qua-li-ty /ˈkwɒləti/ | a-'bi-li-ty /əˈbɪləti/ | com-'mu-ni-ty /kəˈmjuːnəti/ | i-'den-ti-ty /aɪˈdentəti/",
+          "cot": "",
+          "dap": "",
+          "vi": "**quality** nhấn âm tiết thứ nhất, đứng ngay trước **ity**. Ba từ còn lại nhấn âm tiết thứ hai."
+        },
+        {
+          "kieu": "trong-am",
+          "de": "Từ nào có vị trí trọng âm khác ba từ còn lại?",
+          "tu": "a-'bi-li-ty /əˈbɪləti/ | na-tion-'a-li-ty /ˌnæʃəˈnæləti/ | po-ssi-'bi-li-ty /ˌpɒsəˈbɪləti/ | po-pu-'la-ri-ty /ˌpɒpjuˈlærəti/",
+          "cot": "",
+          "dap": "",
+          "vi": "**ability** có bốn âm tiết, nhấn âm tiết thứ hai. Ba từ còn lại có năm âm tiết, nhấn âm tiết thứ ba."
+        },
+        {
+          "kieu": "trong-am",
+          "de": "Từ nào có vị trí trọng âm khác ba từ còn lại?",
+          "tu": "in-for-'ma-tion /ˌɪnfəˈmeɪʃn/ | ac-'ti-vi-ty /ækˈtɪvəti/ | e-'mo-tion /ɪˈməʊʃn/ | ma-'jo-ri-ty /məˈdʒɒrəti/",
+          "cot": "",
+          "dap": "",
+          "vi": "**information** nhấn âm tiết thứ ba. Ba từ còn lại nhấn âm tiết thứ hai."
+        }
+      ]
+    },
+    {
+      "slug": "unit-9-ngu-phap",
+      "topic": "unit-9",
+      "nav": "Ngữ pháp Unit 9",
+      "title": "Mệnh đề quan hệ xác định",
+      "summary": "Câu biến đổi từng bước: các từ tự thêm, bớt, đổi dạng và đổi chỗ, kèm lời giải thích.",
+      "rule": {
+        "term": "Mệnh đề quan hệ xác định",
+        "text": "cho biết đang nói về ai, vật nào; bỏ đi thì câu không rõ nghĩa"
+      },
+      "exercises": [
+        {
+          "dang": "Nối câu với mệnh đề quan hệ",
+          "de": "Chọn câu nối đúng.\n**The student won the contest. She speaks three languages.**",
+          "buoc": "The student won the contest. She speaks three languages.\nShe là the student. Mệnh đề cần cho biết học sinh nào thắng cuộc. || ^The^ ^student^ won the contest. ^She^ speaks three languages.\nThay She bằng **who**, đặt ngay sau the student, không dùng dấu phẩy. || ^The^ ^student^ *who<She* speaks three languages won the contest.",
+          "dap": "The student who speaks three languages won the contest. | The student which speaks three languages won the contest. | The student who she speaks three languages won the contest. | The student speaks three languages won the contest.",
+          "vi": "**who** làm chủ ngữ của **speaks** nên không bỏ được và không lặp lại **she**."
+        },
+        {
+          "dang": "Lược bỏ đại từ quan hệ",
+          "de": "Bỏ đại từ quan hệ trong câu sau. Chọn câu đúng.\n**The dictionary that I bought is very useful.**",
+          "buoc": "The dictionary that I bought is very useful.\nSau that đã có chủ ngữ I, vậy that là tân ngữ của bought. || The dictionary ^that^ ^I^ ^bought^ is very useful.\nLà tân ngữ nên bỏ **that** được. || The dictionary ~that~ I bought is very useful.\nCâu sau khi bỏ. || The dictionary I bought is very useful.",
+          "dap": "The dictionary I bought is very useful. | The dictionary I bought it is very useful. | The dictionary bought I is very useful. | The dictionary is I bought very useful.",
+          "vi": "Chỉ bỏ được đại từ khi nó là tân ngữ, tức là ngay sau nó còn một chủ ngữ. Các từ khác giữ nguyên trật tự và không thêm **it**."
+        },
+        {
+          "dang": "Chọn đại từ quan hệ",
+          "de": "Chọn từ đúng điền vào chỗ trống.\n**Singapore is a country ____ people speak several languages.**",
+          "buoc": "Singapore is a country ____ people speak several languages.\nSau chỗ trống là câu đầy đủ, danh từ đứng trước chỉ nơi chốn. || Singapore is ^a^ ^country^ ____ people speak several languages.\nThay cho in that country dùng **where**. || Singapore is ^a^ ^country^ *where<____* people speak several languages.",
+          "dap": "where | which | who | that",
+          "vi": "**people speak several languages** đã đủ chủ ngữ và tân ngữ nên cần **where**. Muốn dùng **which** phải viết **in which**."
+        },
+        {
+          "dang": "Nối câu với mệnh đề quan hệ",
+          "de": "Chọn câu nối đúng.\n**The word comes from French. You asked me about it.**",
+          "buoc": "The word comes from French. You asked me about it.\nIt chính là the word, là tân ngữ của about. || ^The^ ^word^ comes from French. You asked me about ^it^.\nĐặt **that** sau the word, đưa mệnh đề lên, bỏ it. || ^The^ ^word^ *that* you asked me about comes from French.",
+          "dap": "The word that you asked me about comes from French. | The word that you asked me about it comes from French. | The word who you asked me about comes from French. | The word comes from French that you asked me about it.",
+          "vi": "**that** đã thay cho **it** nên không viết lại **it**. Mệnh đề phải đứng ngay sau **the word**."
+        },
+        {
+          "dang": "Hòa hợp chủ ngữ và động từ",
+          "de": "Chọn dạng đúng của động từ **live**.\n**The people who ____ next door are from Australia.**",
+          "buoc": "The people who ____ next door are from Australia.\nWho thay cho the people, số nhiều. || ^The^ ^people^ ^who^ ____ next door ^are^ from Australia.\nĐộng từ sau who chia theo the people: **live**. || ^The^ ^people^ ^who^ *live<____* next door ^are^ from Australia.",
+          "dap": "live | lives | living | is living",
+          "vi": "Động từ trong mệnh đề quan hệ chia theo danh từ đứng trước: **the people live**."
+        }
+      ]
+    },
+    {
+      "slug": "unit-10-tu-vung",
+      "topic": "unit-10",
+      "nav": "Từ vựng Unit 10",
+      "title": "Từ vựng: Hành tinh Trái Đất",
+      "summary": "15 từ của Unit 10 có phiên âm, nghĩa, ví dụ và nút nghe: habitat, grassland, nature reserve, climate change… Tìm dấu hiệu trong câu để chọn đúng từ.",
+      "rule": {
+        "term": "Môi trường sống",
+        "text": "habitat, grassland (đồng cỏ), nature reserve (khu bảo tồn), landform (địa hình)"
+      },
+      "exercises": [
+        {
+          "dang": "Điền từ",
+          "de": "Chọn từ thích hợp điền vào chỗ trống.\n**When people cut down forests, animals lose their ____.**",
+          "buoc": "When people cut down forests, animals lose their ____.\nRừng bị chặt, động vật mất nơi ở. || When people ^cut^ ^down^ ^forests^, ^animals^ ^lose^ their ____.\nMôi trường sống là **habitat**, số nhiều **habitats**. || When people ^cut^ ^down^ ^forests^, ^animals^ ^lose^ their *habitats<____*.",
+          "dap": "habitats | pollutants | threats | orbits",
+          "vi": "Mất rừng là mất môi trường sống: **habitats**. Các từ kia là chất ô nhiễm, mối đe dọa, quỹ đạo."
+        },
+        {
+          "dang": "Từ loại",
+          "de": "Chọn dạng đúng của từ **pollute**.\n**Harmful ____ from factories go into the river.**",
+          "buoc": "Harmful ____ from factories go into the river.\nChủ ngữ số nhiều (động từ go), sau tính từ harmful. || ^Harmful^ ____ from factories ^go^ into the river.\nChất gây ô nhiễm là **pollutant**, số nhiều **pollutants**. || ^Harmful^ *pollutants<____* from factories ^go^ into the river.",
+          "dap": "pollutants | pollution | pollute | polluted",
+          "vi": "Động từ **go** cần chủ ngữ số nhiều nên chọn **pollutants**. **pollution** không đếm được, phải đi với **goes**."
+        },
+        {
+          "dang": "Điền từ",
+          "de": "Chọn từ thích hợp điền vào chỗ trống.\n**Trees ____ carbon dioxide and give out oxygen.**",
+          "buoc": "Trees ____ carbon dioxide and give out oxygen.\nTrái với give out (thải ra) là lấy vào. || ^Trees^ ____ carbon dioxide and ^give^ ^out^ oxygen.\nHấp thụ là **absorb**. || ^Trees^ *absorb<____* carbon dioxide and ^give^ ^out^ oxygen.",
+          "dap": "absorb | orbit | launch | threaten",
+          "vi": "Cây hấp thụ carbon dioxide: **absorb**. Các từ kia là quay quanh, phóng, đe dọa."
+        },
+        {
+          "dang": "Từ đồng nghĩa",
+          "de": "Chọn từ có nghĩa gần nhất với từ gạch chân.\n**Clean water is [vital] for all living things.**",
+          "buoc": "Clean water is vital for all living things.\nTừ cần thay: vital, không có thì không sống được. || Clean water is ^vital^ for all living things.\nTừ gần nghĩa là **essential**. || Clean water is *essential<vital* for all living things.",
+          "dap": "essential | harmful | optional | unusual",
+          "vi": "**vital** và **essential** đều là thiết yếu. **optional** (tùy chọn) là trái nghĩa."
+        },
+        {
+          "dang": "Điền từ",
+          "de": "Chọn từ thích hợp điền vào chỗ trống.\n**Rabbits eat grass and foxes eat rabbits. This is a simple ____.**",
+          "buoc": "Rabbits eat grass and foxes eat rabbits. This is a simple ____.\nLoài này ăn loài kia. || Rabbits ^eat^ grass and foxes ^eat^ rabbits. This is a simple ____.\nChuỗi thức ăn là **food chain**. || Rabbits ^eat^ grass and foxes ^eat^ rabbits. This is a simple *food chain<____*.",
+          "dap": "food chain | nature reserve | climate change | food tour",
+          "vi": "Dãy loài này ăn loài kia là **food chain** (chuỗi thức ăn)."
+        }
+      ]
+    },
+    {
+      "slug": "unit-10-phat-am",
+      "topic": "unit-10",
+      "nav": "Phát âm Unit 10",
+      "title": "Nhịp của câu",
+      "summary": "Quả bóng nảy theo phách trên các âm tiết được nhấn của câu.",
+      "rule": {
+        "term": "Nhịp câu",
+        "text": "các âm tiết nhấn cách nhau những khoảng thời gian gần bằng nhau"
+      },
+      "exercises": [
+        {
+          "kieu": "nhip",
+          "de": "Những từ nào được nhấn trong câu?\n**The polar bears are in danger.**",
+          "tu": "The 'po-lar 'bears are in 'dan-ger.",
+          "cot": "",
+          "dap": "polar, bears, danger | the, are, in | polar, are, in | the, bears, are",
+          "vi": "Từ mang nội dung được nhấn: **polar**, **bears**, **danger**. **the**, **are**, **in** đọc nhẹ."
+        },
+        {
+          "kieu": "nhip",
+          "de": "Những từ nào được nhấn trong câu?\n**We should protect our planet.**",
+          "tu": "We should pro-'tect our 'pla-net.",
+          "cot": "",
+          "dap": "protect, planet | we, should | should, our | we, our, planet",
+          "vi": "Động từ chính **protect** và danh từ **planet** được nhấn. **we**, **should**, **our** đọc nhẹ."
+        },
+        {
+          "kieu": "nhip",
+          "de": "Câu sau có mấy phách (mấy âm tiết nhấn)?\n**There are many species in the ocean.**",
+          "tu": "There are 'ma-ny 'spe-cies in the 'o-cean.",
+          "cot": "",
+          "dap": "3 | 2 | 5 | 7",
+          "vi": "Ba từ được nhấn là **many**, **species**, **ocean**, mỗi từ một phách."
+        },
+        {
+          "kieu": "nhip",
+          "de": "Từ nào đọc nhẹ, lướt nhanh trong câu?\n**She is studying the climate of the Arctic.**",
+          "tu": "She is 'stu-dy-ing the 'cli-mate of the 'Arc-tic.",
+          "cot": "",
+          "dap": "of | studying | climate | Arctic",
+          "vi": "Giới từ **of** đọc nhẹ. Ba từ kia mang nội dung nên được nhấn."
+        },
+        {
+          "kieu": "nhip",
+          "de": "Những từ nào được nhấn trong câu?\n**Plants give us food and oxygen.**",
+          "tu": "'Plants 'give us 'food and 'o-xy-gen.",
+          "cot": "",
+          "dap": "plants, give, food, oxygen | us, and | plants, us, food | give, us, and",
+          "vi": "Danh từ và động từ chính được nhấn. Đại từ **us** và liên từ **and** đọc nhẹ."
+        }
+      ]
+    },
+    {
+      "slug": "unit-10-ngu-phap",
+      "topic": "unit-10",
+      "nav": "Ngữ pháp Unit 10",
+      "title": "Mệnh đề quan hệ không xác định",
+      "summary": "Câu biến đổi từng bước: các từ tự thêm, bớt, đổi dạng và đổi chỗ, kèm lời giải thích.",
+      "rule": {
+        "term": "Mệnh đề quan hệ không xác định",
+        "text": "bổ sung thông tin cho danh từ đã rõ; bỏ đi câu vẫn đủ nghĩa"
+      },
+      "exercises": [
+        {
+          "dang": "Nối câu với mệnh đề không xác định",
+          "de": "Chọn câu nối đúng.\n**The Earth is our home. It orbits the Sun.**",
+          "buoc": "The Earth is our home. It orbits the Sun.\nIt là the Earth, chỉ có một nên đã rõ. || ^The^ ^Earth^ is our home. ^It^ orbits the Sun.\nThay It bằng **which**, đặt mệnh đề giữa hai dấu phẩy. || ^The^ ^Earth,<Earth^ *which<It* orbits the ^Sun,<Sun^ is our home.",
+          "dap": "The Earth, which orbits the Sun, is our home. | The Earth that orbits the Sun is our home. | The Earth, that orbits the Sun, is our home. | The Earth, which it orbits the Sun, is our home.",
+          "vi": "Trái Đất là duy nhất nên dùng mệnh đề không xác định, có dấu phẩy và không dùng **that**. **which** đã thay cho **it**."
+        },
+        {
+          "dang": "Chọn đại từ quan hệ",
+          "de": "Chọn từ đúng điền vào chỗ trống.\n**My uncle, ____ works in a nature reserve, loves elephants.**",
+          "buoc": "My uncle, ____ works in a nature reserve, loves elephants.\nCó hai dấu phẩy: mệnh đề không xác định. My uncle là người. || ^My^ ^uncle,^ ____ works in a nature reserve, loves elephants.\nNgười làm chủ ngữ dùng **who**. || ^My^ ^uncle,^ *who<____* works in a nature reserve, loves elephants.",
+          "dap": "who | that | which | whose",
+          "vi": "Mệnh đề có dấu phẩy không dùng **that**. Chỉ người, làm chủ ngữ của **works** nên dùng **who**."
+        },
+        {
+          "dang": "Đặt dấu phẩy",
+          "de": "Câu nào viết đúng dấu phẩy?\n**Cat Tien National Park which is in Dong Nai has many rare animals.**",
+          "buoc": "Cat Tien National Park which is in Dong Nai has many rare animals.\nTên riêng đã rõ nên mệnh đề chỉ bổ sung thông tin. || ^Cat^ ^Tien^ ^National^ ^Park^ which is in Dong Nai has many rare animals.\nĐặt dấu phẩy trước which và sau Dong Nai. || Cat Tien National *Park,<Park* which is in Dong *Nai,<Nai* has many rare animals.",
+          "dap": "Cat Tien National Park, which is in Dong Nai, has many rare animals. | Cat Tien National Park, which is in Dong Nai has many rare animals. | Cat Tien National Park which, is in Dong Nai, has many rare animals. | Cat Tien National Park which is in Dong Nai, has many rare animals.",
+          "vi": "Mệnh đề không xác định nằm giữa câu cần đủ hai dấu phẩy, một trước **which** và một ở cuối mệnh đề."
+        },
+        {
+          "dang": "Xác định hay không xác định",
+          "de": "Vì sao mệnh đề quan hệ trong câu sau là mệnh đề không xác định?\n**Lan’s father, who is a scientist, studies climate change.**",
+          "buoc": "Lan’s father, who is a scientist, studies climate change.\nLan’s father đã rõ là ai. Có dấu phẩy ở hai đầu mệnh đề. || ^Lan’s^ ^father,^ who is a ^scientist,^ studies climate change.\nThử bỏ mệnh đề: câu vẫn đủ nghĩa, vậy đây là mệnh đề không xác định. || Lan’s ^father^ ~who~ ~is~ ~a~ ~scientist~ studies climate change.",
+          "dap": "Vì đã rõ là bố của Lan, bỏ mệnh đề đi câu vẫn đủ nghĩa. | Vì mệnh đề nói về người. | Vì mệnh đề có động từ is. | Vì mệnh đề cho biết đang nói về ông bố nào.",
+          "vi": "Mệnh đề chỉ thêm thông tin về một người đã rõ. Nếu mệnh đề giúp biết đang nói về ai thì nó là mệnh đề xác định và không có dấu phẩy."
+        },
+        {
+          "dang": "Nối câu với mệnh đề không xác định",
+          "de": "Chọn câu nối đúng.\n**Jane Goodall wrote many books. Her work was about chimpanzees.**",
+          "buoc": "Jane Goodall wrote many books. Her work was about chimpanzees.\nHer work: công việc của Jane Goodall, quan hệ sở hữu. || ^Jane^ ^Goodall^ wrote many books. ^Her^ work was about chimpanzees.\nThay Her bằng **whose**, đặt giữa hai dấu phẩy sau tên riêng. || ^Jane^ ^Goodall,<Goodall^ *whose<Her* work was about ^chimpanzees,<chimpanzees^ wrote many books.",
+          "dap": "Jane Goodall, whose work was about chimpanzees, wrote many books. | Jane Goodall, who work was about chimpanzees, wrote many books. | Jane Goodall whose work was about chimpanzees wrote many books. | Jane Goodall, that work was about chimpanzees, wrote many books.",
+          "vi": "Sở hữu dùng **whose**. Tên riêng đã rõ nên phải có dấu phẩy."
+        }
+      ]
+    },
+    {
+      "slug": "unit-11-tu-vung",
+      "topic": "unit-11",
+      "nav": "Từ vựng Unit 11",
+      "title": "Từ vựng: Thiết bị điện tử",
+      "summary": "15 từ của Unit 11 có phiên âm, nghĩa, ví dụ và nút nghe: smartwatch, e-reader, 3D printer, robotic vacuum cleaner… Tìm dấu hiệu trong câu để chọn đúng từ.",
+      "rule": {
+        "term": "Thiết bị",
+        "text": "smartwatch, e-reader, 3D printer, robotic vacuum cleaner, camcorder"
+      },
+      "exercises": [
+        {
+          "dang": "Điền từ",
+          "de": "Chọn từ thích hợp điền vào chỗ trống.\n**My mum uses an ____ to read novels on the bus.**",
+          "buoc": "My mum uses an ____ to read novels on the bus.\nThiết bị dùng để đọc tiểu thuyết. || My mum uses an ____ ^to^ ^read^ ^novels^ on the bus.\nMáy đọc sách điện tử là **e-reader**. || My mum uses an *e-reader<____* ^to^ ^read^ ^novels^ on the bus.",
+          "dap": "e-reader | electric fan | alarm clock | ink bottle",
+          "vi": "**e-reader** dùng để đọc sách. Quạt điện, đồng hồ báo thức, lọ mực không dùng để đọc."
+        },
+        {
+          "dang": "Từ loại",
+          "de": "Chọn dạng đúng của từ **wire**.\n**I like ____ headphones because there are no cables.**",
+          "buoc": "I like ____ headphones because there are no cables.\nKhông có dây cáp, đứng trước danh từ nên cần tính từ. || I like ____ ^headphones^ because there are ^no^ ^cables^.\nKhông dây là **wireless**. || I like *wireless<____* ^headphones^ because there are ^no^ ^cables^.",
+          "dap": "wireless | wired | wiring | wires",
+          "vi": "Hậu tố **less** nghĩa là không có: **wireless** là không dây. **wired** là có dây, trái nghĩa."
+        },
+        {
+          "dang": "Điền từ",
+          "de": "Chọn từ thích hợp điền vào chỗ trống.\n**Electric wires are often made of ____ because it carries electricity well.**",
+          "buoc": "Electric wires are often made of ____ because it carries electricity well.\nChất liệu dẫn điện tốt, dùng làm dây điện. || ^Electric^ ^wires^ are often ^made^ ^of^ ____ because it ^carries^ ^electricity^ well.\nĐồng là **copper**. || ^Electric^ ^wires^ are often ^made^ ^of^ *copper<____* because it ^carries^ ^electricity^ well.",
+          "dap": "copper | rubber | plastic | cardboard",
+          "vi": "Đồng dẫn điện tốt. Cao su, nhựa và bìa cứng không dẫn điện."
+        },
+        {
+          "dang": "Điền từ",
+          "de": "Chọn từ thích hợp điền vào chỗ trống.\n**This speaker is small and light. It is very ____.**",
+          "buoc": "This speaker is small and light. It is very ____.\nNhỏ và nhẹ nên dễ mang đi. || This speaker is ^small^ and ^light^. It is very ____.\nDễ mang theo là **portable**. || This speaker is ^small^ and ^light^. It is very *portable<____*.",
+          "dap": "portable | heavy | virtual | fragrant",
+          "vi": "**portable** là dễ mang theo. **heavy** trái với **light**, **virtual** là ảo, **fragrant** là thơm."
+        },
+        {
+          "dang": "Điền từ",
+          "de": "Chọn từ thích hợp điền vào chỗ trống.\n**While we were at school, the ____ cleaned all the floors.**",
+          "buoc": "While we were at school, the ____ cleaned all the floors.\nLau dọn sàn khi không có ai ở nhà. || While we ^were^ ^at^ ^school^, the ____ ^cleaned^ all the ^floors^.\nRobot hút bụi là **robotic vacuum cleaner**. || While we ^were^ ^at^ ^school^, the *robotic vacuum cleaner<____* ^cleaned^ all the ^floors^.",
+          "dap": "robotic vacuum cleaner | portable music player | camcorder | smartwatch",
+          "vi": "Chỉ **robotic vacuum cleaner** tự làm sạch sàn. Ba thiết bị kia để nghe nhạc, quay phim, xem giờ."
+        }
+      ]
+    },
+    {
+      "slug": "unit-11-phat-am",
+      "topic": "unit-11",
+      "nav": "Phát âm Unit 11",
+      "title": "Nhấn tất cả các từ trong câu",
+      "summary": "Quả bóng nảy theo phách trên các âm tiết được nhấn của câu.",
+      "rule": {
+        "term": "Nhấn mọi từ",
+        "text": "câu ngắn chỉ gồm các từ mang nội dung thì từ nào cũng được nhấn"
+      },
+      "exercises": [
+        {
+          "kieu": "nhip",
+          "de": "Câu cảnh báo sau có mấy từ được nhấn?\n**Don’t touch that!**",
+          "tu": "'Don’t 'touch 'that!",
+          "cot": "",
+          "dap": "3 | 1 | 2 | 0",
+          "vi": "Cả ba từ đều được nhấn: dạng phủ định **Don’t**, động từ **touch** và từ chỉ vật **that**."
+        },
+        {
+          "kieu": "nhip",
+          "de": "Em hét lên để cảnh báo bạn: **Look out!** Câu này đọc thế nào?",
+          "tu": "'Look 'out!",
+          "cot": "",
+          "dap": "nhấn cả hai từ | chỉ nhấn Look | đọc nhẹ cả hai từ | đọc nhẹ out",
+          "vi": "**Look out!** là lời cảnh báo ngắn, cả động từ và **out** đều được nhấn."
+        },
+        {
+          "kieu": "nhip",
+          "de": "Những từ nào được nhấn trong câu?\n**Dad bought two laptops.**",
+          "tu": "'Dad 'bought 'two 'lap-tops.",
+          "cot": "",
+          "dap": "cả bốn từ | chỉ Dad và laptops | chỉ bought | chỉ two",
+          "vi": "Danh từ, động từ chính và số từ đều mang nội dung nên cả bốn từ được nhấn."
+        },
+        {
+          "kieu": "nhip",
+          "de": "Trong câu sau, từ nào đọc nhẹ, lướt nhanh?\n**Robots save time.**",
+          "tu": "'Ro-bots 'save 'time.",
+          "cot": "",
+          "dap": "không có từ nào | Robots | save | time",
+          "vi": "Câu chỉ gồm danh từ và động từ chính, không có mạo từ hay giới từ, nên từ nào cũng được nhấn."
+        },
+        {
+          "kieu": "nhip",
+          "de": "Câu sau có mấy phách (mấy âm tiết nhấn)?\n**New phones cost more.**",
+          "tu": "'New 'phones 'cost 'more.",
+          "cot": "",
+          "dap": "4 | 1 | 2 | 3",
+          "vi": "Cả bốn từ đều mang nội dung và đều có một âm tiết, nên câu có bốn phách."
+        }
+      ]
+    },
+    {
+      "slug": "unit-11-ngu-phap",
+      "topic": "unit-11",
+      "nav": "Ngữ pháp Unit 11",
+      "title": "suggest, advise, recommend",
+      "summary": "Câu biến đổi từng bước: các từ tự thêm, bớt, đổi dạng và đổi chỗ, kèm lời giải thích.",
+      "rule": {
+        "term": "suggest, recommend",
+        "text": "S + suggest, recommend + V-ing: đề nghị cùng làm hoặc khuyên làm"
+      },
+      "exercises": [
+        {
+          "dang": "suggest và V-ing",
+          "de": "Chọn câu tường thuật đúng.\n**“Let’s buy a new printer,” said Nam.**",
+          "buoc": "“Let’s buy a new printer,” said Nam.\nLet’s: rủ cùng làm. Chủ ngữ và động từ tường thuật lên trước: **Nam suggested**. || Nam *suggested<said* ~let’s~ buy a new printer.\nSau suggest dùng V-ing: **buying**. || Nam *suggested* *buying<buy* a new printer.",
+          "dap": "Nam suggested buying a new printer. | Nam suggested to buy a new printer. | Nam suggested buy a new printer. | Nam suggested us to buy a new printer.",
+          "vi": "Rủ cùng làm: **suggest** và V-ing. Không dùng **suggest to do** hay **suggest somebody to do**."
+        },
+        {
+          "dang": "Mệnh đề với should",
+          "de": "Chọn câu tường thuật đúng.\n**“You should charge your smartwatch,” Mum said to me.**",
+          "buoc": "“You should charge your smartwatch,” Mum said to me.\nLời khuyên: đưa **Mum suggested that** lên trước. || Mum *suggested<said* *that* you should charge your smartwatch.\nĐổi ngôi: you thành **I**, your thành **my**. Giữ should. || Mum *suggested* *that* *I<you* should charge *my<your* smartwatch.",
+          "dap": "Mum suggested that I should charge my smartwatch. | Mum suggested that I charging my smartwatch. | Mum suggested me to charge my smartwatch. | Mum suggested that you should charge your smartwatch.",
+          "vi": "Sau **that** là mệnh đề có **should**. Người nghe là **me** nên đổi thành **I** và **my**."
+        },
+        {
+          "dang": "Dạng của động từ",
+          "de": "Chọn dạng đúng của động từ **turn**.\n**The engineer recommended ____ off the device at night.**",
+          "buoc": "The engineer recommended ____ off the device at night.\nĐộng từ đứng trước là recommend, không có tân ngữ chỉ người. || The engineer ^recommended^ ____ off the device at night.\n**recommend** đi với V-ing: **turning**. || The engineer ^recommended^ *turning<____* off the device at night.",
+          "dap": "turning | to turn | turn | turned",
+          "vi": "**recommend doing something**: khuyên nên làm gì."
+        },
+        {
+          "dang": "advise somebody to do",
+          "de": "Chọn dạng đúng điền vào chỗ trống.\n**The doctor advised him ____ too much time on his phone.**",
+          "buoc": "The doctor advised him ____ too much time on his phone.\nSau advise có tân ngữ chỉ người him. || The doctor ^advised^ ^him^ ____ too much time on his phone.\nCó tân ngữ thì dùng to V; khuyên không nên thì thêm **not** ở trước. || The doctor ^advised^ ^him^ *not to spend<____* too much time on his phone.",
+          "dap": "not to spend | not spending | don’t spend | to not spending",
+          "vi": "**advise somebody not to do something**: khuyên ai không nên làm gì."
+        },
+        {
+          "dang": "Viết lại câu",
+          "de": "Chọn câu viết lại đúng, nghĩa không đổi.\n**Lan suggested going to the electronics shop.**",
+          "buoc": "Lan suggested going to the electronics shop.\nGoing nghĩa là cả nhóm cùng đi. || Lan suggested ^going^ to the electronics shop.\nĐổi sang mệnh đề: thêm **that we should**, động từ về nguyên mẫu. || Lan suggested *that* *we* *should* *go<going* to the electronics shop.",
+          "dap": "Lan suggested that we should go to the electronics shop. | Lan suggested that we should going to the electronics shop. | Lan suggested us going to the electronics shop. | Lan suggested that we to go to the electronics shop.",
+          "vi": "**suggest** và V-ing đổi sang **suggest that we should** và động từ nguyên mẫu."
+        }
+      ]
+    },
+    {
+      "slug": "unit-12-tu-vung",
+      "topic": "unit-12",
+      "nav": "Từ vựng Unit 12",
+      "title": "Từ vựng: Chọn nghề",
+      "summary": "15 từ của Unit 12 có phiên âm, nghĩa, ví dụ và nút nghe: surgeon, mechanic, tailor, cashier… Tìm dấu hiệu trong câu để chọn đúng từ.",
+      "rule": {
+        "term": "Nghề nghiệp",
+        "text": "surgeon, mechanic, tailor, cashier, hairdresser, software engineer, garment worker"
+      },
+      "exercises": [
+        {
+          "dang": "Điền từ",
+          "de": "Chọn từ thích hợp điền vào chỗ trống.\n**The ____ performed a six-hour operation to save the patient.**",
+          "buoc": "The ____ performed a six-hour operation to save the patient.\nThực hiện ca mổ, cứu bệnh nhân. || The ____ performed a six-hour ^operation^ to save the ^patient^.\nBác sĩ phẫu thuật là **surgeon**. || The *surgeon<____* performed a six-hour ^operation^ to save the ^patient^.",
+          "dap": "surgeon | tailor | cashier | mechanic",
+          "vi": "Ở đây **operation** là ca mổ nên cần **surgeon**. Các từ kia là thợ may, thu ngân, thợ máy."
+        },
+        {
+          "dang": "Điền từ",
+          "de": "Chọn từ thích hợp điền vào chỗ trống.\n**He does the same task again and again. His job is ____.**",
+          "buoc": "He does the same task again and again. His job is ____.\nLàm đi làm lại cùng một việc. || He does the ^same^ task ^again^ ^and^ ^again^. His job is ____.\nLặp đi lặp lại là **repetitive**. || He does the ^same^ task ^again^ ^and^ ^again^. His job is *repetitive<____*.",
+          "dap": "repetitive | creative | decisive | well-paid",
+          "vi": "**again and again** ứng với **repetitive**. Câu không nói gì về lương hay sự sáng tạo."
+        },
+        {
+          "dang": "Từ loại",
+          "de": "Chọn dạng đúng của từ **decide**.\n**A good leader must be ____ in difficult moments.**",
+          "buoc": "A good leader must be ____ in difficult moments.\nSau be, tả tính cách của người: cần tính từ. || A good leader must ^be^ ____ in difficult moments.\nQuyết đoán là **decisive**. || A good leader must ^be^ *decisive<____* in difficult moments.",
+          "dap": "decisive | decision | decide | decisively",
+          "vi": "Sau **be** cần tính từ **decisive**. **decision** là danh từ, **decisively** là trạng từ."
+        },
+        {
+          "dang": "Điền từ",
+          "de": "Chọn từ thích hợp điền vào chỗ trống.\n**My brother is learning to repair motorbikes at a ____.**",
+          "buoc": "My brother is learning to repair motorbikes at a ____.\nHọc sửa xe máy: học một nghề. || My brother is ^learning^ to ^repair^ motorbikes at a ____.\nTrường dạy nghề là **vocational college**. || My brother is ^learning^ to ^repair^ motorbikes at a *vocational college<____*.",
+          "dap": "vocational college | primary school | travel agency | nature reserve",
+          "vi": "Nghề sửa xe học ở **vocational college**. **travel agency** là công ty du lịch, **nature reserve** là khu bảo tồn."
+        },
+        {
+          "dang": "Điền từ",
+          "de": "Chọn từ thích hợp điền vào chỗ trống.\n**Being a nurse is tiring, but helping people makes the job ____.**",
+          "buoc": "Being a nurse is tiring, but helping people makes the job ____.\nBut: ý sau trái với tiring, là điều tích cực. || Being a nurse is ^tiring^, ^but^ ^helping^ people makes the job ____.\nĐáng làm, mang lại niềm vui là **rewarding**. || Being a nurse is ^tiring^, ^but^ ^helping^ people makes the job *rewarding<____*.",
+          "dap": "rewarding | demanding | repetitive | boring",
+          "vi": "Sau **but** cần nghĩa tích cực: **rewarding**. Ba từ kia cùng hướng tiêu cực với **tiring**."
+        }
+      ]
+    },
+    {
+      "slug": "unit-12-phat-am",
+      "topic": "unit-12",
+      "nav": "Phát âm Unit 12",
+      "title": "Ngữ điệu của câu kể dùng để hỏi",
+      "summary": "Đường cao độ đi lên hay đi xuống ở cuối câu cho biết đang hỏi hay đang kể.",
+      "rule": {
+        "term": "Câu kể bình thường",
+        "text": "xuống giọng ở cuối câu: You are a chef."
+      },
+      "exercises": [
+        {
+          "kieu": "ngu-dieu",
+          "de": "Bạn nói muốn làm đầu bếp. Em ngạc nhiên và hỏi lại: **You want to be a chef?** Cuối câu đọc thế nào?",
+          "tu": "You want to be a chef? len | You want to be a chef. xuong",
+          "cot": "",
+          "dap": "lên giọng ở cuối câu | xuống giọng ở cuối câu | giữ giọng ngang cả câu | ngắt giọng sau từ You",
+          "vi": "Câu kể dùng để hỏi thì lên giọng ở cuối. Nếu xuống giọng, câu trở thành câu kể bình thường."
+        },
+        {
+          "kieu": "ngu-dieu",
+          "de": "Em kể cho bạn nghe về mẹ: **She works as a surgeon.** Cuối câu đọc thế nào?",
+          "tu": "She works as a surgeon. xuong",
+          "cot": "",
+          "dap": "xuống giọng ở cuối câu | lên giọng ở cuối câu | lên giọng ở từ She | giữ giọng ngang cả câu",
+          "vi": "Đây là câu kể để thông báo nên xuống giọng ở cuối."
+        },
+        {
+          "kieu": "ngu-dieu",
+          "de": "Bạn nói: **I’m going to a vocational college.** Em ngạc nhiên, muốn hỏi lại. Chọn câu phù hợp.",
+          "tu": "You’re not going to high school? len | You’re not going to high school. xuong",
+          "cot": "",
+          "dap": "You’re not going to high school? | You’re not going to high school. | Don’t go to high school! | What a high school!",
+          "vi": "Câu kể có dấu chấm hỏi, đọc lên giọng, dùng để hỏi lại khi ngạc nhiên."
+        },
+        {
+          "kieu": "ngu-dieu",
+          "de": "Minh đọc câu **He got the job?** và lên giọng ở cuối. Minh muốn gì?",
+          "tu": "He got the job? len | He got the job. xuong",
+          "cot": "",
+          "dap": "hỏi lại để xác nhận | thông báo một tin | ra lệnh cho người nghe | khen người nghe",
+          "vi": "Lên giọng ở cuối câu kể là để hỏi. Muốn thông báo tin thì xuống giọng."
+        },
+        {
+          "kieu": "ngu-dieu",
+          "de": "Câu nào là câu kể được dùng như câu hỏi?",
+          "tu": "Your brother is a tailor? len | Is your brother a tailor? len | Your brother is a tailor. xuong",
+          "cot": "",
+          "dap": "Your brother is a tailor? | Is your brother a tailor? | What does your brother do? | Your brother is a tailor.",
+          "vi": "Câu này giữ trật tự câu kể, chủ ngữ đứng trước **is**, nhưng có dấu chấm hỏi và lên giọng. **Is your brother a tailor?** là câu hỏi thông thường."
+        }
+      ]
+    },
+    {
+      "slug": "unit-12-ngu-phap",
+      "topic": "unit-12",
+      "nav": "Ngữ pháp Unit 12",
+      "title": "Mệnh đề trạng ngữ chỉ nhượng bộ, kết quả, nguyên nhân",
+      "summary": "Câu biến đổi từng bước: các từ tự thêm, bớt, đổi dạng và đổi chỗ, kèm lời giải thích.",
+      "rule": {
+        "term": "Nhượng bộ",
+        "text": "although, though, even though + S + V: mặc dù. Không dùng cùng but"
+      },
+      "exercises": [
+        {
+          "dang": "Mệnh đề chỉ sự nhượng bộ",
+          "de": "Chọn câu nối đúng, dùng **although**.\n**The job is demanding, but he loves it.**",
+          "buoc": "The job is demanding, but he loves it.\nBut nối hai ý trái ngược. || The job is demanding, ^but^ he loves it.\nThêm **Although** ở đầu, bỏ but. || *Although* the job is demanding, ~but~ he loves it.\nCâu hoàn chỉnh. || *Although* the job is demanding, he loves it.",
+          "dap": "Although the job is demanding, he loves it. | Although the job is demanding, but he loves it. | The job is demanding although he loves it so. | Because the job is demanding, he loves it.",
+          "vi": "**although** và **but** không đi cùng nhau trong một câu. **because** làm sai quan hệ nghĩa."
+        },
+        {
+          "dang": "Mệnh đề chỉ nguyên nhân",
+          "de": "Chọn từ đúng điền vào chỗ trống.\n**She chose this career ____ she likes working with children.**",
+          "buoc": "She chose this career ____ she likes working with children.\nVế sau là lí do của vế trước. || She ^chose^ this career ____ she ^likes^ working with children.\nChỉ nguyên nhân dùng **because**. || She ^chose^ this career *because<____* she ^likes^ working with children.",
+          "dap": "because | although | so | because of",
+          "vi": "Thích làm việc với trẻ em là lí do chọn nghề: **because**. **because of** đi với danh từ, không đi với mệnh đề."
+        },
+        {
+          "dang": "Mệnh đề chỉ kết quả",
+          "de": "Chọn câu nối đúng, dùng **so … that**.\n**The work was very repetitive. He got bored.**",
+          "buoc": "The work was very repetitive. He got bored.\nCâu sau là kết quả của câu trước. || The work was ^very^ ^repetitive^. He got bored.\nThay very bằng **so**, nối kết quả bằng **that**. || The work was *so<very* ^repetitive^ *that* he got bored.",
+          "dap": "The work was so repetitive that he got bored. | The work was very repetitive that he got bored. | The work was such repetitive that he got bored. | The work was so repetitive so that he got bored.",
+          "vi": "Trước tính từ dùng **so**, không dùng **such**. Sau đó là **that** và mệnh đề chỉ kết quả."
+        },
+        {
+          "dang": "Mệnh đề chỉ kết quả",
+          "de": "Chọn câu viết lại đúng, nghĩa không đổi.\n**Because Hoa practised every day, she became a good tailor.**",
+          "buoc": "Because Hoa practised every day, she became a good tailor.\nVế có because là nguyên nhân, vế sau là kết quả. || ^Because^ Hoa practised every day, she became a good tailor.\nBỏ because, đặt **so** trước kết quả. || ~Because~ Hoa practised every day, *so* she became a good tailor.\nCâu hoàn chỉnh. || Hoa practised every day, *so* she became a good tailor.",
+          "dap": "Hoa practised every day, so she became a good tailor. | Because Hoa practised every day, so she became a good tailor. | Hoa practised every day, although she became a good tailor. | Hoa became a good tailor, so she practised every day.",
+          "vi": "Đã dùng **so** thì bỏ **because**. **so** đứng trước kết quả, không đứng trước nguyên nhân."
+        },
+        {
+          "dang": "Chọn liên từ",
+          "de": "Chọn từ đúng điền vào chỗ trống.\n**____ he had little formal training, he became an excellent mechanic.**",
+          "buoc": "____ he had little formal training, he became an excellent mechanic.\nÍt được đào tạo nhưng vẫn giỏi: hai ý trái ngược. || ____ he had ^little^ formal ^training^, he became an ^excellent^ mechanic.\nĐứng đầu câu, chỉ sự nhượng bộ: **Although**. || *Although<____* he had ^little^ formal ^training^, he became an ^excellent^ mechanic.",
+          "dap": "Although | Because | So | But",
+          "vi": "Hai vế trái ngược nên dùng **Although**. **Because** chỉ nguyên nhân, **So** và **But** không mở đầu mệnh đề phụ."
         }
       ]
     }

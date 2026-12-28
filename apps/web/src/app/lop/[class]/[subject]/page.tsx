@@ -32,6 +32,7 @@ export default async function SubjectPage({ params }: Props) {
   const r = await resolve(params);
   if (!r) notFound();
   const { grade, subject } = r;
+  const review = REVIEW[subject.id];
   const topics = topicsOf(subject.id).map((t) => t.id);
 
   return (
@@ -41,10 +42,12 @@ export default async function SubjectPage({ params }: Props) {
         intro={subject.note || 'Chọn một chủ đề hoặc mở ngay một bài bên dưới.'}
       >
         <TopicIndex topics={topics} />
-        <Link className="review-link" href={reviewHref(subject.id)}>
-          <b>{REVIEW[subject.id].title}</b>
-          <Arrow />
-        </Link>
+        {review && (
+          <Link className="review-link" href={reviewHref(subject.id)}>
+            <b>{review.title}</b>
+            <Arrow />
+          </Link>
+        )}
       </CatalogHead>
 
       <TopicSections topics={topics} />

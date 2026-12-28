@@ -30,6 +30,8 @@ interface LessonBaseProps {
   solution: ReactNode;
   rules: RuleItem[];
   activeRule?: string;
+  /** tên bảng bên phải khi bài có phần trả lời (mặc định: "Điều chỉnh") */
+  panelTitle?: string;
   /** nhãn nút phát (mặc định: "Cho xe chạy"…) */
   playLabels?: PlayLabels;
   /** khối minh họa thêm dưới ô số liệu (vd. mô hình phân tử 3D) */
@@ -59,7 +61,7 @@ export default function LessonLayout(props: LessonLayoutProps) {
 
       <header className="masthead">
         <div>
-          {sgk && <span className="sgk-ref">{sgk.startsWith('Bài') ? `SGK ${subject.title} ${grade.no}: ${sgk}` : `${sgk}, không có trong mục lục SGK`}</span>}
+          {sgk && <span className="sgk-ref">{/^(Bài|Unit)/.test(sgk) ? `SGK ${subject.title} ${grade.no}: ${sgk}` : `${sgk}, không có trong mục lục SGK`}</span>}
           <h1>{lesson.title}</h1>
           {theory && <LessonTabs slug={slug} current="simulation" />}
         </div>
@@ -88,7 +90,7 @@ export default function LessonLayout(props: LessonLayoutProps) {
 
         {/* Bảng điều chỉnh: nút thao tác + tham số, đặt cạnh mô phỏng */}
         <section className="control-panel" aria-labelledby="dieu-chinh">
-          <h2 id="dieu-chinh">Điều chỉnh</h2>
+          <h2 id="dieu-chinh">{props.panelTitle ?? 'Điều chỉnh'}</h2>
           <PlaybackControls sim={sim} labels={props.playLabels} />
           <div className="controls">
             {props.mode}

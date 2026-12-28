@@ -20,7 +20,8 @@ import { lessonsOf, topicsOf, type SubjectId, type TopicId, lessonHref } from '@
 
 /** Ôn tập cuối học kì: một mục dẫn tới trang danh sách đề của môn */
 export function NavReview({ subject, review }: { subject: SubjectId; review?: boolean }) {
-  const { title } = REVIEW[subject];
+  const title = REVIEW[subject]?.title;
+  if (!title) return null;
   return (
     <SidebarGroup>
       <SidebarGroupLabel>Ôn tập</SidebarGroupLabel>

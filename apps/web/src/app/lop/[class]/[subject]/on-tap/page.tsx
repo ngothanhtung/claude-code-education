@@ -10,7 +10,7 @@ type Props = { params: Promise<{ class: string; subject: string }> };
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return SUBJECTS.map((s) => ({ class: getGrade(s.grade).no, subject: s.slug }));
+  return SUBJECTS.filter((s) => REVIEW[s.id]).map((s) => ({ class: getGrade(s.grade).no, subject: s.slug }));
 }
 
 async function resolve(params: Props['params']) {
@@ -28,8 +28,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 /** Các đề ôn tập cuối học kì của một môn */
 export default async function ReviewPage({ params }: Props) {
   const r = await resolve(params);
-  if (!r) notFound();
-  const { title, intro, source } = REVIEW[r.subject.id];
+  const review = r && REVIEW[r.subject.id];
+  if (!review) notFound();
+  const { title, intro, source } = review;
   return (
     <main className="sheet">
       <CatalogHead title={title} intro={intro} />

@@ -55,7 +55,7 @@ export const EXAMS: Exam[] = [
 ];
 
 /** Lời dẫn trang danh sách đề của môn */
-export const REVIEW: Record<SubjectId, { title: string; intro: string; source?: string }> = {
+export const REVIEW: Partial<Record<SubjectId, { title: string; intro: string; source?: string }>> = {
   'toan-5': {
     title: '36 đề ôn tập cuối học kì 1',
     intro: 'Mỗi đề có 8 câu trắc nghiệm (4 điểm) máy chấm ngay và 3 bài tự luận (6 điểm) có lời giải để đối chiếu.',
