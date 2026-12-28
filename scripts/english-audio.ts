@@ -1,6 +1,6 @@
 /**
  * Tạo tệp MP3 cho phần Tiếng Anh bằng Amazon Polly (cần AWS CLI đã đăng nhập, quyền polly:SynthesizeSpeech).
- *   pnpm audio:make    tạo các tệp còn thiếu, đo mốc từng từ của hội thoại (chữ chạy theo giọng đọc, cần ffmpeg), xóa tệp không còn dùng (chỉ tệp trong public/audio/en)
+ *   pnpm audio:make    tạo các tệp còn thiếu, đo mốc từng từ của hội thoại và bài đọc (chữ chạy theo giọng đọc, cần ffmpeg), xóa tệp không còn dùng (chỉ tệp trong public/audio/en)
  *   pnpm audio:check   không gọi AWS: đếm ký tự, báo lỗi nếu thiếu hoặc thừa tệp
  */
 import { execFile } from 'node:child_process';
@@ -17,7 +17,7 @@ import type { Line } from '../apps/web/src/lib/speech.ts';
 const web = join(import.meta.dirname, '../apps/web');
 const src = join(web, 'src');
 const out = join(web, 'public/audio/en');
-/** mốc bắt đầu (ms) của từng từ trong mỗi câu hội thoại */
+/** mốc bắt đầu (ms) của từng từ trong mỗi câu hội thoại, đoạn bài đọc */
 const timingFile = join(src, 'lib/speech-timing.json');
 registerHooks({
   resolve: (id, ctx, next) => next(id.startsWith('@/') ? pathToFileURL(join(src, `${id.slice(2)}.ts`)).href : /^\.\.?\/[\w-]+$/.test(id) ? `${id}.ts` : id, ctx),
@@ -40,7 +40,7 @@ const IPA: Record<string, string> = {
 };
 
 const lines = new Map<string, Line>();
-/** các câu hội thoại, có chữ chạy theo giọng đọc */
+/** các câu hội thoại và đoạn bài đọc, có chữ chạy theo giọng đọc */
 const sung = new Set<string>();
 function add(text: string, voice: Line['voice'] = 'nu') {
   const file = audioFile({ text, voice });
@@ -57,7 +57,12 @@ function addBook(slug: string, raw: string) {
       if (en.wordsOf(t.talk[i][1]).length !== line.text.split(/\s+/).length) throw new Error(`${slug} ${key}: số từ hiện và đọc khác nhau: ${line.text}`);
       sung.add(audioFile(line));
     });
-    for (const l of [...talk, ...book.readLines(t), ...book.scriptLines(t), ...book.sayLines(t)]) add(l.text, l.voice);
+    const read: Line[] = book.readLines(t);
+    read.forEach((line, i) => {
+      if (en.wordsOf(t.read[i].replace(/^\d\. _{4} /, '')).length !== line.text.split(/\s+/).length) throw new Error(`${slug} ${key}: số từ hiện và đọc khác nhau: ${line.text}`);
+      sung.add(audioFile(line));
+    });
+    for (const l of [...talk, ...read, ...book.scriptLines(t), ...book.sayLines(t)]) add(l.text, l.voice);
   }
 }
 
@@ -105,6 +110,7 @@ for (let n = 1; n <= 12; n++) {
   says(L.talk.ask, () => 'nu');
   says(L.talk.reply, () => 'nam');
   add(L.read.text, readerOf(slug).read);
+  sung.add(audioFile({ text: L.read.text, voice: readerOf(slug).read }));
   add(L.write.sample, readerOf(slug).sample);
 
   for (const w of (await import(join(dir, 'tu-vung/notes.ts'))).WORDS) add(w.word);
@@ -126,7 +132,7 @@ const extra = readdirSync(out).filter((f) => f.endsWith('.mp3') && !lines.has(f)
 const timing: Record<string, number[]> = existsSync(timingFile) ? JSON.parse(readFileSync(timingFile, 'utf8')) : {};
 const untimed = [...sung].filter((f) => missing.includes(f) || timing[f]?.length !== lines.get(f)!.text.split(/\s+/).length);
 const staleTiming = Object.keys(timing).filter((f) => !sung.has(f));
-console.log(`${lines.size} đoạn: Generative ${chars(true)} ký tự, Neural ${chars(false)} ký tự; thiếu ${missing.length}, thừa ${extra.length}; hội thoại chưa có mốc từng từ ${untimed.length}`);
+console.log(`${lines.size} đoạn: Generative ${chars(true)} ký tự, Neural ${chars(false)} ký tự; thiếu ${missing.length}, thừa ${extra.length}; chưa có mốc từng từ ${untimed.length}`);
 
 if (process.argv.includes('--check')) {
   if (missing.length + extra.length + untimed.length + staleTiming.length) {
@@ -192,6 +198,6 @@ if (process.argv.includes('--check')) {
   rmSync(tmpDir, { recursive: true });
   for (const f of staleTiming) delete timing[f];
   writeFileSync(timingFile, `{\n${Object.keys(timing).sort().map((f) => `  "${f}": [${timing[f].join(', ')}]`).join(',\n')}\n}\n`);
-  console.log(`Mốc từng từ: ${Object.keys(timing).length} câu hội thoại`);
+  console.log(`Mốc từng từ: ${Object.keys(timing).length} câu, đoạn`);
   for (const f of extra) unlinkSync(join(out, f));
 }

@@ -80,19 +80,22 @@ export async function features(file: string): Promise<Float64Array[]> {
 export function warp(from: Float64Array[], to: Float64Array[], times: number[]): number[] {
   const n = from.length;
   const m = to.length;
-  const cost = new Float64Array(n * m);
+  // đoạn văn dài cả phút: chỉ giữ hàng trước và hàng này của bảng chi phí
+  let above = new Float64Array(m);
+  let cost = new Float64Array(m);
   const step = new Uint8Array(n * m);
   for (let i = 0; i < n; i++) {
+    [above, cost] = [cost, above];
     for (let j = 0; j < m; j++) {
       let d = 0;
       for (let c = 0; c < CEPS; c++) d += (from[i][c] - to[j][c]) ** 2;
       d = Math.sqrt(d);
       // đi chéo rẻ hơn đi ngang, dọc: nếu không, đường khớp dễ trôi lệch nửa giây
-      const diag = i && j ? cost[(i - 1) * m + j - 1] : Infinity;
-      const up = i ? cost[(i - 1) * m + j] + SLANT : Infinity;
-      const left = j ? cost[i * m + j - 1] + SLANT : Infinity;
+      const diag = i && j ? above[j - 1] : Infinity;
+      const up = i ? above[j] + SLANT : Infinity;
+      const left = j ? cost[j - 1] + SLANT : Infinity;
       const best = i || j ? Math.min(diag, up, left) : 0;
-      cost[i * m + j] = best + d;
+      cost[j] = best + d;
       step[i * m + j] = best === diag ? 0 : best === up ? 1 : 2;
     }
   }

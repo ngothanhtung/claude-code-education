@@ -5057,13 +5057,14 @@ kbd {
 
 .lecture-part { margin-top: 44px; padding-top: 32px; border-top: 1px solid var(--line); scroll-margin-top: 60px; }
 
-.lecture-talk { margin-top: 14px; }
-.lecture-talk > div { display: grid; grid-template-columns: 72px minmax(0, 78ch); gap: 12px; }
+/* cột tên rộng vừa bằng tên dài nhất trong bài (subgrid) */
+.lecture-talk { display: grid; grid-template-columns: fit-content(180px) minmax(0, 1fr); column-gap: 14px; margin-top: 14px; }
+.lecture-talk > div { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; }
 .lecture-talk > div + div { margin-top: 8px; }
 .lecture-talk dt { font-weight: 700; color: var(--ink); }
 .lecture-talk.is-vi { color: var(--muted); }
-.book-task .lecture-talk > div { grid-template-columns: 124px minmax(0, 78ch); }
-.lecture-paper .lecture-talk.is-long > div { grid-template-columns: minmax(0, 78ch); gap: 2px; }
+.lecture-talk.is-long { grid-template-columns: minmax(0, 1fr); }
+.lecture-talk.is-long > div { row-gap: 2px; }
 .lecture-talk.is-long > div + div { margin-top: 16px; }
 
 .lecture-paper details { margin-top: 14px; }
@@ -5118,6 +5119,7 @@ kbd {
 .book-task h4 small { display: block; margin-top: 2px; font-size: 16px; font-weight: 400; color: var(--muted); }
 .lecture-paper .book-task h5 { font-family: var(--font-book), 'Times New Roman', serif; font-size: 22px; color: var(--ink); }
 .book-text > p + p { margin-top: 12px; }
+.lecture-paper .lecture-text, .lecture-paper .lecture-text p { max-width: none; }
 .lecture-paper .book-notes li { position: relative; padding-left: 18px; }
 .book-notes li + li { margin-top: 4px; }
 .book-notes li::before { content: ''; position: absolute; left: 2px; top: .62em; width: 6px; height: 6px; border-radius: 50%; background: var(--ink); }
@@ -5154,21 +5156,23 @@ kbd {
 .work-row textarea { width: 100%; min-height: 42px; padding: 6px 12px; border: 1px solid var(--muted); border-radius: var(--radius-sm); background: var(--paper); color: inherit; font: inherit; font-size: 18px; }
 .work-row textarea { max-width: 78ch; }
 .work-row.is-type { padding-block: 7px; }
-.work-row.is-type .work-no { line-height: 40px; }
+.work-row.is-type .work-no { line-height: 46px; }
 .work-fill { display: flex; align-items: center; gap: 10px; }
-.work-fill > p { min-width: 0; line-height: 40px; }
+.work-fill > p { min-width: 0; line-height: 46px; }
 .work-fill .work-gap { max-width: 100%; white-space: normal; }
 .work-fill.is-pair { flex-wrap: wrap; gap: 0 10px; }
 .work-fill.is-pair > p { flex: 0 1 420px; }
 .work-fill.is-pair .work-hold { min-width: 0; max-width: calc(100% - 32px); }
 .work-fill .quiz-mark { position: relative; top: -3px; }
-.work-gap-in:focus { outline: none; background: var(--paper); box-shadow: inset 0 0 0 1.5px var(--ink), 0 0 0 4px color-mix(in srgb, var(--ink) 14%, transparent); }
-.work-gap-in.is-ok:not(:focus) { box-shadow: inset 0 -1.5px 0 var(--car-b); }
-.work-gap-in.is-bad:not(:focus) { box-shadow: inset 0 -1.5px 0 var(--car-a); }
+.work-gap-in:focus { outline: none; background: color-mix(in srgb, var(--ink-tint) 45%, var(--paper)); box-shadow: inset 0 -1px 0 var(--ink), 0 0 0 3px color-mix(in srgb, var(--ink) 10%, transparent); }
 .work-hold { white-space: nowrap; }
-.work-gap-in { max-width: min(100%, 68vw); height: 34px; margin-inline: 3px; padding: 0 10px; border: 0; border-radius: 8px; background: var(--ink-tint); box-shadow: inset 0 -1.5px 0 color-mix(in srgb, var(--ink) 45%, transparent); color: inherit; font: inherit; font-weight: 600; text-align: center; caret-color: var(--ink); transition: background-color .15s, box-shadow .15s; }
+.work-gap-in { max-width: min(100%, 68vw); height: 38px; margin-inline: 3px; padding: 0 10px; border: 0; border-bottom: 2px solid var(--ink); border-radius: 6px 6px 0 0; background: var(--ink-tint); color: inherit; font: inherit; font-size: 20px; font-weight: 600; text-align: center; caret-color: var(--ink); transition: background-color .15s, box-shadow .15s; }
 .work-words .is-used { opacity: .45; }
 .lecture-paper .work-fill > * { margin-top: 0; }
+@media (max-width: 760px) {
+  .work-fill > p, .work-row.is-type .work-no { line-height: 38px; }
+  .work-gap-in { margin-block: 4px; }
+}
 /* bài nối: hai cột như trong sách, kéo để đổi chỗ ở cột phải */
 /* cột trái rộng vừa bằng ý dài nhất, tối đa nửa khung; các hàng dùng chung cột nhờ subgrid */
 .match-list { display: grid; grid-template-columns: fit-content(50%) minmax(0, 1fr); gap: 6px; margin-top: 12px; }
@@ -5238,7 +5242,9 @@ kbd {
 @media (max-width: 600px) {
   .lecture-paper { font-size: 18px; }
   .lecture-paper h2 small { display: block; margin-left: 0; }
-  .lecture-talk > div, .lecture-defs > div, .lecture-two { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .lecture-talk { grid-template-columns: minmax(0, 1fr); }
+  .lecture-talk > div { row-gap: 2px; }
+  .lecture-defs > div, .lecture-two { grid-template-columns: minmax(0, 1fr); gap: 2px; }
   .lecture-two { gap: 20px; }
   .lecture-paper .book-task h4 { flex-wrap: wrap; font-size: 18px; }
   .book-task h4 > span:nth-child(2) { flex: 1; }
@@ -5249,5 +5255,24 @@ kbd {
 .lecture-talk[lang='en'] dd { display: flex; gap: 10px; }
 .lecture-talk[lang='en'] dd .speak { flex: none; }
 /* chữ chạy theo giọng đọc: chỉ đổi màu và nền, không đổi cỡ chữ để dòng không xê dịch */
-.lecture-talk .sung { color: var(--ink); }
-.lecture-talk .sung.is-now { border-radius: 4px; background: var(--mark); box-shadow: 0 0 0 3px var(--mark); }
+.sung { border-radius: 4px; box-shadow: 0 0 0 3px transparent; transition: background-color .35s ease-out, box-shadow .35s ease-out; }
+.sung > span { transition: color .35s; }
+.sung.is-next { color: var(--muted); }
+.sung.is-done { color: var(--ink); }
+.sung.is-done > span { transition: none; }
+.sung.is-now { background-color: var(--mark); box-shadow: 0 0 0 3px var(--mark); color: var(--ink); transition-duration: .12s; }
+@media (prefers-reduced-motion: no-preference) {
+  .sung.is-now > span {
+    background: linear-gradient(90deg, var(--ink) 50%, color-mix(in srgb, var(--ink) 45%, var(--mark)) 58%) 0 0 / 220% 100% no-repeat;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    transition: none;
+    animation: sung-sweep .3s linear both;
+  }
+  .sung.is-now u { text-decoration-color: var(--ink); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sung, .sung.is-now, .sung > span { transition: none; }
+}
+@keyframes sung-sweep { from { background-position: 100% 0; } to { background-position: 0 0; } }

@@ -259,15 +259,17 @@ export interface UnitLecture {
 
 export const readRows = (raw: string): string[][] => raw.trim().split('\n').map(split);
 
-/** Câu tách thành từng từ (theo khoảng trắng), mỗi từ gồm các mảnh thường và **đậm**; số từ khớp với mốc thời gian của câu */
-export function wordsOf(s: string): { text: string; bold: boolean }[][] {
-  const words: { text: string; bold: boolean }[][] = [[]];
-  s.split('**').forEach((part, i) => {
-    part.split(/\s+/).forEach((text, k) => {
-      if (k) words.push([]);
-      if (text) words[words.length - 1].push({ text, bold: i % 2 === 1 });
-    });
-  });
+/** Câu tách thành từng từ (theo khoảng trắng), mỗi từ gồm các mảnh thường, **đậm**, [gạch chân]; số từ khớp với mốc thời gian của câu */
+export function wordsOf(s: string): { text: string; bold: boolean; under: boolean }[][] {
+  const words: { text: string; bold: boolean; under: boolean }[][] = [[]];
+  let bold = false;
+  let under = false;
+  for (const part of s.split(/(\*\*|[[\]]|\s+)/)) {
+    if (part === '**') bold = !bold;
+    else if (part === '[' || part === ']') under = part === '[';
+    else if (part && !part.trim()) words.push([]);
+    else if (part) words[words.length - 1].push({ text: part, bold, under });
+  }
   return words.filter((x) => x.length);
 }
 

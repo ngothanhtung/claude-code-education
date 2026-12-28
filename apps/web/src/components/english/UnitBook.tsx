@@ -10,6 +10,7 @@ import { getLesson, type LessonSlug } from '@/lib/lessons';
 import { turn } from '@/lib/speech';
 import { BOOK_PARTS, PERIODS, unitPartHref, type BookPartId } from '@/lib/unit-parts';
 import Dialogue from './Dialogue';
+import { Reading } from './Karaoke';
 import Speak from './Speak';
 import Work from './Work';
 import { En, Sentences, WordTable } from './parts';
@@ -35,10 +36,7 @@ function Source({ text: t, task, again }: { text: BookText; task: BookTask; agai
         </dl>
       )}
       {t.read.length > 0 && (
-        <>
-          <Speak text={readLines(t)} label="Nghe bài đọc" />
-          <div className="lecture-text book-text" lang="en">{t.read.map((p) => <p key={p}><En text={p} /></p>)}</div>
-        </>
+        <Reading paragraphs={t.read} lines={readLines(t)} />
       )}
       {(t.talk.length > 0 || t.read.length > 0) && (task.notes.length > 0 || task.says.length > 0) && (
         <details>

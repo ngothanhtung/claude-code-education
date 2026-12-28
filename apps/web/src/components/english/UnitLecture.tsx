@@ -7,6 +7,7 @@ import { PERIOD_KEYS, practiceOf, readWork } from '@/lib/english-work';
 import { readerOf } from '@/lib/speech';
 import { getLesson, type LessonSlug } from '@/lib/lessons';
 import Dialogue from './Dialogue';
+import { Reading } from './Karaoke';
 import Speak from './Speak';
 import Work from './Work';
 import { En, Sentences, WordTable } from './parts';
@@ -154,8 +155,7 @@ export default function UnitLecture({ slug, tabs, book, work, lecture: L, words,
 
           <Period at={4}>
             <h3 lang="en">{L.read.title}</h3>
-            <Speak text={L.read.text} voice={reader.read} label="Nghe bài đọc" />
-            <p className="lecture-text" lang="en">{L.read.text}</p>
+            <Reading paragraphs={[L.read.text]} lines={[{ text: L.read.text, voice: reader.read }]} />
             <details><summary>Bản dịch</summary><p className="lecture-text">{L.read.vi}</p></details>
             <Questions lines={written.read} />
             <h3>Cách đọc và gợi ý nói</h3>

@@ -5,7 +5,7 @@ import { SquareIcon, Volume2Icon } from 'lucide-react';
 import { audioUrl, type Line, type Voice } from '@/lib/speech';
 
 /** Tốc độ phát: Polly đọc khoảng 170 từ mỗi phút, hơi nhanh với lớp 9 */
-const RATE = 0.9;
+export const RATE = 0.9;
 
 /** Dùng chung một thẻ audio cho cả trang: bấm nút khác thì đoạn đang đọc dừng, và Safari cho phát nối tiếp nhiều đoạn */
 let player: HTMLAudioElement | null = null;
