@@ -20,7 +20,7 @@ const out = join(web, 'public/audio/en');
 /** mốc bắt đầu (ms) của từng từ trong mỗi câu hội thoại */
 const timingFile = join(src, 'lib/speech-timing.json');
 registerHooks({
-  resolve: (id, ctx, next) => next(id.startsWith('@/') ? pathToFileURL(join(src, `${id.slice(2)}.ts`)).href : /^\.\/[\w-]+$/.test(id) ? `${id}.ts` : id, ctx),
+  resolve: (id, ctx, next) => next(id.startsWith('@/') ? pathToFileURL(join(src, `${id.slice(2)}.ts`)).href : /^\.\.?\/[\w-]+$/.test(id) ? `${id}.ts` : id, ctx),
 });
 const { audioFile, castOf, readerOf, turn } = await import(join(src, 'lib/speech.ts'));
 const en = await import(join(src, 'lib/english.ts'));
@@ -49,12 +49,9 @@ function add(text: string, voice: Line['voice'] = 'nu') {
   lines.set(file, { text, voice });
 }
 
-for (let n = 1; n <= 12; n++) {
-  const slug = `unit-${n}`;
-  const dir = join(src, 'lessons/lop-9/tieng-anh', `tieng-anh-ki-${n <= 6 ? 1 : 2}`, slug);
-  // Bài học theo SGK: hội thoại, bài đọc, bài nghe, câu đọc theo; bảng từ, câu mẫu
-  const { TEXT } = await import(join(dir, 'sach.ts'));
-  for (const [key, t] of Object.entries(book.readText(TEXT)) as [string, BookText][]) {
+/** Nguyên văn SGK của một Unit hoặc một bài Review: hội thoại, bài đọc, bài nghe, câu đọc theo */
+function addBook(slug: string, raw: string) {
+  for (const [key, t] of Object.entries(book.readText(raw)) as [string, BookText][]) {
     const talk: Line[] = book.talkLines(t);
     talk.forEach((line, i) => {
       if (en.wordsOf(t.talk[i][1]).length !== line.text.split(/\s+/).length) throw new Error(`${slug} ${key}: số từ hiện và đọc khác nhau: ${line.text}`);
@@ -62,6 +59,25 @@ for (let n = 1; n <= 12; n++) {
     });
     for (const l of [...talk, ...book.readLines(t), ...book.scriptLines(t), ...book.sayLines(t)]) add(l.text, l.voice);
   }
+}
+
+for (let n = 1; n <= 4; n++) {
+  const { TEXT } = await import(join(src, 'lessons/lop-9/tieng-anh', `tieng-anh-ki-${n <= 2 ? 1 : 2}`, `review-${n}`, 'sach.ts'));
+  addBook(`review-${n}`, TEXT);
+}
+
+// Đề ôn tập: bài nghe
+for (const hk of [1, 2]) {
+  const { default: exams } = await import(join(src, `exams/lop-9/tieng-anh-hk${hk}.ts`));
+  for (const { cau } of exams) for (const q of cau) for (const l of q.nghe ?? []) add(l.text, l.voice);
+}
+
+for (let n = 1; n <= 12; n++) {
+  const slug = `unit-${n}`;
+  const dir = join(src, 'lessons/lop-9/tieng-anh', `tieng-anh-ki-${n <= 6 ? 1 : 2}`, slug);
+  // Bài học theo SGK: hội thoại, bài đọc, bài nghe, câu đọc theo; bảng từ, câu mẫu
+  const { TEXT } = await import(join(dir, 'sach.ts'));
+  addBook(slug, TEXT);
   const { BOOK } = await import(join(dir, 'bai-hoc.ts'));
   const { GLOSSARY } = await import(join(dir, 'bang-tu.ts'));
   for (const w of en.readWords(GLOSSARY)) add(en.glossarySpoken(w.word));

@@ -52,6 +52,8 @@ export const EXAMS: Exam[] = [
     'Chương 8 đến 10 (Bài 26–35): ethylic alcohol, acetic acid, lipid, carbohydrate, protein, polymer, vỏ Trái Đất'),
   ...HK('sinh-hoc-9', 45, 'Chương 11 (Bài 36–41): di truyền học Mendel, cơ sở phân tử của hiện tượng di truyền',
     'Chương 12 đến 14 (Bài 42–51): nhiễm sắc thể, di truyền với đời sống, tiến hóa'),
+  ...HK('tieng-anh-9', 60, 'Unit 1 đến 6: phát âm, từ vựng, ngữ pháp, giao tiếp, đọc, nghe, viết',
+    'Unit 7 đến 12: phát âm, từ vựng, ngữ pháp, giao tiếp, đọc, nghe, viết'),
 ];
 
 /** Lời dẫn trang danh sách đề của môn */
@@ -65,6 +67,7 @@ export const REVIEW: Partial<Record<SubjectId, { title: string; intro: string; s
   'vat-ly-9': { title: '10 đề ôn tập cuối học kì', intro: 'Mỗi học kì có 5 đề trắc nghiệm. Mỗi đề 24 câu với ba dạng: chọn đáp án đúng, đúng hay sai, trả lời ngắn. Câu nào cũng có đáp án, cách giải và phương pháp giải.' },
   'hoa-hoc-9': { title: '10 đề ôn tập cuối học kì', intro: 'Mỗi học kì có 5 đề trắc nghiệm. Mỗi đề 24 câu với ba dạng: chọn đáp án đúng, đúng hay sai, trả lời ngắn. Câu nào cũng có đáp án, cách giải và phương pháp giải.' },
   'sinh-hoc-9': { title: '10 đề ôn tập cuối học kì', intro: 'Mỗi học kì có 5 đề trắc nghiệm. Mỗi đề 24 câu với ba dạng: chọn đáp án đúng, đúng hay sai, trả lời ngắn. Câu nào cũng có đáp án, cách giải và phương pháp giải.' },
+  'tieng-anh-9': { title: '10 đề ôn tập cuối học kì', intro: 'Mỗi học kì có 5 đề do SimBook soạn theo từ vựng và ngữ pháp của SGK. Mỗi đề 24 câu: chọn đáp án đúng, đúng hay sai, trả lời ngắn; có một bài đọc và một bài nghe. Câu nào cũng có đáp án, cách giải và phương pháp giải.' },
 };
 
 export const examsOf = (subject: SubjectId) => EXAMS.filter((e) => e.subject === subject);

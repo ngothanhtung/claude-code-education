@@ -13,7 +13,7 @@ import { getLessonTheory } from '@/lib/lesson-theory';
 function lessonNo(slug: LessonSlug, index: number) {
   const sgk = sgkOf(slug);
   if (!sgk) return `Bài ${index + 1}`;
-  return /^(Bài|Unit)/.test(sgk) ? `SGK: ${sgk}` : sgk;
+  return /^(Bài|Unit|Review)/.test(sgk) ? `SGK: ${sgk}` : sgk;
 }
 
 export interface Tab {

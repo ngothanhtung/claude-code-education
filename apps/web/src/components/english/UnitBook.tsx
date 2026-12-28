@@ -1,18 +1,21 @@
 'use client';
 
 import { useState, type ReactNode } from 'react';
+import Link from 'next/link';
+import { ChevronLeftIcon, ChevronRightIcon } from 'lucide-react';
 import { LessonMasthead } from '@/components/LessonLayout';
 import { bookPeriods, readBook, readRows, readWords, spoken, type BookTask, type UnitBook as Book } from '@/lib/english';
 import { PERIOD_KEYS, readLines, readText, sayLines, scriptLines, talkLines, workOf, type BookText, type Work as WorkData } from '@/lib/english-work';
 import { getLesson, type LessonSlug } from '@/lib/lessons';
 import { turn } from '@/lib/speech';
+import { BOOK_PARTS, PERIODS, unitPartHref, type BookPartId } from '@/lib/unit-parts';
 import Dialogue from './Dialogue';
 import Speak from './Speak';
 import Work from './Work';
-import { En, PERIODS, Sentences, WordTable } from './parts';
+import { En, Sentences, WordTable } from './parts';
 
 /** Bản điện tử của SGK trên trang của Nhà xuất bản Giáo dục Việt Nam, mở đúng trang */
-const sgkPage = (n: number) => `https://taphuan.nxbgd.vn/tap-huan/doc-sach/sgk-tieng-anh-9-global-success.4879734378#page=${n}`;
+export const sgkPage = (n: number) => `https://taphuan.nxbgd.vn/tap-huan/doc-sach/sgk-tieng-anh-9-global-success.4879734378#page=${n}`;
 
 const PageLink = ({ page, children }: { page: number; children: ReactNode }) => (
   <a className="book-page" href={sgkPage(page)} target="_blank" rel="noreferrer">{children}</a>
@@ -68,11 +71,11 @@ const Notes = ({ list }: { list: string[] }) =>
   list.length > 0 && <ul className="book-notes" lang="en">{list.map((n) => <li key={n}><En text={n.replaceAll('____', '…')} /></li>)}</ul>;
 
 /** Một bài của sách: đề nguyên văn, bài để đọc hoặc nghe, câu hỏi; đáp án mở riêng từng bài hoặc mở cả Unit */
-function Task({ task: t, text, again, work, open }: { task: BookTask; text?: BookText; again?: BookText; work: WorkData | null; open: boolean }) {
+export function Task({ task: t, text, again, work, open }: { task: BookTask; text?: BookText; again?: BookText; work: WorkData | null; open: boolean }) {
   const [seen, setSeen] = useState(open);
   const hasSource = Boolean(text && (text.talk.length || text.read.length));
   /** ví dụ và phần của đề đứng trước câu hỏi, câu hỏi thêm đứng sau */
-  const [before, after] = [0, 1].map((k) => (text?.notes ?? []).filter((n) => (!work || /^(Example|[ab]\.)/.test(n) ? 0 : 1) === k));
+  const [before, after] = [0, 1].map((k) => (text?.notes ?? []).filter((n) => (!work || !text?.items.length || /^(Example|[ab]\.)/.test(n) ? 0 : 1) === k));
   const body = (
     <>
       {!hasSource && t.notes.map((n) => <p key={n}><En text={n} /></p>)}
@@ -120,9 +123,10 @@ function Task({ task: t, text, again, work, open }: { task: BookTask; text?: Boo
   );
 }
 
-/** Phần Bài học của một Unit: đi đúng các tiết, số bài, số trang của SGK, có đáp án */
-export default function UnitBook({ slug, tabs, book: B, text, glossary, onExtra }: {
+/** Một trang của phần Bài học: trang đầu (nội dung Unit, bảng từ), một tiết, hoặc Project; đi đúng số bài, số trang của SGK */
+export default function UnitBook({ slug, part, tabs, book: B, text, glossary, onExtra }: {
   slug: LessonSlug;
+  part: BookPartId;
   tabs: ReactNode;
   book: Book;
   /** nguyên văn của sách, unit-N/sach.ts */
@@ -132,66 +136,73 @@ export default function UnitBook({ slug, tabs, book: B, text, glossary, onExtra 
   onExtra: ReactNode;
 }) {
   const [open, setOpen] = useState(false);
-  const periods = bookPeriods(B).map(readBook);
+  const at = BOOK_PARTS.findIndex((p) => p.id === part);
+  const here = BOOK_PARTS[at];
+  const [prev, next] = [BOOK_PARTS[at - 1], BOOK_PARTS[at + 1]];
+  const period = PERIODS.findIndex((p) => p.id === part);
+  const parts = period < 0 ? [] : readBook(bookPeriods(B)[period]);
   const book = readText(text);
   /** "Listen again": nghe lại bài nghe của bài đứng trước */
   const heardBefore = (key: string, no: string) =>
     /listen again/i.test(book[key + no]?.ask ?? '') ? book[key + (Number(no) - 1)] : undefined;
   const [project, projectPage, projectHow] = readRows(B.project)[0];
-  const nav = [
-    { id: 'bang-tu', name: 'Glossary', vi: 'Bảng từ của Unit' },
-    ...PERIODS,
-    { id: 'project', name: 'Project', vi: 'Dự án' },
-  ];
+  const page = part === '' ? B.page : part === 'project' ? Number(projectPage) : parts.flatMap((p) => p.tasks).find((t) => t.no)!.page;
+  const toBook = <a className="btn btn-secondary" href={sgkPage(page)} target="_blank" rel="noreferrer">Mở SGK điện tử, trang {page}</a>;
 
   return (
     <>
-      <LessonMasthead slug={slug} intro={getLesson(slug).summary}>{tabs}</LessonMasthead>
+      <LessonMasthead slug={slug} intro={part === '' ? getLesson(slug).summary : ''}>{tabs}</LessonMasthead>
 
       <main className="lecture">
-        <nav className="lecture-nav" aria-label="Các tiết trong Unit">
+        <nav className="lecture-nav" aria-label="Các phần trong Unit">
           <ol>
-            {nav.map((p) => (
-              <li key={p.id}><a href={`#${p.id}`}><span lang="en">{p.name}</span> <small>{p.vi}</small></a></li>
+            {BOOK_PARTS.map((p) => (
+              <li key={p.id}>
+                <Link href={unitPartHref(slug, p.id)} aria-current={p === here ? 'page' : undefined}><span lang="en">{p.name}</span> <small>{p.vi}</small></Link>
+              </li>
             ))}
           </ol>
         </nav>
 
         <article className="lecture-paper">
-          <section aria-labelledby="gom-co">
-            <h2 id="gom-co" lang="en">This unit includes</h2>
-            <dl className="lecture-defs" lang="en">
-              {readRows(B.includes).map(([name, list]) => (
-                <div key={name}>
-                  <dt>{name}</dt>
-                  <dd>{list.split(';').map((x) => <span key={x} className="book-line">{x.trim()}</span>)}</dd>
-                </div>
-              ))}
-            </dl>
-            <p>
-              Phần tiếng Anh là nguyên văn SGK Tiếng Anh 9 Global Success của Nhà xuất bản Giáo dục Việt Nam, từ trang {B.page}. Hướng dẫn tiếng
-              Việt, giải thích đáp án và giọng đọc do SimBook thêm vào. Bài có tranh thì mở trang sách để xem tranh.
-            </p>
-            <div className="lecture-next">
-              <a className="btn btn-secondary" href={sgkPage(B.page)} target="_blank" rel="noreferrer">Mở SGK điện tử, trang {B.page}</a>
-              <button type="button" className="btn btn-secondary" aria-pressed={open} onClick={() => setOpen(!open)}>
-                {open ? 'Ẩn tất cả đáp án' : 'Hiện tất cả đáp án'}
-              </button>
-            </div>
-          </section>
+          {part === '' && (
+            <>
+              <section aria-labelledby="gom-co">
+                <h2 id="gom-co" lang="en">This unit includes</h2>
+                <dl className="lecture-defs" lang="en">
+                  {readRows(B.includes).map(([name, list]) => (
+                    <div key={name}>
+                      <dt>{name}</dt>
+                      <dd>{list.split(';').map((x) => <span key={x} className="book-line">{x.trim()}</span>)}</dd>
+                    </div>
+                  ))}
+                </dl>
+                <p>
+                  Phần tiếng Anh là nguyên văn SGK Tiếng Anh 9 Global Success của Nhà xuất bản Giáo dục Việt Nam, từ trang {B.page}. Hướng dẫn tiếng
+                  Việt, giải thích đáp án và giọng đọc do SimBook thêm vào. Bài có tranh thì mở trang sách để xem tranh.
+                </p>
+                <div className="lecture-next">{toBook}</div>
+              </section>
+              <div className="lecture-part">
+                <WordTable words={readWords(glossary)} title="Glossary: bảng từ của Unit" />
+              </div>
+            </>
+          )}
 
-          <div className="lecture-part">
-            <WordTable words={readWords(glossary)} title="Glossary: bảng từ của Unit" />
-          </div>
-
-          {PERIODS.map((p, i) => (
-            <section key={p.id} id={p.id} className="lecture-part" aria-labelledby={`${p.id}-ten`}>
-              <h2 id={`${p.id}-ten`}><span lang="en">{p.name}</span> <small>{p.vi}</small></h2>
-              {periods[i].map((part) => (
-                <div key={part.name} className="book-part">
-                  {part.name && <h3 lang="en">{part.name}</h3>}
-                  {part.tasks.map((t, k) => {
-                    const key = `${PERIOD_KEYS[i]}.`;
+          {period >= 0 && (
+            <section aria-labelledby="ten-phan">
+              <h2 id="ten-phan"><span lang="en">{here.name}</span> <small>{here.vi}</small></h2>
+              <div className="lecture-next">
+                {toBook}
+                <button type="button" className="btn btn-secondary" aria-pressed={open} onClick={() => setOpen(!open)}>
+                  {open ? 'Ẩn tất cả đáp án' : 'Hiện tất cả đáp án'}
+                </button>
+              </div>
+              {parts.map((x) => (
+                <div key={x.name} className="book-part">
+                  {x.name && <h3 lang="en">{x.name}</h3>}
+                  {x.tasks.map((t, k) => {
+                    const key = `${PERIOD_KEYS[period]}.`;
                     return (
                       <Task key={k} task={t} text={book[key + t.no]} again={heardBefore(key, t.no)}
                         work={workOf(key + t.no, t, book[key + t.no])} open={open} />
@@ -200,22 +211,29 @@ export default function UnitBook({ slug, tabs, book: B, text, glossary, onExtra 
                 </div>
               ))}
             </section>
-          ))}
+          )}
 
-          <section id="project" className="lecture-part" aria-labelledby="project-ten">
-            <h2 id="project-ten"><span lang="en">Project</span> <small>Dự án</small></h2>
-            <h3><span lang="en">{project}</span> <PageLink page={Number(projectPage)}>trang {projectPage}</PageLink></h3>
-            <p>{projectHow}</p>
-            <h3 lang="en">Now I can …</h3>
-            <ul className="lecture-check">
-              {readRows(B.can).map(([en, vi]) => (
-                <li key={en}><label><input type="checkbox" /><span><span lang="en">{en}</span><small>{vi}</small></span></label></li>
-              ))}
-            </ul>
-            <h3>Luyện tập thêm</h3>
-            <p>Bài do SimBook soạn theo từ vựng và ngữ pháp của Unit, không có trong SGK.</p>
-            {onExtra}
-          </section>
+          {part === 'project' && (
+            <section aria-labelledby="ten-phan">
+              <h2 id="ten-phan"><span lang="en">{here.name}</span> <small>{here.vi}</small></h2>
+              <h3><span lang="en">{project}</span> <PageLink page={page}>trang {page}</PageLink></h3>
+              <p>{projectHow}</p>
+              <h3 lang="en">Now I can …</h3>
+              <ul className="lecture-check">
+                {readRows(B.can).map(([en, vi]) => (
+                  <li key={en}><label><input type="checkbox" /><span><span lang="en">{en}</span><small>{vi}</small></span></label></li>
+                ))}
+              </ul>
+              <h3>Luyện tập thêm</h3>
+              <p>Bài do SimBook soạn theo từ vựng và ngữ pháp của Unit, không có trong SGK.</p>
+              {onExtra}
+            </section>
+          )}
+
+          <nav className="lecture-turn" aria-label="Phần trước, phần sau">
+            {prev && <Link className="btn btn-secondary" href={unitPartHref(slug, prev.id)}><ChevronLeftIcon size={18} aria-hidden="true" /><span lang="en">{prev.name}</span></Link>}
+            {next && <Link className="btn btn-primary" href={unitPartHref(slug, next.id)}><span lang="en">{next.name}</span><ChevronRightIcon size={18} aria-hidden="true" /></Link>}
+          </nav>
         </article>
       </main>
     </>

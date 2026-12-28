@@ -2,6 +2,7 @@ import {
   LESSONS, getTopic, gradeByNo, lessonsOf, subjectBySlug, topicIn, topicsOf,
   type GradeId, type LessonSlug, type SubjectId, type TopicId,
 } from './lessons';
+import { unitPart, type UnitPartId } from './unit-parts';
 import { examBySlug, examsOf, type Exam } from './exams';
 
 export interface Place {
@@ -12,6 +13,8 @@ export interface Place {
   /** đang ở trang ôn tập cuối học kì của môn */
   review?: boolean;
   exam?: Exam;
+  /** một phần của Unit Tiếng Anh có trang riêng */
+  part?: { id: UnitPartId; name: string };
 }
 
 /** Lớp, môn, chủ đề, bài ứng với đường dẫn hiện tại: nguồn chung cho sidebar và thanh trên cùng */
@@ -24,7 +27,7 @@ export function locate(path: string): Place {
   if (third === 'chu-de') return { ...here, topic: topicIn(subject.id, fourth)?.id };
   if (third === 'on-tap') return { ...here, review: true, exam: examBySlug(subject.id, fourth) };
   const lesson = LESSONS.find((l) => l.slug === third && getTopic(l.topic).subject === subject.id);
-  return { ...here, topic: lesson?.topic, lesson: lesson?.slug };
+  return { ...here, topic: lesson?.topic, lesson: lesson?.slug, part: lesson?.slug.startsWith('unit-') ? unitPart(fourth) : undefined };
 }
 
 /** Bài trước và bài sau theo thứ tự trong môn (hết chủ đề thì sang chủ đề kế tiếp) */

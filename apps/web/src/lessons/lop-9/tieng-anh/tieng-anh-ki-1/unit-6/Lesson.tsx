@@ -1,6 +1,7 @@
 'use client';
 
 import UnitLesson from '@/components/english/UnitLesson';
+import type { UnitPartId } from '@/lib/unit-parts';
 import { BOOK } from './bai-hoc';
 import { WORK } from './bai-lam';
 import { GLOSSARY } from './bang-tu';
@@ -13,10 +14,11 @@ import * as sounds from './phat-am/notes';
 import { EXERCISES as GRAMMAR_EXERCISES } from './ngu-phap/exercises';
 import * as grammar from './ngu-phap/notes';
 
-export default function Unit6Lesson() {
+export default function Unit6Lesson({ part }: { part?: UnitPartId }) {
   return (
     <UnitLesson
       slug="unit-6"
+      part={part}
       book={BOOK}
       text={TEXT}
       work={WORK}

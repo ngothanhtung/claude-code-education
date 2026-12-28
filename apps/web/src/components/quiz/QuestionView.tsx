@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { CheckIcon, XIcon } from 'lucide-react';
+import Speak from '@/components/english/Speak';
 import { Rich } from '@/components/Tex';
 import { getLesson, lessonHref } from '@/lib/lessons';
 import { blankOk, fraction, type Answer, type Figure, type Question } from '@/lib/quiz';
@@ -55,6 +56,23 @@ export default function QuestionView({ id, q, answer, graded, fresh, locked, onA
 
   return (
     <div className="quiz-body">
+      {q.doc && (
+        <div className="quiz-doc" lang="en">
+          <h3>{q.doc.ten}</h3>
+          <Lines text={q.doc.doan.join('\n')} />
+        </div>
+      )}
+      {q.nghe && (
+        <div className="quiz-nghe">
+          <Speak text={q.nghe} label="Nghe bài" />
+          {graded && (
+            <details>
+              <summary>Lời bài nghe</summary>
+              <dl lang="en">{q.nghe.map((l, i) => <div key={i}><dt>{l.who}</dt><dd>{l.text}</dd></div>)}</dl>
+            </details>
+          )}
+        </div>
+      )}
       <div className="quiz-q"><Lines text={q.q} /></div>
       <Figures list={q.hinh} />
 
@@ -120,8 +138,9 @@ export default function QuestionView({ id, q, answer, graded, fresh, locked, onA
                 ) : (
                   <>
                     <label htmlFor={`${id}-${i}`}><Rich text={o.nhan ?? 'Trả lời:'} /></label>
-                    <input id={`${id}-${i}`} type="text" autoComplete="off" value={val} disabled={locked}
-                      className={graded ? (ok ? 'is-ok' : 'is-bad') : undefined}
+                    <input id={`${id}-${i}`} type="text" autoComplete="off" value={val}
+                      {...(o.chu ? { lang: 'en', autoCapitalize: 'off', spellCheck: false } : {})} disabled={locked}
+                      className={[o.chu && 'is-text', graded && (ok ? 'is-ok' : 'is-bad')].filter(Boolean).join(' ') || undefined}
                       onChange={(e) => put(i, e.target.value, q.o.length, '')} />
                     {o.donVi && <span className="quiz-unit"><Rich text={o.donVi} /></span>}
                   </>

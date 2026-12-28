@@ -41,4 +41,8 @@ export const THUMBS_ANH_9 = {
   'unit-10': words('habitat', 'grassland', 'nature reserve'),
   'unit-11': words('smartwatch', 'e-reader', '3D printer'),
   'unit-12': words('surgeon', 'mechanic', 'tailor'),
+  'review-1': words('Unit 1', 'Unit 2', 'Unit 3'),
+  'review-2': words('Unit 4', 'Unit 5', 'Unit 6'),
+  'review-3': words('Unit 7', 'Unit 8', 'Unit 9'),
+  'review-4': words('Unit 10', 'Unit 11', 'Unit 12'),
 } satisfies Record<string, ReactElement>;

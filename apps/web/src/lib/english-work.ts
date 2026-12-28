@@ -12,7 +12,8 @@
  *   `* ý`                      câu hỏi thảo luận, gợi ý, ví dụ
  * Các dòng khác là câu hỏi; đáp án lấy từ dòng cùng thứ tự trong bai-hoc.ts:
  *   `câu có ____`              gõ đáp án (đáp án T, F thì chọn; đáp án là cả câu thì ghép câu hoặc viết)
- *   `câu | A; B; C`            chọn, giữ thứ tự của sách; `=B` tự đánh dấu đáp án đúng
+ *   `câu | A; B; C`            chọn, giữ thứ tự của sách; `=B` tự đánh dấu đáp án đúng; ý có dấu `;` thì cách nhau bằng `;;`;
+ *                             đáp án `A, C`: đánh dấu mọi ý đúng
  *   `câu | =đáp án`            gõ, tự ghi đáp án
  *   `câu | c`                  nối với định nghĩa c
  * Bài chỉ có tranh thì suy ra câu hỏi từ đáp án (viết từ theo nghĩa).
@@ -23,10 +24,12 @@
  *   `câu | =đúng; sai | vì sao`, `câu | T | vì sao`
  */
 import { spoken, type BookTask } from './english';
+import { plain } from './plain';
 import { castOf, turn, type Line } from './speech';
 
 export interface Item {
-  kind: 'pick' | 'type' | 'order' | 'write';
+  /** tick: đánh dấu mọi ý đúng */
+  kind: 'pick' | 'tick' | 'type' | 'order' | 'write';
   prompt: string;
   /** đáp án hiện ra khi mở đáp án */
   answer: string;
@@ -39,13 +42,13 @@ export interface Item {
 }
 export interface Work {
   items: Item[];
-  /** bài nối: các định nghĩa để chọn theo chữ cái */
+  /** bài nối: các ý để kéo vào từng câu (components/english/Match) */
   defs?: { key: string; text: string }[];
   /** khung từ để chọn */
   bank?: string[];
   /** câu hỏi ngắn, xếp hai cột */
   sheet?: boolean;
-  /** hướng dẫn cách làm trên trang */
+  /** hướng dẫn cách làm trên trang; rỗng khi thao tác đã rõ (gõ vào chỗ trống) */
   how: string;
 }
 
@@ -82,7 +85,7 @@ export function readText(raw: string): Record<string, BookText> {
   return Object.fromEntries(Object.entries(readWork(raw)).map(([key, lines]) => {
     const t: BookText = { ask: '', title: '', talk: [], read: [], script: [], says: [], box: [], defs: [], notes: [], items: [] };
     for (const line of lines) {
-      const [, mark, body] = /^([!=@&+[*](?!\*))? ?(.*)$/.exec(line)!;
+      const [, mark, body] = /^([!=@&+]|\[(?= )|\*(?!\*))? ?(.*)$/.exec(line)!;
       const def = /^([a-h])\. (.+)$/.exec(line);
       if (def) t.defs.push({ key: def[1], text: def[2] });
       else if (mark === '!') t.ask = body;
@@ -107,11 +110,8 @@ const voiced = (rows: string[][]): Line[] => {
 export const talkLines = (t: BookText): Line[] => (t.talk.some(([, s]) => s.includes('____')) ? [] : voiced(t.talk));
 export const readLines = (t: BookText): Line[] => t.read.map((s) => ({ text: spoken(s.replace(/^\d\. _{4} /, '')), voice: 'nu' }));
 export const scriptLines = (t: BookText): Line[] => voiced(t.script);
-export const sayLines = (t: BookText): Line[] => t.says.map((s, i) => ({ text: spoken(s), voice: turn(i) }));
-
-/** Bỏ qua hoa thường, dấu câu, kiểu dấu nháy; don’t = do not */
-export const plain = (s: string) =>
-  s.toLowerCase().replace(/[’‘]/g, "'").replace(/n't\b/g, ' not').replace(/[^\p{L}\p{N}']+/gu, ' ').trim();
+/** `A: …`, `B: …`: tên vai không đọc */
+export const sayLines = (t: BookText): Line[] => t.says.map((s, i) => ({ text: spoken(s.replace(/^[AB]: /, '')), voice: turn(i) }));
 
 /** `9 HOẶC nine`, `one (1)`, `(should) reduce` → các cách viết đúng */
 function variants(text: string): string[] {
@@ -138,8 +138,9 @@ function shuffle<T>(list: T[], seed: string): T[] {
 
 const pick = (prompt: string, answer: string, options: string[], why = '', say?: string): Item =>
   ({ kind: 'pick', prompt, answer, accept: [answer], options, why, say });
+/** Chữ cái đầu cho sẵn (`w____`): gõ cả từ hoặc chỉ phần còn thiếu đều đúng */
 const type = (prompt: string, answer: string, why = ''): Item =>
-  ({ kind: 'type', prompt, answer, accept: variants(answer), options: [], why });
+  ({ kind: 'type', prompt, answer, accept: [...variants(answer), ...(/(^|\s)[a-z]____/i.test(prompt) ? [answer.slice(1)] : [])], options: [], why });
 
 const TF = ['T', 'F'];
 /** `B. when` → `when` */
@@ -181,13 +182,15 @@ const LETTER = /^[a-h]$/;
 
 /** Câu hỏi nguyên văn của sách, đáp án ở bai-hoc.ts */
 function bookItems(period: string, t: BookTask, text: BookText): Item[] {
+  const ticks = t.answers.some((a) => /^[A-C](, [A-C])+$/.test(a.text));
   return text.items.map((line, i) => {
     const [prompt, opts = ''] = cut(line);
     const a = t.answers[i];
     const why = a?.why ?? '';
     if (opts && LETTER.test(opts)) return pick(prompt, opts, text.defs.map((d) => d.key), why);
     if (opts) {
-      const list = cut(opts, ';');
+      const list = cut(opts, opts.includes(';;') ? ';;' : ';');
+      if (ticks) return { kind: 'tick', prompt, answer: a.text, accept: [a.text], options: list, why };
       const own = list.find((o) => o.startsWith('='))?.slice(1);
       const names = list.map((o) => o.replace(/^=/, ''));
       if (own && list.length === 1) return type(prompt, own, why);
@@ -199,23 +202,21 @@ function bookItems(period: string, t: BookTask, text: BookText): Item[] {
     if (TF.includes(answer) || ['True', 'False'].includes(answer)) return pick(prompt, answer[0], TF, why);
     const list = answer.includes(', ') && !prompt.includes('____');
     if (isSentence(answer) || list || !answer) {
-      const order = /^(look2|back)$/.test(period) && Boolean(answer) && !list && fixed(answer) && !/ý em|tình huống/.test(t.ask);
+      const order = /^(look2|back|language)$/.test(period) && Boolean(answer) && !list && fixed(answer) && !/ý em|tình huống/.test(t.ask);
       return order
         ? { kind: 'order', prompt, answer, accept: [answer], options: shuffle(chunks(answer), answer), why }
         : { kind: 'write', prompt, answer, accept: [], options: [], why };
     }
-    const item = type(prompt, answer, why);
-    // chữ cái đầu cho sẵn: gõ cả từ hoặc chỉ phần còn thiếu
-    if (/(^|\s)[a-z]____/i.test(prompt)) item.accept.push(answer.slice(1));
-    return item;
+    return type(prompt, answer, why);
   });
 }
 
 const how = (items: Item[]) => {
   const has = (k: Item['kind']) => items.some((x) => x.kind === k);
-  return has('order') ? 'Bấm các mảnh theo thứ tự để ghép thành câu đúng.'
+  return has('tick') ? 'Đánh dấu mọi ô đúng rồi bấm Kiểm tra.'
+    : has('order') ? 'Bấm các mảnh theo thứ tự để ghép thành câu đúng.'
     : has('write') ? 'Viết câu trả lời của em, rồi mở đáp án để so.'
-      : has('type') ? 'Điền vào chỗ trống rồi bấm Kiểm tra.' : 'Bấm vào đáp án đúng.';
+      : has('type') ? '' : 'Bấm vào đáp án đúng.';
 };
 
 /** Câu hỏi của một bài trong SGK; null: bài nói, bài đọc theo, trò chơi (không chấm được) */
@@ -258,7 +259,7 @@ export function workOf(key: string, t: BookTask, text?: BookText): Work | null {
   if (all((a) => /^[a-h]$/.test(a.text)) && halves.every(Boolean)) {
     const defs = A.map((a, i) => ({ key: a.text, text: halves[i]![2] })).sort((x, y) => x.key.localeCompare(y.key));
     const own = text?.defs.length ? text.defs : defs;
-    return { how: 'Chọn chữ cái đứng trước nghĩa phù hợp.', defs: own, items: A.map((a, i) => pick(halves[i]![1], a.text, defs.map((d) => d.key))) };
+    return { how: '', defs: own, items: A.map((a, i) => pick(halves[i]![1], a.text, defs.map((d) => d.key))) };
   }
   if (/^look1\.[45]$/.test(key)) return null;
 

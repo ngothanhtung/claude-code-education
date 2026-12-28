@@ -7,6 +7,7 @@ import { SidebarTrigger } from '@/components/ui/sidebar';
 import { classHref, getGrade, getLesson, getSubject, getTopic, subjectHref, topicHref, lessonHref } from '@/lib/lessons';
 import { experimentHref, LABS_HREF, locateLab } from '@/lib/labs';
 import { examHref, reviewHref } from '@/lib/exams';
+import { unitPartHref } from '@/lib/unit-parts';
 import { examNeighbours, locate, neighbours } from '@/lib/locate';
 
 /**
@@ -22,6 +23,7 @@ export function SiteHeader() {
   if (here.subject) crumbs.push({ label: getSubject(here.subject).title, href: subjectHref(here.subject) });
   if (here.topic) crumbs.push({ label: getTopic(here.topic).title, href: topicHref(here.topic) });
   if (here.lesson) crumbs.push({ label: getLesson(here.lesson).nav, href: lessonHref(here.lesson) });
+  if (here.lesson && here.part) crumbs.push({ label: here.part.name, href: unitPartHref(here.lesson, here.part.id) });
   if (here.subject && here.review) crumbs.push({ label: 'Ôn tập cuối kì', href: reviewHref(here.subject) });
   if (here.exam) crumbs.push({ label: here.exam.nav, href: examHref(here.exam) });
   if (inLab) crumbs.push({ label: 'Phòng thí nghiệm', href: LABS_HREF });

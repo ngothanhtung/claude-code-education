@@ -49,7 +49,7 @@ export const SUBJECTS = [
   },
   {
     id: 'tieng-anh-9', slug: 'tieng-anh', grade: 'lop-9', title: 'Tiếng Anh',
-    note: 'Theo 12 Unit của SGK Tiếng Anh 9 Global Success, bộ Kết nối tri thức với cuộc sống. Mỗi Unit là một bài: phần Bài học đi theo từng tiết, từng trang của SGK, có đáp án; phần Luyện tập thêm do SimBook soạn.',
+    note: 'Theo 12 Unit và 4 bài Review của SGK Tiếng Anh 9 Global Success, bộ Kết nối tri thức với cuộc sống. Mỗi Unit là một bài: phần Bài học đi theo từng tiết, từng trang của SGK, có đáp án; phần Luyện tập thêm do SimBook soạn.',
     calculator: false, periodicTable: false,
     /** Môn chỉ có bài tập và bài giải, không có hình minh họa chạy được */
     simulation: false,
@@ -1477,6 +1477,16 @@ export const LESSONS = [
     rule: { term: 'Phát âm và ngữ pháp', text: 'âm /h/ và /r/; động từ khuyết thiếu trong câu điều kiện loại 1' },
   },
   {
+    slug: 'review-1',
+    topic: 'tieng-anh-ki-1',
+    sgk: 'Review 1',
+    nav: 'Review 1',
+    title: 'Review 1: Unit 1, 2, 3',
+    summary:
+      'Ôn tập Unit 1, 2, 3 theo SGK: phát âm, từ vựng, ngữ pháp (Language) và đọc, nói, nghe, viết (Skills). Chủ đề: cộng đồng, cuộc sống thành phố, sức khỏe của thiếu niên.',
+    rule: { term: 'Ngữ pháp ôn lại', text: 'câu điều kiện loại 1 với động từ khuyết thiếu, so sánh kép, từ để hỏi trước to V' },
+  },
+  {
     slug: 'unit-4',
     topic: 'tieng-anh-ki-1',
     sgk: 'Unit 4',
@@ -1505,6 +1515,16 @@ export const LESSONS = [
     summary:
       'Lối sống người Việt xưa và nay: thay đổi trong gia đình, cách học và cách sống. Từ vựng: extended, nuclear, generation, privacy…',
     rule: { term: 'Phát âm và ngữ pháp', text: 'cụm âm /fl/ và /fr/; động từ đi với to V và V-ing' },
+  },
+  {
+    slug: 'review-2',
+    topic: 'tieng-anh-ki-1',
+    sgk: 'Review 2',
+    nav: 'Review 2',
+    title: 'Review 2: Unit 4, 5, 6',
+    summary:
+      'Ôn tập Unit 4, 5, 6 theo SGK: phát âm, từ vựng, ngữ pháp (Language) và đọc, nói, nghe, viết (Skills). Chủ đề: quá khứ, trải nghiệm, lối sống xưa và nay.',
+    rule: { term: 'Ngữ pháp ôn lại', text: 'wish, quá khứ tiếp diễn, hiện tại hoàn thành, động từ theo sau bởi to V hoặc V-ing' },
   },
   {
     slug: 'unit-7',
@@ -1537,6 +1557,16 @@ export const LESSONS = [
     rule: { term: 'Phát âm và ngữ pháp', text: 'trọng âm của từ có đuôi -ion và -ity; mệnh đề quan hệ xác định' },
   },
   {
+    slug: 'review-3',
+    topic: 'tieng-anh-ki-2',
+    sgk: 'Review 3',
+    nav: 'Review 3',
+    title: 'Review 3: Unit 7, 8, 9',
+    summary:
+      'Ôn tập Unit 7, 8, 9 theo SGK: phát âm, từ vựng, ngữ pháp (Language) và đọc, nói, nghe, viết (Skills). Chủ đề: kì quan thiên nhiên, du lịch, tiếng Anh trên thế giới.',
+    rule: { term: 'Ngữ pháp ôn lại', text: 'câu hỏi tường thuật, đại từ quan hệ' },
+  },
+  {
     slug: 'unit-10',
     topic: 'tieng-anh-ki-2',
     sgk: 'Unit 10',
@@ -1565,6 +1595,16 @@ export const LESSONS = [
     summary:
       'Chọn nghề: nghề nghiệp, tính chất công việc và con đường học nghề. Từ vựng: surgeon, mechanic, tailor, cashier…',
     rule: { term: 'Phát âm và ngữ pháp', text: 'ngữ điệu của câu kể dùng để hỏi; mệnh đề trạng ngữ chỉ nhượng bộ, kết quả, nguyên nhân' },
+  },
+  {
+    slug: 'review-4',
+    topic: 'tieng-anh-ki-2',
+    sgk: 'Review 4',
+    nav: 'Review 4',
+    title: 'Review 4: Unit 10, 11, 12',
+    summary:
+      'Ôn tập Unit 10, 11, 12 theo SGK: phát âm, từ vựng, ngữ pháp (Language) và đọc, nói, nghe, viết (Skills). Chủ đề: hành tinh Trái Đất, thiết bị điện tử, chọn nghề.',
+    rule: { term: 'Ngữ pháp ôn lại', text: 'mệnh đề quan hệ, suggest, mệnh đề trạng ngữ' },
   },
 ] as const satisfies readonly {
   slug: string;

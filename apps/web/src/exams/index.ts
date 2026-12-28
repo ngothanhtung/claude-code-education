@@ -21,6 +21,8 @@ import hoaHoc9Them1 from './lop-9/hoa-hoc-hk1';
 import hoaHoc9Them2 from './lop-9/hoa-hoc-hk2';
 import sinhHoc9Them1 from './lop-9/sinh-hoc-hk1';
 import sinhHoc9Them2 from './lop-9/sinh-hoc-hk2';
+import tiengAnh9hk1 from './lop-9/tieng-anh-hk1';
+import tiengAnh9hk2 from './lop-9/tieng-anh-hk2';
 
 /** Nội dung mọi đề. Chỉ import từ Server Component để trình duyệt không phải tải cả bộ đề. */
 const HALF = { chon: 0.5, 'dung-sai': 0.5, dien: 0.5 };
@@ -37,13 +39,13 @@ const complete = <T,>(x: Raw<T>, da: string[]) => ({ ...x, pp: x.pp.map(method),
 /** Đáp án theo file Word của tác giả: giữ ý và cách trình bày, chỉ sửa lỗi gõ và chỗ sai */
 const DAP_AN: Record<string, { cau: string[][]; bai: string[][] }> = dapAn5;
 
-/** Lớp 9: phương pháp giải lấy theo bài học của câu, đáp án sinh từ chính câu hỏi */
+/** Lớp 9: phương pháp giải lấy theo bài học của câu (Tiếng Anh: đề ghi sẵn theo dạng câu), đáp án sinh từ chính câu hỏi */
 const lop9 = (hk1: ExamData[], hk2: ExamData[]): Record<string, ExamData> => {
   const full = (d: ExamData): ExamData => ({
     ...d,
     cau: d.cau.map((c) => {
       const pp = c.bai && METHODS_9[c.bai];
-      return { ...c, da: answerKey(c), ...(pp ? { pp: [pp] } : {}) };
+      return { ...(pp ? { pp: [pp] } : {}), ...c, da: answerKey(c) };
     }),
   });
   return Object.fromEntries([hk1, hk2].flatMap((list, t) => list.map((d, i) => [termSlug(t + 1, i + 1), full(d)])));
@@ -61,6 +63,7 @@ const DATA: Partial<Record<SubjectId, Record<string, ExamData>>> = {
   'vat-ly-9': lop9([vatLy9hk1, ...vatLy9Them1], [vatLy9hk2, ...vatLy9Them2]),
   'hoa-hoc-9': lop9([hoaHoc9hk1, ...hoaHoc9Them1], [hoaHoc9hk2, ...hoaHoc9Them2]),
   'sinh-hoc-9': lop9([sinhHoc9hk1, ...sinhHoc9Them1], [sinhHoc9hk2, ...sinhHoc9Them2]),
+  'tieng-anh-9': lop9(tiengAnh9hk1, tiengAnh9hk2),
 };
 
 export const examData = (e: Exam): ExamData => DATA[e.subject]![e.slug];

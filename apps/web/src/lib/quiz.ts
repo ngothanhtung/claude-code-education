@@ -1,8 +1,10 @@
 import type { LessonSlug } from './lessons';
+import { plain } from './plain';
+import type { Line } from './speech';
 
 /**
  * Đề ôn tập cuối học kì: kiểu dữ liệu và cách chấm (thuần, không phụ thuộc React).
- * Chữ trong câu hỏi viết như Rich: có `$công thức$`, xuống dòng bằng \n.
+ * Chữ trong câu hỏi viết như Rich: có `$công thức$`, `**đậm**`, `<u>gạch chân</u>`, xuống dòng bằng \n.
  */
 export interface Figure {
   src: string;
@@ -19,6 +21,10 @@ interface Base {
   /** bài học để ôn lại khi làm sai */
   bai?: LessonSlug;
   hinh?: Figure[];
+  /** Tiếng Anh: bài đọc của câu, mỗi phần tử một đoạn */
+  doc?: { ten: string; doan: string[] };
+  /** Tiếng Anh: bài nghe của câu; lời chỉ hiện sau khi chấm */
+  nghe?: (Line & { who: string })[];
   /** cách làm ngắn, hiện sau khi chấm */
   giai?: string;
   /** phương pháp giải, xem được như gợi ý khi luyện tập */
@@ -31,8 +37,9 @@ interface Base {
 export interface ChoiceQuestion extends Base { k: 'chon'; dap: string[]; dung: number }
 /** Các khẳng định đúng (`d: true`) hoặc sai, kèm lí do */
 export interface TrueFalseQuestion extends Base { k: 'dung-sai'; y: { t: string; d: boolean; vi?: string }[] }
-/** Ô cần điền: số (có đơn vị), hoặc chọn dấu khi có `chon`. `lech` = sai số cho phép */
-export interface Blank { dap: string; donVi?: string; nhan?: string; chon?: string[]; lech?: number }
+/** Ô cần điền: số (có đơn vị), hoặc chọn dấu khi có `chon`. `lech` = sai số cho phép;
+ *  `chu` = trả lời bằng chữ, gồm mọi cách viết được chấm đúng */
+export interface Blank { dap: string; chu?: string[]; donVi?: string; nhan?: string; chon?: string[]; lech?: number }
 export interface FillQuestion extends Base { k: 'dien'; o: Blank[] }
 
 export type Question = ChoiceQuestion | TrueFalseQuestion | FillQuestion;
@@ -74,6 +81,7 @@ export function readings(raw: string): number[] {
 export function blankOk(b: Blank, raw: string | undefined): boolean {
   if (!raw) return false;
   if (b.chon) return raw === b.dap;
+  if (b.chu) return b.chu.some((x) => plain(x) === plain(raw));
   const [want] = readings(b.dap);
   return readings(raw).some((x) => Math.abs(x - want) <= (b.lech ?? 0) + 1e-9);
 }

@@ -4684,7 +4684,7 @@ kbd {
 .quiz-tf button[aria-pressed='true'] { background: var(--ink); border-color: var(--ink); color: #fff; }
 .quiz-tf button:disabled { cursor: default; }
 
-.quiz-blanks { display: grid; gap: 14px; margin-top: 22px; font-size: 20px; }
+.quiz-blanks { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; margin-top: 22px; font-size: 20px; }
 .quiz-blank { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; }
 .quiz-blank input {
   font: inherit;
@@ -4699,6 +4699,15 @@ kbd {
   border: 1.5px solid var(--muted);
   border-radius: var(--radius-sm);
 }
+.quiz-blank input.is-text { width: 420px; font-weight: 500; }
+.quiz-doc { margin-bottom: 20px; padding: 16px 20px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--ink-tint); font-family: var(--font-book), 'Times New Roman', serif; font-size: 18px; line-height: 1.6; }
+.quiz-doc h3 { margin-bottom: 6px; font-family: var(--font-ui), sans-serif; font-size: 20px; }
+.quiz-doc p + p { margin-top: 10px; }
+.quiz-nghe { margin-bottom: 18px; font-size: 18px; }
+.quiz-nghe details { margin-top: 12px; }
+.quiz-nghe summary { cursor: pointer; font-weight: 700; color: var(--ink); }
+.quiz-nghe dl > div { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 12px; margin-top: 6px; }
+.quiz-nghe dt { font-weight: 700; }
 .quiz-blank input.is-ok { border-color: var(--car-b); background: #E4F6F2; }
 .quiz-blank input.is-bad { border-color: var(--car-a); background: #FDECEB; }
 
@@ -5023,7 +5032,8 @@ kbd {
 .lecture-nav { position: sticky; top: 76px; }
 .lecture-nav ol { list-style: none; border-left: 2px solid var(--line); }
 .lecture-nav a { display: block; padding: 8px 14px; font-weight: 700; line-height: 1.35; color: var(--ink); text-decoration: none; }
-.lecture-nav a:hover { background: var(--ink-tint); }
+.lecture-nav a:hover, .lecture-nav a[aria-current] { background: var(--ink-tint); }
+.lecture-nav a[aria-current] { box-shadow: -2px 0 0 var(--ink); }
 .lecture-nav small { display: block; font-size: 14px; font-weight: 500; color: var(--muted); }
 
 .lecture-paper {
@@ -5087,7 +5097,11 @@ kbd {
 .lecture-check label { display: flex; align-items: baseline; gap: 12px; cursor: pointer; }
 .lecture-check input { flex: none; width: 18px; height: 18px; accent-color: var(--ink); transform: translateY(3px); }
 .lecture-next { display: flex; flex-wrap: wrap; gap: 10px; }
-.lecture-next .btn { text-decoration: none; }
+.lecture-next .btn, .lecture-turn .btn { text-decoration: none; }
+/* cuối mỗi trang: phần trước bên trái, phần sau bên phải */
+.lecture-turn { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 44px; padding-top: 24px; border-top: 1px solid var(--line); }
+.lecture-turn .btn { flex: none; width: auto; display: inline-flex; align-items: center; gap: 6px; }
+.lecture-turn .btn-primary { margin-left: auto; }
 
 /* bài của SGK: số bài, yêu cầu, số trang, đáp án */
 .unit-parts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
@@ -5126,9 +5140,6 @@ kbd {
 .lecture-paper .work-how .book-page { font-size: inherit; }
 .work-words, .work-options, .work-bank, .work-line { display: flex; flex-wrap: wrap; gap: 8px; }
 .work-words li { padding: 3px 12px; border-radius: 999px; background: var(--ink-tint); font-weight: 600; color: var(--ink); }
-.work-defs { display: grid; gap: 4px; margin-block: 8px; padding: 12px 16px; border-radius: var(--radius-sm); background: var(--ink-tint); }
-.work-defs li { display: flex; gap: 12px; }
-.work-defs b { color: var(--ink); }
 .work-row { display: grid; grid-template-columns: 26px minmax(0, 1fr); padding-block: 14px; border-bottom: 1px solid var(--line); }
 .lecture-paper .work-row { max-width: none; }
 .work-no { font-weight: 700; color: var(--ink); }
@@ -5140,12 +5151,67 @@ kbd {
 .work-options .quiz-option { width: auto; min-width: 52px; min-height: 42px; margin: 0; padding: 6px 16px; justify-content: center; font-size: 18px; }
 .work-options .quiz-option > span { text-align: center; }
 .work-list.is-sheet { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr)); column-gap: 32px; }
-.work-type { display: flex; gap: 8px; max-width: 460px; }
-.work-type input, .work-row textarea { flex: 1; width: 100%; min-width: 0; min-height: 42px; padding: 6px 12px; border: 1px solid var(--muted); border-radius: var(--radius-sm); background: var(--paper); color: inherit; font: inherit; font-size: 18px; }
+.work-row textarea { width: 100%; min-height: 42px; padding: 6px 12px; border: 1px solid var(--muted); border-radius: var(--radius-sm); background: var(--paper); color: inherit; font: inherit; font-size: 18px; }
 .work-row textarea { max-width: 78ch; }
-.work-type .btn { flex: none; width: auto; padding-inline: 14px; }
-.work-type input.is-ok, .work-line.is-ok { border-color: var(--car-b); background: #E4F6F2; }
-.work-type input.is-bad, .work-line.is-bad { border-color: var(--car-a); background: #FDECEB; }
+.work-row.is-type { padding-block: 7px; }
+.work-row.is-type .work-no { line-height: 40px; }
+.work-fill { display: flex; align-items: center; gap: 10px; }
+.work-fill > p { min-width: 0; line-height: 40px; }
+.work-fill .work-gap { max-width: 100%; white-space: normal; }
+.work-fill.is-pair { flex-wrap: wrap; gap: 0 10px; }
+.work-fill.is-pair > p { flex: 0 1 420px; }
+.work-fill.is-pair .work-hold { min-width: 0; max-width: calc(100% - 32px); }
+.work-fill .quiz-mark { position: relative; top: -3px; }
+.work-gap-in:focus { outline: none; background: var(--paper); box-shadow: inset 0 0 0 1.5px var(--ink), 0 0 0 4px color-mix(in srgb, var(--ink) 14%, transparent); }
+.work-gap-in.is-ok:not(:focus) { box-shadow: inset 0 -1.5px 0 var(--car-b); }
+.work-gap-in.is-bad:not(:focus) { box-shadow: inset 0 -1.5px 0 var(--car-a); }
+.work-hold { white-space: nowrap; }
+.work-gap-in { max-width: min(100%, 68vw); height: 34px; margin-inline: 3px; padding: 0 10px; border: 0; border-radius: 8px; background: var(--ink-tint); box-shadow: inset 0 -1.5px 0 color-mix(in srgb, var(--ink) 45%, transparent); color: inherit; font: inherit; font-weight: 600; text-align: center; caret-color: var(--ink); transition: background-color .15s, box-shadow .15s; }
+.work-words .is-used { opacity: .45; }
+.lecture-paper .work-fill > * { margin-top: 0; }
+/* bài nối: hai cột như trong sách, kéo để đổi chỗ ở cột phải */
+/* cột trái rộng vừa bằng ý dài nhất, tối đa nửa khung; các hàng dùng chung cột nhờ subgrid */
+.match-list { display: grid; grid-template-columns: fit-content(50%) minmax(0, 1fr); gap: 6px; margin-top: 12px; }
+.lecture-paper .match-list > li, .lecture-paper .match-item p { max-width: none; }
+.match-list > li { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; }
+.match-item { display: flex; align-items: center; padding: 8px 14px; border-radius: var(--radius-sm); background: var(--ink-tint); }
+.match-item .work-no { flex: 0 0 26px; }
+.lecture-paper .match-item p { margin: 0; line-height: 1.5; }
+.match-card .why { display: block; font-size: 16px; color: var(--muted); }
+.match-card { display: flex; align-items: center; min-height: 48px; padding: 7px 12px 7px 8px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--paper); color: inherit; font: inherit; line-height: 1.45; text-align: left; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }
+.lecture-paper .match-card { margin: 0; }
+.match-card:hover:not(:disabled) { border-color: var(--ink); }
+.match-card[aria-pressed='true'] { border-color: var(--ink); box-shadow: 0 0 0 2px var(--ink); }
+.match-card:disabled { padding-left: 14px; cursor: default; }
+.match-card.is-lifted { opacity: .35; }
+.match-card.is-ok { border-color: var(--car-b); background: #E4F6F2; }
+.match-card.is-bad { border-color: var(--car-a); background: #FDECEB; }
+.match-grip { flex: none; width: 18px; height: 18px; margin-right: 6px; color: var(--muted); }
+.match-key { flex: none; width: 22px; color: var(--ink); }
+.match-card .quiz-mark { margin-left: auto; }
+.match-ghost { height: 100%; border-color: var(--ink); box-shadow: 0 10px 24px rgb(30 20 80 / .22); cursor: grabbing; }
+@media (prefers-reduced-motion: reduce) { .match-card { transition: none !important; } }
+@media (max-width: 760px) {
+  .match-list { grid-template-columns: fit-content(43%) minmax(0, 1fr); column-gap: 4px; font-size: 16px; }
+  .match-list.is-long { grid-template-columns: minmax(0, 1fr); row-gap: 14px; }
+  .match-list.is-long > li { row-gap: 4px; }
+  .match-item { padding: 8px 6px; }
+  .match-list:not(.is-long) :is(.match-item, .match-card), .match-ghost { font-size: 15px; }
+  .match-list.is-long ~ * .match-ghost { font-size: 16px; }
+  .match-item .work-no { flex-basis: 16px; }
+  /* kéo ở tay nắm, vuốt phần còn lại vẫn cuộn được trang */
+  .match-card { padding-inline: 2px 6px; touch-action: pan-y; }
+  .match-grip { width: 22px; height: 32px; padding: 8px 2px; margin-right: 0; touch-action: none; }
+  .match-key { width: 16px; }
+  .match-card:disabled { padding-inline: 6px 4px; }
+  .match-card .quiz-mark { flex: none; width: 18px; }
+  .match-card > span { min-width: 0; overflow-wrap: anywhere; }
+}
+.work-check { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-top: 14px; }
+.work-check .btn { flex: none; width: auto; }
+.lecture-paper .work-check p { margin: 0; }
+.work-gap-in.is-ok, .work-line.is-ok { border-color: var(--car-b); background: #E4F6F2; }
+.work-gap-in.is-bad, .work-line.is-bad { border-color: var(--car-a); background: #FDECEB; }
 .work-line { min-height: 54px; padding: 8px; border: 1px dashed var(--muted); border-radius: var(--radius-sm); }
 .work-empty { align-self: center; font-size: 16px; color: var(--muted); }
 .lecture-paper .work-row .work-bank { margin-top: 8px; }
@@ -5165,7 +5231,9 @@ kbd {
   .lecture-nav { position: static; }
   .lecture-nav ol { columns: 2; border-left: 0; }
   .lecture-nav li { break-inside: avoid; }
-  .lecture-nav a { padding: 6px 0; }
+  .lecture-nav a { padding: 6px 10px; border-radius: var(--radius-sm); }
+  .lecture-nav a[aria-current] { box-shadow: none; }
+  .lecture-nav small { display: none; }
 }
 @media (max-width: 600px) {
   .lecture-paper { font-size: 18px; }

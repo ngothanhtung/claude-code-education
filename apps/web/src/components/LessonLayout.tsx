@@ -61,11 +61,11 @@ export function LessonMasthead({ slug, intro, children }: { slug: LessonSlug; in
   return (
     <header className="masthead">
       <div>
-        {sgk && <span className="sgk-ref">{/^(Bài|Unit)/.test(sgk) ? `SGK ${subject.title} ${grade.no}: ${sgk}` : `${sgk}, không có trong mục lục SGK`}</span>}
+        {sgk && <span className="sgk-ref">{/^(Bài|Unit|Review)/.test(sgk) ? `SGK ${subject.title} ${grade.no}: ${sgk}` : `${sgk}, không có trong mục lục SGK`}</span>}
         <h1>{lesson.title}</h1>
         {children}
       </div>
-      <p>{intro ?? topic.intro}</p>
+      {intro !== '' && <p>{intro ?? topic.intro}</p>}
     </header>
   );
 }

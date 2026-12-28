@@ -158,6 +158,13 @@ export interface UnitBook {
   can: string;
 }
 
+/** Bài Review của SGK, hai trang: `language` và `skills` ghi như một tiết của UnitBook */
+export interface ReviewBook {
+  page: number;
+  language: string;
+  skills: string;
+}
+
 export interface BookTask {
   /** trống: phần dẫn trước bài đầu tiên của mục */
   no: string;

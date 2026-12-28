@@ -64,7 +64,7 @@
       "slug": "tieng-anh",
       "grade": "lop-9",
       "title": "Tiếng Anh",
-      "note": "Theo 12 Unit của SGK Tiếng Anh 9 Global Success, bộ Kết nối tri thức với cuộc sống. Mỗi Unit là một bài: phần Bài học đi theo từng tiết, từng trang của SGK, có đáp án; phần Luyện tập thêm do SimBook soạn.",
+      "note": "Theo 12 Unit và 4 bài Review của SGK Tiếng Anh 9 Global Success, bộ Kết nối tri thức với cuộc sống. Mỗi Unit là một bài: phần Bài học đi theo từng tiết, từng trang của SGK, có đáp án; phần Luyện tập thêm do SimBook soạn.",
       "calculator": false,
       "periodicTable": false,
       "simulation": false
@@ -5710,6 +5710,18 @@
       ]
     },
     {
+      "slug": "review-1",
+      "topic": "tieng-anh-ki-1",
+      "nav": "Review 1",
+      "title": "Review 1: Unit 1, 2, 3",
+      "summary": "Ôn tập Unit 1, 2, 3 theo SGK: phát âm, từ vựng, ngữ pháp (Language) và đọc, nói, nghe, viết (Skills). Chủ đề: cộng đồng, cuộc sống thành phố, sức khỏe của thiếu niên.",
+      "rule": {
+        "term": "Ngữ pháp ôn lại",
+        "text": "câu điều kiện loại 1 với động từ khuyết thiếu, so sánh kép, từ để hỏi trước to V"
+      },
+      "exercises": []
+    },
+    {
       "slug": "unit-4",
       "topic": "tieng-anh-ki-1",
       "nav": "Unit 4",
@@ -6122,6 +6134,18 @@
           "vi": "**want to do** và **mind doing**. Phải đúng cả hai chỗ."
         }
       ]
+    },
+    {
+      "slug": "review-2",
+      "topic": "tieng-anh-ki-1",
+      "nav": "Review 2",
+      "title": "Review 2: Unit 4, 5, 6",
+      "summary": "Ôn tập Unit 4, 5, 6 theo SGK: phát âm, từ vựng, ngữ pháp (Language) và đọc, nói, nghe, viết (Skills). Chủ đề: quá khứ, trải nghiệm, lối sống xưa và nay.",
+      "rule": {
+        "term": "Ngữ pháp ôn lại",
+        "text": "wish, quá khứ tiếp diễn, hiện tại hoàn thành, động từ theo sau bởi to V hoặc V-ing"
+      },
+      "exercises": []
     },
     {
       "slug": "unit-7",
@@ -6538,6 +6562,18 @@
       ]
     },
     {
+      "slug": "review-3",
+      "topic": "tieng-anh-ki-2",
+      "nav": "Review 3",
+      "title": "Review 3: Unit 7, 8, 9",
+      "summary": "Ôn tập Unit 7, 8, 9 theo SGK: phát âm, từ vựng, ngữ pháp (Language) và đọc, nói, nghe, viết (Skills). Chủ đề: kì quan thiên nhiên, du lịch, tiếng Anh trên thế giới.",
+      "rule": {
+        "term": "Ngữ pháp ôn lại",
+        "text": "câu hỏi tường thuật, đại từ quan hệ"
+      },
+      "exercises": []
+    },
+    {
       "slug": "unit-10",
       "topic": "tieng-anh-ki-2",
       "nav": "Unit 10",
@@ -6950,6 +6986,18 @@
           "vi": "Hai vế trái ngược nên dùng **Although**. **Because** chỉ nguyên nhân, **So** và **But** không mở đầu mệnh đề phụ."
         }
       ]
+    },
+    {
+      "slug": "review-4",
+      "topic": "tieng-anh-ki-2",
+      "nav": "Review 4",
+      "title": "Review 4: Unit 10, 11, 12",
+      "summary": "Ôn tập Unit 10, 11, 12 theo SGK: phát âm, từ vựng, ngữ pháp (Language) và đọc, nói, nghe, viết (Skills). Chủ đề: hành tinh Trái Đất, thiết bị điện tử, chọn nghề.",
+      "rule": {
+        "term": "Ngữ pháp ôn lại",
+        "text": "mệnh đề quan hệ, suggest, mệnh đề trạng ngữ"
+      },
+      "exercises": []
     }
   ]
 }

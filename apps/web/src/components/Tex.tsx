@@ -65,6 +65,10 @@ export const hasFrac = (src: string) => /\\frac|\\begin\{cases\}/.test(fracify(s
 /** Nối tên quy tắc với nội dung: " = " trước phép tính bằng lời ("quãng đường : thời gian"), ": " trước công thức hoặc câu văn */
 export const ruleSep = (text: string) => (!text.startsWith('$') && / [×:+−] /.test(text) ? ' = ' : ': ');
 
+/** `**đậm**` và `<u>gạch chân</u>` trong phần chữ */
+const styled = (s: string) =>
+  s.split(/(<u>[^<]+<\/u>|\*\*[^*]+\*\*)/).map((x, i) => (i % 2 === 0 ? x : x[0] === '<' ? <u key={i}>{x.slice(3, -4)}</u> : <b key={i}>{x.slice(2, -2)}</b>));
+
 /** Chữ có lẫn công thức: "Tổng vận tốc là $v_1 + v_2$".
  *  bigFrac: phân số cỡ đầy đủ (\displaystyle) – dùng trong vở, nơi dòng có phân số cao 2 ô */
 export function Rich({ text, bigFrac = false }: { text: string; bigFrac?: boolean }) {
@@ -75,7 +79,7 @@ export function Rich({ text, bigFrac = false }: { text: string; bigFrac?: boolea
         part.startsWith('$') && part.endsWith('$') && part.length > 1 ? (
           <Tex key={i} src={bigFrac && hasFrac(part.slice(1, -1)) ? `\\displaystyle ${part.slice(1, -1)}` : part.slice(1, -1)} />
         ) : (
-          <Fragment key={i}>{part.replace(/(\d) (?=\d{3}(?!\d))/g, '$1\u00a0')}</Fragment>
+          <Fragment key={i}>{styled(part.replace(/(\d) (?=\d{3}(?!\d))/g, '$1\u00a0').replace(/\/(?=[ˈˌ])/g, '/\u2060'))}</Fragment>
         ),
       )}
     </>

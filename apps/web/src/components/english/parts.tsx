@@ -19,17 +19,6 @@ export function En({ text, hide = false }: { text: string; hide?: boolean }) {
   });
 }
 
-/** Các tiết của một Unit, đúng thứ tự trong SGK Global Success */
-export const PERIODS = [
-  { id: 'getting-started', name: 'Getting Started', vi: 'Hội thoại mở đầu' },
-  { id: 'a-closer-look-1', name: 'A Closer Look 1', vi: 'Từ vựng và phát âm' },
-  { id: 'a-closer-look-2', name: 'A Closer Look 2', vi: 'Ngữ pháp' },
-  { id: 'communication', name: 'Communication', vi: 'Giao tiếp' },
-  { id: 'skills-1', name: 'Skills 1', vi: 'Đọc và nói' },
-  { id: 'skills-2', name: 'Skills 2', vi: 'Nghe và viết' },
-  { id: 'looking-back', name: 'Looking Back', vi: 'Ôn lại' },
-] as const;
-
 /** Câu tiếng Anh có nút nghe, nghĩa ở dòng dưới; mỗi dòng [câu, nghĩa] */
 export const Sentences = ({ rows, voice = turn }: { rows: string[][]; voice?: (i: number) => Voice }) => (
   <ul className="lecture-says">

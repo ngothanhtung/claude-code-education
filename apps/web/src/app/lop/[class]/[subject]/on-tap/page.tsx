@@ -36,7 +36,7 @@ export default async function ReviewPage({ params }: Props) {
       <CatalogHead title={title} intro={intro} />
       <ExamList subject={r.subject.id} />
       <footer className="sheet-foot">
-        {source ?? 'Nội dung chia theo thứ tự bài trong SGK. Trường dạy theo kế hoạch khác thì chọn chủ đề cần ôn trong phần Luyện tập.'}
+        {source ?? `Nội dung chia theo thứ tự bài trong SGK.${r.subject.id === 'tieng-anh-9' ? '' : ' Trường dạy theo kế hoạch khác thì chọn chủ đề cần ôn trong phần Luyện tập.'}`}
       </footer>
     </main>
   );
