@@ -14,9 +14,14 @@ const target = join(root, 'apps/api/src/database/seeds/catalog.json');
 const lessons = [];
 for (const { slug, topic, nav, title, summary, rule } of LESSONS) {
   const trail = trailOf(slug);
-  const file = join(root, 'apps/web/src/lessons', trail.grade.id, trail.subject.slug, topic, slug, 'exercises.ts');
-  // Toán 5 không có bộ bài tập soạn sẵn
-  const exercises: unknown[] = existsSync(file) ? (await import(file)).EXERCISES : [];
+  const dir = join(root, 'apps/web/src/lessons', trail.grade.id, trail.subject.slug, topic, slug);
+  // 8 bài Toán 5 đầu tiên không có bộ bài tập soạn sẵn
+  const read = async (file: string): Promise<object[]> => (existsSync(file) ? (await import(file)).EXERCISES : []);
+  const exercises = await read(join(dir, 'exercises.ts'));
+  // Tiếng Anh: mỗi Unit có ba phần, mỗi phần một bộ bài tập
+  for (const phan of ['tu-vung', 'phat-am', 'ngu-phap']) {
+    for (const e of await read(join(dir, phan, 'exercises.ts'))) exercises.push({ phan, ...e });
+  }
   lessons.push({ slug, topic, nav, title, summary, rule, exercises });
 }
 

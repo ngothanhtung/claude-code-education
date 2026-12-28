@@ -1,6 +1,9 @@
 import type { RuleItem } from '@/components/Notebook';
 import { readWords } from '@/lib/english';
 
+/** Tên phần, hiện dưới tab */
+export const TITLE = 'Kì quan thiên nhiên thế giới';
+
 export const RULES: RuleItem[] = [
   { term: 'Tả cảnh đẹp', text: 'majestic (hùng vĩ), breathtaking, world-famous; paradise (thiên đường)' },
   { term: 'Địa hình', text: 'peak (đỉnh núi), landscape (phong cảnh), cave (hang động)' },

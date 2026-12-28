@@ -1,6 +1,9 @@
 import type { RuleItem } from '@/components/Notebook';
 import { readWords } from '@/lib/english';
 
+/** Tên phần, hiện dưới tab */
+export const TITLE = 'Hành tinh Trái Đất';
+
 export const RULES: RuleItem[] = [
   { term: 'Môi trường sống', text: 'habitat, grassland (đồng cỏ), nature reserve (khu bảo tồn), landform (địa hình)' },
   { term: 'Tác hại', text: 'pollutant (chất gây ô nhiễm), climate change, threat (mối đe dọa)' },

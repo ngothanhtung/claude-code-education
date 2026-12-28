@@ -1,6 +1,9 @@
 import type { RuleItem } from '@/components/Notebook';
 import { readWords } from '@/lib/english';
 
+/** Tên phần, hiện dưới tab */
+export const TITLE = 'Lối sống lành mạnh';
+
 export const RULES: RuleItem[] = [
   { term: 'Sức khỏe', text: 'physical health (thể chất), mental health (tinh thần), well-balanced (cân bằng)' },
   { term: 'Việc học', text: 'assignment (bài tập được giao), deadline, due date (hạn nộp), priority (việc ưu tiên)' },

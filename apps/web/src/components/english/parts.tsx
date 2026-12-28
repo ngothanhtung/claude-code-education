@@ -35,10 +35,7 @@ export function AnswerBox({ options, picked, show, why, onPick }: {
           const state = o.ok && (show || right) ? 'is-ok' : i === picked && !o.ok ? 'is-bad' : '';
           return (
             <button key={o.text} type="button" className={`quiz-option ${state}`} aria-pressed={i === picked}
-              onClick={(e) => {
-                onPick(i);
-                if (e.detail > 0) e.currentTarget.blur(); // để phím Space sau đó chạy hình minh họa
-              }}>
+              onClick={() => onPick(i)}>
               <b>{'ABCD'[i]}</b>
               <span lang="en"><En text={o.text} /></span>
               {state === 'is-ok' && <CheckIcon className="quiz-mark is-ok" aria-label="đúng" />}
@@ -49,19 +46,19 @@ export function AnswerBox({ options, picked, show, why, onPick }: {
       </div>
       <p className={`en-verdict${right ? ' is-ok' : picked !== null && !show ? ' is-bad' : ''}`} role="status">
         {right || show ? <>{right && <b>Đúng rồi! </b>}<En text={why} /></>
-          : picked !== null ? <><b>Chưa đúng.</b> Thử lại, hoặc chạy hình minh họa để xem từng bước.</>
-            : 'Tự chọn trước, rồi chạy hình minh họa để kiểm tra.'}
+          : picked !== null ? <><b>Chưa đúng.</b> Thử lại, hoặc bấm “Hiện đáp án” ở phần Bài giải.</>
+            : 'Chọn một đáp án để kiểm tra. Chọn đúng thì bài giải hiện ra.'}
       </p>
     </div>
   );
 }
 
 /** Bảng từ vựng của Unit, từ đang dùng trong bài được tô nổi khi đã hiện đáp án */
-export function WordTable({ words, title, used = '' }: { words: Word[]; title: string; used?: string }) {
+export function WordTable({ words, title, used = '', heading: Heading = 'h2' }: { words: Word[]; title: string; used?: string; heading?: 'h2' | 'h3' }) {
   const text = used.toLowerCase();
   return (
     <section className="codon-table word-table" aria-labelledby="bang-tu">
-      <h2 id="bang-tu">{title}</h2>
+      <Heading id="bang-tu">{title}</Heading>
       <div className="codon-scroll">
         <table>
           <thead>

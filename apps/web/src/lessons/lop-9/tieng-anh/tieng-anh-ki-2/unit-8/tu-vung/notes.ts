@@ -1,6 +1,9 @@
 import type { RuleItem } from '@/components/Notebook';
 import { readWords } from '@/lib/english';
 
+/** Tên phần, hiện dưới tab */
+export const TITLE = 'Du lịch';
+
 export const RULES: RuleItem[] = [
   { term: 'Loại hình du lịch', text: 'package holiday (trọn gói), self-guided tour (tự đi theo hướng dẫn), food tour, homestay' },
   { term: 'Chuẩn bị chuyến đi', text: 'travel agency (công ty du lịch), itinerary (lịch trình), brochure (tờ giới thiệu)' },

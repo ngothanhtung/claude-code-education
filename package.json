@@ -19,7 +19,9 @@
     "infra:up": "docker compose up -d --wait",
     "infra:down": "docker compose down",
     "catalog:export": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/export-catalog.ts",
-    "catalog:check": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/export-catalog.ts --check"
+    "catalog:check": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/export-catalog.ts --check",
+    "audio:make": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/english-audio.ts",
+    "audio:check": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/english-audio.ts --check"
   },
   "pnpm": {
     "onlyBuiltDependencies": [

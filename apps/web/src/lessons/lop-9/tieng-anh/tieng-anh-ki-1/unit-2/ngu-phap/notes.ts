@@ -1,5 +1,8 @@
 import type { RuleItem } from '@/components/Notebook';
 
+/** Tên phần, hiện dưới tab */
+export const TITLE = 'So sánh kép, cụm động từ';
+
 export const RULES: RuleItem[] = [
   { term: 'So sánh kép', text: 'The + so sánh hơn + S + V, the + so sánh hơn + S + V' },
   { term: 'Tính từ ngắn và dài', text: 'the bigger, the noisier; the more expensive, the more crowded' },

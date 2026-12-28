@@ -1,6 +1,9 @@
 import type { RuleItem } from '@/components/Notebook';
 import { readWords } from '@/lib/english';
 
+/** Tên phần, hiện dưới tab */
+export const TITLE = 'Cộng đồng địa phương';
+
 export const RULES: RuleItem[] = [
   { term: 'Người làm việc cho cộng đồng', text: 'garbage collector, electrician, firefighter, police officer, delivery person' },
   { term: 'Nghề thủ công', text: 'artisan (người làm), handicraft (sản phẩm), craft village (làng nghề)' },

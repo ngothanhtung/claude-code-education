@@ -4,7 +4,7 @@ import { Arrow, CatalogHead, TeacherTip, TopicIndex, TopicSections } from '@/com
 import Link from 'next/link';
 import { REVIEW, reviewHref } from '@/lib/exams';
 import {
-  SUBJECTS, getGrade, gradeByNo, subjectBySlug, topicsOf,
+  SUBJECTS, getGrade, gradeByNo, hasSimulation, subjectBySlug, topicsOf,
 } from '@/lib/lessons';
 
 type Props = { params: Promise<{ class: string; subject: string }> };
@@ -52,7 +52,7 @@ export default async function SubjectPage({ params }: Props) {
 
       <TopicSections topics={topics} />
 
-      <TeacherTip />
+      <TeacherTip simulation={hasSimulation(subject.id)} />
     </main>
   );
 }

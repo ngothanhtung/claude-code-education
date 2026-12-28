@@ -1,10 +1,9 @@
 /**
- * Tiếng Anh 9: dữ liệu bài tập viết bằng chuỗi (API lưu được) và cách đọc chuỗi đó thành hình minh họa.
+ * Tiếng Anh 9: dữ liệu bài tập viết bằng chuỗi (API lưu được) và cách đọc chuỗi đó.
  *
- * Câu biến đổi từng bước (`buoc`, bài Từ vựng và Ngữ pháp), mỗi dòng một bước:
- *   dòng đầu: câu của đề; các dòng sau: `lời giải thích || câu sau bước đó`
- *   *từ* đỏ = mới thêm hoặc vừa đổi; ^từ^ xanh = dấu hiệu; ~từ~ gạch bỏ; *mới<cũ* = từ cũ biến thành từ mới; ____ = chỗ trống
- *   Từ giống nhau ở hai bước liền kề là cùng một thẻ chữ, tự chạy tới chỗ mới.
+ * Bài giải từng bước (`buoc`, bài Từ vựng và Ngữ pháp), mỗi dòng một bước:
+ *   dòng đầu: câu của đề; các dòng sau: `lời giải thích || câu sau bước đó`. Bài giải hiện các lời giải thích và câu của bước cuối.
+ *   Trong câu: *từ* = mới thêm hoặc vừa đổi; ^từ^ = dấu hiệu; ~từ~ = gạch bỏ; *mới<cũ* = từ cũ đổi thành từ mới; ____ = chỗ trống
  * Phát âm (`tu`): xem SoundExercise.
  * Trong lời văn: **tiếng Anh** in đậm (trong bài giải thì bị che tới khi hiện đáp án), [a] gạch chân.
  */
@@ -70,68 +69,22 @@ export const soundOptions = (e: SoundExercise) =>
   optionsOf(e.kieu === 'xep' ? readSort(e).words.map((w) => w.mark) : e.kieu === 'trong-am' ? readStress(e).map((w) => w.word) : split(e.dap), e.tu);
 
 // ------------------------------------------------------------
-// Câu biến đổi từng bước
+// Bài giải từng bước
 // ------------------------------------------------------------
-export type TileTone = 'plain' | 'new' | 'clue' | 'drop';
-export interface Tile { text: string; tone: TileTone; from?: string }
-export interface Stage {
-  note: string;
-  tiles: Tile[];
-  /** với mỗi thẻ: thứ tự của thẻ tương ứng ở bước trước, -1 nếu mới */
-  prev: number[];
+/** Câu đọc được: bỏ từ bị gạch và các dấu đánh dấu */
+const plainSentence = (s: string) =>
+  s
+    .replace(/[“"(]*~[^~]+~[.,?!;:”")]*/g, '')
+    .replace(/\*([^*<]+)(?:<[^*]*)?\*/g, '$1')
+    .replace(/\^([^^<]+)(?:<[^^]*)?\^/g, '$1')
+    .replace(/\s+/g, ' ')
+    .trim();
+
+/** Lời giải thích của từng bước và câu hoàn chỉnh ở bước cuối */
+export function readSteps(buoc: string): { notes: string[]; last: string } {
+  const steps = buoc.trim().split('\n').slice(1).map((l) => l.split('||'));
+  return { notes: steps.map(([note]) => note.trim()), last: plainSentence(steps[steps.length - 1][1]) };
 }
-
-const TOKEN = /([“"(]*)(?:\*([^*]+)\*|\^([^^]+)\^|~([^~]+)~)([.,?!;:”")]*)|(\S+)/g;
-
-function readTiles(line: string): Tile[] {
-  return [...line.matchAll(TOKEN)].map(([, pre, fresh, clue, drop, post, plain]) => {
-    if (plain !== undefined) return { text: plain, tone: 'plain' };
-    const tone: TileTone = fresh !== undefined ? 'new' : clue !== undefined ? 'clue' : 'drop';
-    const [text, from] = (fresh ?? clue ?? drop).split('<');
-    return { text: pre + text + post, tone, ...(from ? { from } : {}) };
-  });
-}
-
-const norm = (s: string) => s.toLowerCase().replace(/[.,?!;:“”"()]/g, '');
-
-/** Ghép thẻ của hai bước: dãy chung dài nhất giữ nguyên thứ tự trước, từ còn lại trùng chữ thì coi là đổi chỗ */
-function match(a: Tile[], b: Tile[]): number[] {
-  const same = (i: number, j: number) => norm(a[i].text) === norm(b[j].from ?? b[j].text);
-  const L = Array.from({ length: a.length + 1 }, () => new Array<number>(b.length + 1).fill(0));
-  for (let i = a.length - 1; i >= 0; i--) {
-    for (let j = b.length - 1; j >= 0; j--) L[i][j] = same(i, j) ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]);
-  }
-  const out = b.map(() => -1);
-  for (let i = 0, j = 0; i < a.length && j < b.length;) {
-    if (same(i, j)) out[j++] = i++;
-    else if (L[i + 1][j] >= L[i][j + 1]) i++;
-    else j++;
-  }
-  const used = new Set(out);
-  b.forEach((_, j) => {
-    if (out[j] >= 0) return;
-    const i = a.findIndex((_x, k) => !used.has(k) && same(k, j));
-    if (i >= 0) {
-      out[j] = i;
-      used.add(i);
-    }
-  });
-  return out;
-}
-
-export function readStages(buoc: string): Stage[] {
-  const stages: Stage[] = [];
-  for (const line of buoc.trim().split('\n')) {
-    const cut = line.indexOf('||');
-    const tiles = readTiles(cut < 0 ? line : line.slice(cut + 2));
-    const last = stages[stages.length - 1];
-    stages.push({ note: cut < 0 ? '' : line.slice(0, cut).trim(), tiles, prev: last ? match(last.tiles, tiles) : tiles.map(() => -1) });
-  }
-  return stages;
-}
-
-/** Câu của một bước, bỏ các từ bị gạch */
-export const sentenceOf = (s: Stage) => s.tiles.filter((t) => t.tone !== 'drop').map((t) => t.text).join(' ');
 
 // ------------------------------------------------------------
 // Phát âm
@@ -146,7 +99,7 @@ export function readSort(e: SoundExercise): { cols: string[]; words: SortWord[] 
   return { cols: split(e.cot), words };
 }
 
-export interface StressWord { word: string; syl: string[]; ipa: string; at: number }
+export interface StressWord { word: string; ipa: string; at: number }
 
 const syllables = (w: string) => w.split('-').map((s) => ({ text: s.replace(/^'/, ''), hit: s.startsWith("'") }));
 
@@ -154,12 +107,56 @@ export function readStress(e: SoundExercise): StressWord[] {
   return split(e.tu).map((x) => {
     const [, w, ipa] = /^(\S+) (\/.+\/)$/.exec(x)!;
     const syl = syllables(w);
-    return { word: syl.map((s) => s.text).join(''), syl: syl.map((s) => s.text), ipa, at: syl.findIndex((s) => s.hit) };
+    return { word: syl.map((s) => s.text).join(''), ipa, at: syl.findIndex((s) => s.hit) };
   });
 }
 
 /** Các từ của câu, mỗi từ là dãy âm tiết */
 export const readRhythm = (e: SoundExercise) => e.tu.split(' ').map(syllables);
 
+/** Những gì nghe được của bài phát âm: từng từ, hoặc cả câu; bài ngữ điệu thì không, vì giọng máy có thể lên, xuống không đúng */
+export const soundWords = (e: SoundExercise): string[] =>
+  e.kieu === 'xep' ? readSort(e).words.map((w) => w.word)
+    : e.kieu === 'trong-am' ? readStress(e).map((w) => w.word)
+      : e.kieu === 'nhip' ? [readRhythm(e).map((w) => w.map((s) => s.text).join('')).join(' ')] : [];
+
 export const readTunes = (e: SoundExercise) =>
   split(e.tu).map((x) => ({ text: x.replace(/ (len|xuong)$/, ''), up: x.endsWith(' len') }));
+
+// ------------------------------------------------------------
+// Bài học: giảng theo trình tự các tiết của SGK (components/english/UnitLecture)
+// ------------------------------------------------------------
+/** Một điểm ngữ pháp: khi nào dùng, cấu trúc (mỗi dòng một mẫu), ví dụ, lưu ý */
+export interface GrammarPoint {
+  name: string;
+  use: string;
+  form: string;
+  /** mỗi dòng: `câu tiếng Anh | nghĩa` */
+  examples: string;
+  note: string;
+}
+
+/** Chuỗi nhiều dòng, các cột cách nhau bằng ` | ` (đọc bằng readRows); **tiếng Anh** in đậm */
+export interface UnitLecture {
+  /** mỗi dòng một mục tiêu, đọc tiếp sau "Học xong Unit này, em:" */
+  goals: string;
+  /** Getting Started: talk = `người nói | câu | nghĩa`; notice: mỗi dòng một điều cần để ý */
+  start: { scene: string; talk: string; notice: string };
+  /** A Closer Look 1, từ vựng: `nhóm từ | cách dùng` (bảng từ lấy ở tu-vung/notes.ts) */
+  words: string;
+  /** A Closer Look 1, phát âm: rows = `âm | cách đọc | ví dụ; ví dụ` */
+  sounds: { rows: string; tip: string };
+  /** A Closer Look 2 */
+  grammar: GrammarPoint[];
+  /** Communication, Everyday English: ask, reply = `câu | nghĩa` */
+  talk: { title: string; vi: string; ask: string; reply: string; note: string };
+  /** Skills 1: bài đọc và gợi ý đọc, nói */
+  read: { title: string; text: string; vi: string; how: string };
+  /** Skills 2: bài viết mẫu, cũng dùng để luyện nghe */
+  write: { task: string; outline: string; sample: string };
+}
+
+export const readRows = (raw: string): string[][] => raw.trim().split('\n').map(split);
+
+/** Câu để máy đọc: bỏ dấu in đậm, dấu ngoặc, phiên âm, và phần câu gốc trước mũi tên */
+export const spoken = (s: string) => s.replace(/^.*→ /, '').replace(/\*\*/g, '').replace(/\/[^/\s]+\//g, '').replace(/[()]/g, '').trim();

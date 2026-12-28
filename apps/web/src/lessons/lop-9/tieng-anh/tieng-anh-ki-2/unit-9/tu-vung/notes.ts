@@ -1,6 +1,9 @@
 import type { RuleItem } from '@/components/Notebook';
 import { readWords } from '@/lib/english';
 
+/** Tên phần, hiện dưới tab */
+export const TITLE = 'Tiếng Anh trên thế giới';
+
 export const RULES: RuleItem[] = [
   { term: 'Các loại tiếng Anh', text: 'first language (tiếng mẹ đẻ), second language, official language (ngôn ngữ chính thức)' },
   { term: 'Cách học', text: 'look up (tra từ), pick up (học được tự nhiên), go over (ôn lại)' },

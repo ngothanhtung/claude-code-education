@@ -1,6 +1,9 @@
 import type { RuleItem } from '@/components/Notebook';
 import { readWords } from '@/lib/english';
 
+/** Tên phần, hiện dưới tab */
+export const TITLE = 'Nhớ về quá khứ';
+
 export const RULES: RuleItem[] = [
   { term: 'Di sản', text: 'heritage (di sản), monument (công trình tưởng niệm), castle (lâu đài), temple (đền)' },
   { term: 'Hành động', text: 'preserve, found (thành lập), worship (thờ cúng), pay tribute to (tỏ lòng tôn kính)' },

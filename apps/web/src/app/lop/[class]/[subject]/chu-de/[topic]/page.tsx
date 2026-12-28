@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { CatalogHead, LessonCards, Tabs, TeacherTip } from '@/components/Catalog';
 import {
-  TOPICS, getGrade, getSubject, gradeByNo, lessonsOf, subjectBySlug, topicHref, topicIn, topicsOf,
+  TOPICS, getGrade, getSubject, gradeByNo, hasSimulation, lessonsOf, subjectBySlug, topicHref, topicIn, topicsOf,
 } from '@/lib/lessons';
 
 type Props = { params: Promise<{ class: string; subject: string; topic: string }> };
@@ -39,7 +39,7 @@ export default async function TopicPage({ params }: Props) {
     <main className="sheet">
       <CatalogHead
         title={topic.title}
-        intro={`${subject.title} ${grade.no} · ${lessonsOf(topic.id).length} bài mô phỏng. Chọn một bài để mở.`}
+        intro={`${subject.title} ${grade.no} · ${lessonsOf(topic.id).length} bài${hasSimulation(subject.id) ? ' mô phỏng' : ''}. Chọn một bài để mở.`}
       >
         <Tabs label="Chủ đề cùng môn" variant="topic"
           items={topicsOf(subject.id).map((t) => ({
@@ -49,7 +49,7 @@ export default async function TopicPage({ params }: Props) {
 
       <LessonCards topic={topic.id} />
 
-      <TeacherTip />
+      <TeacherTip simulation={hasSimulation(subject.id)} />
     </main>
   );
 }

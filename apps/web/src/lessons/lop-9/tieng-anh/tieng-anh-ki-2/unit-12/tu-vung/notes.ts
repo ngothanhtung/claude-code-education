@@ -1,6 +1,9 @@
 import type { RuleItem } from '@/components/Notebook';
 import { readWords } from '@/lib/english';
 
+/** Tên phần, hiện dưới tab */
+export const TITLE = 'Chọn nghề';
+
 export const RULES: RuleItem[] = [
   { term: 'Nghề nghiệp', text: 'surgeon, mechanic, tailor, cashier, hairdresser, software engineer, garment worker' },
   { term: 'Tả công việc', text: 'demanding (vất vả), rewarding (đáng làm), repetitive (lặp lại), well-paid (lương cao)' },

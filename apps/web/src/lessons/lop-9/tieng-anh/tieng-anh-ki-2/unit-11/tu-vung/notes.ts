@@ -1,6 +1,9 @@
 import type { RuleItem } from '@/components/Notebook';
 import { readWords } from '@/lib/english';
 
+/** Tên phần, hiện dưới tab */
+export const TITLE = 'Thiết bị điện tử';
+
 export const RULES: RuleItem[] = [
   { term: 'Thiết bị', text: 'smartwatch, e-reader, 3D printer, robotic vacuum cleaner, camcorder' },
   { term: 'Chất liệu', text: 'made of + chất liệu: aluminium, copper, steel, leather, rubber, plastic, cardboard' },

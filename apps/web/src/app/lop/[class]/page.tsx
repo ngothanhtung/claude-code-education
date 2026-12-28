@@ -1,9 +1,9 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { CatalogHead, Tabs, TeacherTip } from '@/components/Catalog';
+import { CatalogHead, Tabs, TeacherTip, TocList } from '@/components/Catalog';
 import {
-  GRADES, classHref, gradeByNo, lessonCountOfSubject, lessonsOf, subjectHref, subjectsOf, topicHref, topicNo, topicsOf,
+  GRADES, classHref, gradeByNo, lessonCountOfSubject, subjectHref, subjectsOf, topicHref, topicsOf,
 } from '@/lib/lessons';
 
 type Props = { params: Promise<{ class: string }> };
@@ -29,7 +29,7 @@ export default async function ClassSubjectsPage({ params }: Props) {
     <main className="sheet">
       <CatalogHead
         title={`Mục lục ${grade.title.toLowerCase()}`}
-        intro="Chọn chủ đề để xem các bài mô phỏng, hoặc chọn tên môn để xem cả môn."
+        intro="Chọn chủ đề để xem các bài, hoặc chọn tên môn để xem cả môn."
       >
         <Tabs label="Chọn lớp" variant="grade"
           items={GRADES.map((g) => ({ key: g.id, label: g.title, href: classHref(g.id), current: g.id === grade.id }))} />
@@ -44,18 +44,7 @@ export default async function ClassSubjectsPage({ params }: Props) {
                 <span className="toc-total">{lessonCountOfSubject(s.id)} bài</span>
               </Link>
             </h2>
-            <ol>
-              {topicsOf(s.id).map((t) => (
-                <li key={t.id}>
-                  <Link href={topicHref(t.id)}>
-                    <span className="toc-no">{topicNo(t.id)}</span>
-                    <span className="toc-title">{t.title}</span>
-                    <span className="toc-dots" aria-hidden="true" />
-                    <span className="toc-count">{lessonsOf(t.id).length} bài</span>
-                  </Link>
-                </li>
-              ))}
-            </ol>
+            <TocList topics={topicsOf(s.id).map((t) => t.id)} hrefOf={topicHref} />
           </section>
         ))}
       </div>

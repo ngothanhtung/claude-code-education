@@ -1,6 +1,9 @@
 import type { RuleItem } from '@/components/Notebook';
 import { readWords } from '@/lib/english';
 
+/** Tên phần, hiện dưới tab */
+export const TITLE = 'Lối sống người Việt xưa và nay';
+
 export const RULES: RuleItem[] = [
   { term: 'Gia đình', text: 'nuclear family (gia đình hai thế hệ), extended family (gia đình nhiều thế hệ)' },
   { term: 'Lối sống xưa và nay', text: 'dependent → independent; memorise (học thuộc) và pursue (theo đuổi)' },

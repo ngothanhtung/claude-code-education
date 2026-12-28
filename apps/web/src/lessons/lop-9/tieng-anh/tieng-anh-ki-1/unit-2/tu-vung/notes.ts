@@ -1,6 +1,9 @@
 import type { RuleItem } from '@/components/Notebook';
 import { readWords } from '@/lib/english';
 
+/** Tên phần, hiện dưới tab */
+export const TITLE = 'Cuộc sống thành thị';
+
 export const RULES: RuleItem[] = [
   { term: 'Từ tả thành phố', text: 'bustling (nhộn nhịp), packed (chật kín), congested (tắc nghẽn), liveable (đáng sống)' },
   { term: 'Kết hợp từ', text: 'traffic jam, rush hour, public amenities, construction site' },

@@ -1,5 +1,8 @@
 import type { RuleItem } from '@/components/Notebook';
 
+/** Tên phần, hiện dưới tab */
+export const TITLE = 'Đại từ quan hệ which, who, whose';
+
 export const RULES: RuleItem[] = [
   { term: 'who', text: 'thay cho người, làm chủ ngữ hoặc tân ngữ của mệnh đề' },
   { term: 'which', text: 'thay cho vật, sự việc hoặc con vật' },

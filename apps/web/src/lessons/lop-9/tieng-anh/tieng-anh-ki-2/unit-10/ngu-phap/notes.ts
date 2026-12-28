@@ -1,5 +1,8 @@
 import type { RuleItem } from '@/components/Notebook';
 
+/** Tên phần, hiện dưới tab */
+export const TITLE = 'Mệnh đề quan hệ không xác định';
+
 export const RULES: RuleItem[] = [
   { term: 'Mệnh đề quan hệ không xác định', text: 'bổ sung thông tin cho danh từ đã rõ; bỏ đi câu vẫn đủ nghĩa' },
   { term: 'Dấu phẩy', text: 'luôn có dấu phẩy ngăn cách mệnh đề với phần còn lại' },

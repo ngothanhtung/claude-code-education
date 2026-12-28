@@ -1,6 +1,9 @@
 import type { RuleItem } from '@/components/Notebook';
 import { readWords } from '@/lib/english';
 
+/** Tên phần, hiện dưới tab */
+export const TITLE = 'Những trải nghiệm';
+
 export const RULES: RuleItem[] = [
   { term: 'Tính từ khen', text: 'amazing, brilliant, exhilarating, thrilling, memorable' },
   { term: 'Tính từ chê', text: 'unpleasant, embarrassing, helpless' },

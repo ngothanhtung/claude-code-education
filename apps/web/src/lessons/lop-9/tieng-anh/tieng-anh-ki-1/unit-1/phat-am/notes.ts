@@ -1,5 +1,8 @@
 import type { RuleItem } from '@/components/Notebook';
 
+/** Tên phần, hiện dưới tab */
+export const TITLE = 'Âm /æ/, /ɑː/ và /e/';
+
 export const RULES: RuleItem[] = [
   { term: '/æ/', text: 'miệng mở rộng sang hai bên, đọc ngắn: hand, map, traffic' },
   { term: '/ɑː/', text: 'miệng mở to, đọc dài: park, craft, heart' },

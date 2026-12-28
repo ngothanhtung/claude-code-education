@@ -1,7 +1,7 @@
 'use client';
 
 import { Fragment, type ReactNode } from 'react';
-import type { Simulation } from '@/hooks/useSimulation';
+import type { Reveal } from '@/hooks/useReveal';
 import { isExact, round2 } from '@/lib/format';
 import { H, N, T, eq } from '@/lib/tex';
 import { Rich, Tex, hasFrac, ruleSep } from './Tex';
@@ -92,7 +92,7 @@ export function Answer({ show, items, lead }: { show: boolean; items: string[]; 
 // ------------------------------------------------------------
 // Vở "Bài giải" + mục "Cần nhớ"
 // ------------------------------------------------------------
-export function Notebook({ sim, children }: { sim: Simulation; children: ReactNode }) {
+export function Notebook({ sim, children }: { sim: Omit<Reveal, 'reset'>; children: ReactNode }) {
   return (
     <section className="notebook" aria-labelledby="bai-giai">
       <div className="notebook-head">

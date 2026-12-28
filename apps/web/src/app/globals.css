@@ -100,6 +100,13 @@ body {
   border-bottom: 3px solid transparent;
 }
 
+/* Ba phần của một Unit: tên phần, dưới là nội dung phần đó */
+.unit-tabs small { display: block; max-width: 30ch; font-size: 14px; font-weight: 500; line-height: 1.4; }
+
+@media (max-width: 720px) {
+  .unit-tabs small { display: none; }
+}
+
 .lesson-tabs a:hover {
   color: var(--ink);
 }
@@ -1100,7 +1107,7 @@ kbd {
 
 .lesson-card p {
   font-size: 16px;
-  max-width: 60ch;
+  max-width: 90ch;
 }
 
 .lesson-rule {
@@ -1910,11 +1917,11 @@ kbd {
   font-weight: 700;
 }
 
-.toc-subject ol {
+.toc-list {
   list-style: none;
 }
 
-.toc-subject li a {
+.toc-list a {
   display: flex;
   align-items: last baseline;
   gap: 8px;
@@ -1927,12 +1934,12 @@ kbd {
 }
 
 .toc-subject h2 a:hover .toc-total,
-.toc-subject li a:hover .toc-title {
+.toc-list a:hover .toc-title {
   text-decoration: underline;
   text-underline-offset: 4px;
 }
 
-.toc-subject li a:hover {
+.toc-list a:hover {
   background: var(--ink-tint);
 }
 
@@ -1966,7 +1973,7 @@ kbd {
     padding: 14px 6px;
   }
 
-  .toc-subject li a {
+  .toc-list a {
     gap: 6px;
   }
 
@@ -3615,13 +3622,6 @@ kbd {
 /* ============================================================
    FULL WIDTH: trang dùng hết bề ngang; màn hình rộng thì chia thêm cột
    ============================================================ */
-@media (min-width: 1280px) {
-  /* danh sách bài trên trang lớp/môn/chủ đề: 2 cột trở lên */
-  .lesson-list {
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 600px), 1fr));
-  }
-}
-
 /* sidebar đang mở trên màn hình vừa: cột điều chỉnh hẹp lại, nhường chỗ cho hình minh họa */
 @media (min-width: 1081px) and (max-width: 1439px) {
   [data-slot='sidebar'][data-state='expanded'] ~ * .workspace {
@@ -3915,53 +3915,6 @@ kbd {
    ============================================================ */
 .topic-index {
   margin-top: 20px;
-  max-width: 1100px;
-  padding: 10px;
-  background: var(--paper);
-  border: 1px solid var(--line);
-  border-radius: 14px;
-}
-
-.topic-index ol {
-  list-style: none;
-  columns: 1;
-  column-gap: 20px;
-}
-
-.topic-index li {
-  break-inside: avoid;
-}
-
-.topic-index a {
-  display: grid;
-  grid-template-columns: 28px minmax(0, 1fr) auto;
-  gap: 10px;
-  align-items: baseline;
-  padding: 7px 10px;
-  border-radius: 8px;
-  color: var(--text);
-  text-decoration: none;
-}
-
-.topic-index a:hover {
-  background: var(--ink-tint);
-}
-
-.topic-index-no {
-  font-weight: 800;
-  text-align: right;
-  color: var(--ink);
-  font-variant-numeric: tabular-nums;
-}
-
-.topic-index-title {
-  font-weight: 600;
-  line-height: 1.35;
-}
-
-.topic-index-count {
-  font-size: 14px;
-  color: var(--muted);
 }
 
 .topic-sections {
@@ -4036,10 +3989,6 @@ kbd {
 
 .topic-section-lessons > li + li {
   border-top: 1px solid var(--line);
-}
-
-@media (min-width: 1000px) {
-  .topic-index ol { columns: 2; }
 }
 
 /* một bài trong chủ đề: hình bên trái; số bài, tên bài, ghi nhớ bên phải; mũi tên ở cuối dòng */
@@ -4976,6 +4925,24 @@ kbd {
 .nowrap { white-space: nowrap; }
 .en u { text-decoration-thickness: 2px; text-underline-offset: 4px; }
 
+/* Bài không có mô phỏng: đề bài, trả lời, bài giải, bảng tra cứu một cột; cần nhớ bên phải */
+.workspace.is-still {
+  grid-template-areas:
+    "stage    rules"
+    "controls rules"
+    "notebook rules"
+    "media    rules";
+  grid-template-rows: auto auto auto 1fr;
+}
+.workspace > .still-media { grid-area: media; }
+
+@media (max-width: 1080px) {
+  .workspace.is-still {
+    grid-template-areas: "stage" "controls" "notebook" "rules" "media";
+    grid-template-rows: auto;
+  }
+}
+
 .en-kind {
   display: inline-block;
   margin-block: 4px;
@@ -4989,14 +4956,17 @@ kbd {
 
 .en-answer h3 { font-size: 15px; font-weight: 700; margin-bottom: 8px; }
 
-.en-options { margin-top: 0; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+.en-options { margin-top: 0; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+@media (max-width: 600px) {
+  .en-options { grid-template-columns: minmax(0, 1fr); }
+}
 .en-options .quiz-option { min-height: 46px; padding: 8px 14px; font-size: 18px; }
 
 .en-verdict { margin-top: 12px; font-size: 16px; line-height: 1.55; color: var(--muted); }
 .en-verdict.is-ok { color: var(--car-b-text); }
 .en-verdict.is-bad { color: var(--car-a-text); }
 
-.en-listen { display: flex; flex-wrap: wrap; gap: 8px; padding: 16px 24px; }
+.en-listen { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
 .en-listen:empty { display: none; }
 
 .speak {
@@ -5017,7 +4987,6 @@ kbd {
 .speak.has-label { display: inline-flex; align-items: center; gap: 8px; width: auto; height: 40px; padding: 0 14px; font-weight: 600; }
 
 .word-table { margin-top: 0; padding: 16px 24px 24px; }
-.en-listen:not(:empty) + .word-table { padding-top: 0; }
 .word-table tbody th { text-align: left; }
 .word-table td { font-size: 16px; }
 .word-table .word-cell { display: flex; align-items: center; gap: 10px; }
@@ -5027,7 +4996,7 @@ kbd {
 
 /* Điện thoại: mỗi từ là một khối (từ, phiên âm, nghĩa, ví dụ), không phải kéo ngang mới thấy nghĩa. */
 @media (max-width: 600px) {
-  .en-listen, .word-table { padding-inline: 16px; }
+  .word-table { padding-inline: 16px; }
   .word-table thead { display: none; }
   .word-table table, .word-table tbody, .word-table tr, .word-table tbody th, .word-table td { display: block; width: auto; min-width: 0; }
   .word-table tr { padding: 10px 12px; border: 1px solid var(--line); }
@@ -5040,3 +5009,93 @@ kbd {
 
 .solution .en-line { padding-left: 40px; font-weight: 700; }
 .solution .ipa { color: var(--muted); }
+
+/* ============================================================
+   TIẾNG ANH: phần Bài học (giảng theo từng tiết của SGK)
+   ============================================================ */
+.lecture {
+  display: grid;
+  grid-template-columns: 250px minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.lecture-nav { position: sticky; top: 76px; }
+.lecture-nav ol { list-style: none; border-left: 2px solid var(--line); }
+.lecture-nav a { display: block; padding: 8px 14px; font-weight: 700; line-height: 1.35; color: var(--ink); text-decoration: none; }
+.lecture-nav a:hover { background: var(--ink-tint); }
+.lecture-nav small { display: block; font-size: 14px; font-weight: 500; color: var(--muted); }
+
+.lecture-paper {
+  min-width: 0;
+  padding: clamp(16px, 3vw, 40px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--paper);
+  font-size: 19px;
+  line-height: 1.6;
+}
+.lecture-paper h2 { font-size: 27px; line-height: 1.25; color: var(--ink); }
+.lecture-paper h2 small { margin-left: 6px; font-size: 18px; font-weight: 500; color: var(--muted); }
+.lecture-paper h3 { margin-top: 28px; font-size: 21px; line-height: 1.35; }
+.lecture-paper h4 { font-size: 17px; color: var(--muted); }
+.lecture-paper p, .lecture-paper li { max-width: 78ch; }
+.lecture-paper :is(h2, h3, h4) + *, .lecture-paper p + *, .lecture-paper .speak.has-label { margin-top: 10px; }
+.lecture-paper :is(ul, ol):not([class]) { padding-left: 1.3em; }
+.lecture-paper :is(ul, ol):not([class]) > li + li { margin-top: 4px; }
+.lecture-paper :is(ul, ol)[class] { list-style: none; }
+
+.lecture-part { margin-top: 44px; padding-top: 32px; border-top: 1px solid var(--line); scroll-margin-top: 60px; }
+
+.lecture-talk { margin-top: 14px; }
+.lecture-talk > div { display: grid; grid-template-columns: 72px minmax(0, 78ch); gap: 12px; }
+.lecture-talk > div + div { margin-top: 8px; }
+.lecture-talk dt { font-weight: 700; color: var(--ink); }
+.lecture-talk.is-vi { color: var(--muted); }
+
+.lecture-paper details { margin-top: 14px; }
+.lecture-paper summary { width: fit-content; padding-block: 6px; font-size: 17px; font-weight: 600; color: var(--ink); cursor: pointer; }
+.lecture-paper details .lecture-text { margin-top: 6px; }
+.lecture-text { font-family: var(--font-book), 'Times New Roman', serif; font-size: 20px; line-height: 1.75; }
+
+.lecture-paper .word-table { margin-top: 16px; padding: 0; border: 0; box-shadow: none; }
+.lecture-paper .word-table h3 { margin: 0 0 10px; }
+
+.lecture-defs > div { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 4px 20px; padding-block: 12px; border-bottom: 1px solid var(--line); }
+.lecture-defs dt { font-weight: 700; }
+.lecture-defs dd { max-width: 78ch; }
+.lecture-sounds { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 8px; }
+.lecture-sounds li, .lecture-says li { display: flex; gap: 10px; }
+.lecture-sounds li { align-items: center; }
+
+.lecture-says { display: grid; gap: 12px; }
+.lecture-paper .lecture-says p { margin-top: 0; }
+.lecture-says .vi { font-size: 17px; color: var(--muted); }
+
+.lecture-grammar + .lecture-grammar { margin-top: 36px; }
+.lecture-form { width: fit-content; max-width: 100%; padding: 10px 16px; border-radius: var(--radius-sm); background: var(--ink-tint); font-weight: 600; color: var(--ink); }
+.lecture-paper .lecture-form p { margin-top: 0; }
+.lecture-paper .lecture-form + * { margin-top: 16px; }
+.lecture-paper .lecture-note { margin-top: 16px; }
+
+.lecture-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 32px; }
+
+.lecture-check { display: grid; gap: 6px; }
+.lecture-check label { display: flex; align-items: baseline; gap: 12px; cursor: pointer; }
+.lecture-check input { flex: none; width: 18px; height: 18px; accent-color: var(--ink); transform: translateY(3px); }
+.lecture-next { display: flex; flex-wrap: wrap; gap: 10px; }
+.lecture-next .btn { text-decoration: none; }
+
+@media (max-width: 1080px) {
+  .lecture { grid-template-columns: minmax(0, 1fr); }
+  .lecture-nav { position: static; }
+  .lecture-nav ol { columns: 2; border-left: 0; }
+  .lecture-nav li { break-inside: avoid; }
+  .lecture-nav a { padding: 6px 0; }
+}
+@media (max-width: 600px) {
+  .lecture-paper { font-size: 18px; }
+  .lecture-paper h2 small { display: block; margin-left: 0; }
+  .lecture-talk > div, .lecture-defs > div, .lecture-two { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .lecture-two { gap: 20px; }
+}

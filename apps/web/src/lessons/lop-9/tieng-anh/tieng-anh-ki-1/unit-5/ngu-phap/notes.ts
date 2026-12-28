@@ -1,5 +1,8 @@
 import type { RuleItem } from '@/components/Notebook';
 
+/** Tên phần, hiện dưới tab */
+export const TITLE = 'Thì hiện tại hoàn thành';
+
 export const RULES: RuleItem[] = [
   { term: 'Hiện tại hoàn thành', text: 'S + have, has + V3' },
   { term: 'Dùng khi', text: 'nói về trải nghiệm, hoặc việc bắt đầu trong quá khứ và còn kéo dài tới nay' },

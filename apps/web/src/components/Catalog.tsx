@@ -2,7 +2,7 @@ import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { LESSON_THUMBS } from '@/components/LessonThumbs';
 import { Rich, ruleSep } from '@/components/Tex';
-import { getTopic, lessonsOf, topicHref, type LessonSlug, type TopicId, lessonHref, sgkOf, topicNo } from '@/lib/lessons';
+import { getTopic, lessonsOf, topicHref, type LessonSlug, type TopicId, lessonHref, sgkOf, topicNo, hasSimulation } from '@/lib/lessons';
 import { getLessonTheory } from '@/lib/lesson-theory';
 
 /**
@@ -65,7 +65,7 @@ export function LessonCards({ topic }: { topic: TopicId }) {
                 <Rich text={l.rule.text} />
               </span>
               <div className="lesson-open">
-                {getLessonTheory(l.slug) ? 'Mở bài học' : 'Mở mô phỏng'}
+                {getLessonTheory(l.slug) || !hasSimulation(getTopic(topic).subject) ? 'Mở bài học' : 'Mở mô phỏng'}
                 <Arrow />
               </div>
             </div>
@@ -85,7 +85,15 @@ export function Arrow() {
   );
 }
 
-export function TeacherTip() {
+/** simulation = false: môn không có hình minh họa chạy được */
+export function TeacherTip({ simulation = true }: { simulation?: boolean }) {
+  if (!simulation) {
+    return (
+      <footer className="sheet-foot">
+        Gợi ý cho giáo viên: mở bài trên màn chiếu, cho học sinh tự chọn đáp án trước, rồi bấm <b>Hiện đáp án</b> để xem bài giải.
+      </footer>
+    );
+  }
   return (
     <footer className="sheet-foot">
       Gợi ý cho giáo viên: mở bài trên màn chiếu, cho học sinh tự tính trước, rồi bấm nút phát để kiểm tra. Phím{' '}
@@ -94,21 +102,29 @@ export function TeacherTip() {
   );
 }
 
-/** Mục lục đầu trang môn: chủ đề đánh số, đọc hết cột trái rồi sang cột phải; bấm để cuộn tới chủ đề */
+/** Các dòng mục lục kiểu sách (trang lớp và trang môn): số, tên chủ đề, dòng chấm, số bài */
+export function TocList({ topics, hrefOf }: { topics: TopicId[]; hrefOf: (id: TopicId) => string }) {
+  return (
+    <ol className="toc-list">
+      {topics.map((id) => (
+        <li key={id}>
+          <Link href={hrefOf(id)}>
+            <span className="toc-no">{topicNo(id)}</span>
+            <span className="toc-title">{getTopic(id).title}</span>
+            <span className="toc-dots" aria-hidden="true" />
+            <span className="toc-count">{lessonsOf(id).length} bài</span>
+          </Link>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+/** Mục lục đầu trang môn: giống trang lớp, nhưng bấm để cuộn tới chủ đề trong trang */
 export function TopicIndex({ topics }: { topics: TopicId[] }) {
   return (
-    <nav className="topic-index" aria-label="Mục lục chủ đề">
-      <ol>
-        {topics.map((id) => (
-          <li key={id}>
-            <a href={`#${id}`}>
-              <span className="topic-index-no">{topicNo(id)}</span>
-              <span className="topic-index-title">{getTopic(id).title}</span>
-              <span className="topic-index-count">{lessonsOf(id).length} bài</span>
-            </a>
-          </li>
-        ))}
-      </ol>
+    <nav className="book-toc topic-index" aria-label="Mục lục chủ đề">
+      <TocList topics={topics} hrefOf={(id) => `#${id}`} />
     </nav>
   );
 }
