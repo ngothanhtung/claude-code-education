@@ -2,9 +2,10 @@
 
 import { Fragment, type CSSProperties } from 'react';
 import { CheckIcon, XIcon } from 'lucide-react';
-import { glossarySpoken, spoken, type Option, type Word } from '@/lib/english';
+import { glossarySpoken, type Option, type Word } from '@/lib/english';
 import type { Picture } from '@/lib/english-work';
 import { turn, type Voice } from '@/lib/speech';
+import { Say } from './Karaoke';
 import Speak from './Speak';
 
 /** Phiên âm /ɑː/ không bị ngắt dòng ở dấu gạch chéo */
@@ -23,15 +24,7 @@ export function En({ text, hide = false }: { text: string; hide?: boolean }) {
 /** Câu tiếng Anh có nút nghe, nghĩa ở dòng dưới; mỗi dòng [câu, nghĩa] */
 export const Sentences = ({ rows, voice = turn }: { rows: string[][]; voice?: (i: number) => Voice }) => (
   <ul className="lecture-says">
-    {rows.map(([en, vi], i) => (
-      <li key={en}>
-        <Speak text={spoken(en)} voice={voice(i)} />
-        <div>
-          <p lang="en"><En text={en} /></p>
-          {vi && <p className="vi"><En text={vi} /></p>}
-        </div>
-      </li>
-    ))}
+    {rows.map(([en, vi], i) => <Say key={en} text={en} voice={voice(i)} vi={vi && <En text={vi} />} />)}
   </ul>
 );
 

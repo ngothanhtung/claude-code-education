@@ -275,5 +275,8 @@ export function wordsOf(s: string): { text: string; bold: boolean; under: boolea
   return words.filter((x) => x.length);
 }
 
+/** Phần đầu câu có hiện nhưng không đọc: câu gốc trước mũi tên, tên vai `A: `, số và chỗ trống `1. ____ ` */
+export const leadOf = (s: string) => /^(?:.*→ |[AB]: |\d\. _{4} )/.exec(s)?.[0] ?? '';
+
 /** Câu để máy đọc: bỏ dấu in đậm, dấu gạch chân, dấu ngoặc, phiên âm, và phần câu gốc trước mũi tên */
 export const spoken = (s: string) => s.replace(/^.*→ /, '').replace(/\*\*/g, '').replace(/\/[^/\s]+\//g, '').replace(/[()[\]]/g, '').trim();

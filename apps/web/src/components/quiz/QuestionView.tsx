@@ -1,12 +1,15 @@
 'use client';
 
+import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import { CheckIcon, XIcon } from 'lucide-react';
-import Speak from '@/components/english/Speak';
 import { Rich } from '@/components/Tex';
 import { getLesson, lessonHref } from '@/lib/lessons';
 import { blankOk, fraction, type Answer, type Figure, type Question } from '@/lib/quiz';
 import Verdict, { praise } from './Verdict';
+
+// chỉ đề Tiếng Anh mới tải phần nghe và bảng mốc từng từ
+const Script = dynamic(() => import('@/components/english/Karaoke').then((m) => m.Script));
 
 export const LETTER = ['A', 'B', 'C', 'D'];
 
@@ -64,13 +67,7 @@ export default function QuestionView({ id, q, answer, graded, fresh, locked, onA
       )}
       {q.nghe && (
         <div className="quiz-nghe">
-          <Speak text={q.nghe} label="Nghe bài" />
-          {graded && (
-            <details>
-              <summary>Lời bài nghe</summary>
-              <dl lang="en">{q.nghe.map((l, i) => <div key={i}><dt>{l.who}</dt><dd>{l.text}</dd></div>)}</dl>
-            </details>
-          )}
+          <Script rows={q.nghe.map((l) => [l.who, l.text])} lines={q.nghe} label="Nghe bài" summary="Lời bài nghe" hidden={!graded} />
         </div>
       )}
       <div className="quiz-q"><Lines text={q.q} /></div>

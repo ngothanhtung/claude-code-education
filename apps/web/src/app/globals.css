@@ -17,6 +17,7 @@
   --car-b: #0C9A88;      /* xe máy (xanh) - màu vẽ */
   --car-b-text: #08776A; /* xe máy - màu chữ */
   --mark: #FFE36E;       /* bút dạ quang */
+  --voice: #A34A00;      /* từ đang đọc (chữ chạy theo giọng) */
   --margin: #EFA2A6;     /* đường lề đỏ của vở */
   --warn-bg: #FFF4E0;
   --warn-text: #8A4B00;
@@ -4701,8 +4702,8 @@ kbd {
 .quiz-nghe { margin-bottom: 18px; font-size: 18px; }
 .quiz-nghe details { margin-top: 12px; }
 .quiz-nghe summary { cursor: pointer; font-weight: 700; color: var(--ink); }
-.quiz-nghe dl > div { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 12px; margin-top: 6px; }
-.quiz-nghe dt { font-weight: 700; }
+.quiz-nghe dl > div { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 12px; margin-top: 10px; }
+.quiz-nghe dt { font-weight: 700; color: var(--ink); }
 .quiz-blank input.is-ok { border-color: var(--car-b); background: #E4F6F2; }
 .quiz-blank input.is-bad { border-color: var(--car-a); background: #FDECEB; }
 
@@ -5285,28 +5286,49 @@ kbd {
 .speak.is-on { background: var(--ink-tint); border-color: var(--ink); }
 .lecture-talk[lang='en'] dd { display: flex; gap: 10px; }
 .lecture-talk[lang='en'] dd .speak { flex: none; }
-/* chữ chạy theo giọng đọc: chỉ đổi màu và nền, không đổi cỡ chữ để dòng không xê dịch */
-.sung { border-radius: 4px; box-shadow: 0 0 0 3px transparent; transition: background-color .35s ease-out, box-shadow .35s ease-out; }
-.sung > span { transition: color .35s; }
+/* chữ chạy theo giọng đọc: chỉ đổi màu, nền và gạch chân, không đổi cỡ chữ hay lề để dòng không xê dịch */
+.sung-line { position: relative; isolation: isolate; transition: color .25s; }
+.sung-line::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: -4px -12px;
+  border-radius: 10px;
+  background: var(--ink-tint);
+  opacity: 0;
+  transition: opacity .25s;
+  pointer-events: none;
+}
+.sung-line.is-on::before { opacity: 1; }
+.en-line .sung-line { display: inline-block; }
+.lecture-paper .speak.has-label + .book-text { margin-top: 14px; } /* khung không đè lên nút Listen */
+.sung-line.is-ahead { color: var(--muted); }
 .sung.is-next { color: var(--muted); }
 .sung.is-done { color: var(--ink); }
-.sung.is-done > span { transition: none; }
-.sung.is-now { background-color: var(--mark); box-shadow: 0 0 0 3px var(--mark); color: var(--ink); transition-duration: .12s; }
+.sung.is-now { color: var(--voice); }
+.sung.is-now > span { padding-bottom: 2px; background: linear-gradient(var(--voice), var(--voice)) 0 100% / 100% 3px no-repeat; }
 @media (prefers-reduced-motion: no-preference) {
-  .sung.is-now > span {
-    background: linear-gradient(90deg, var(--ink) 50%, color-mix(in srgb, var(--ink) 45%, var(--mark)) 58%) 0 0 / 220% 100% no-repeat;
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    transition: none;
-    animation: sung-sweep .3s linear both;
-  }
-  .sung.is-now u { text-decoration-color: var(--ink); }
+  .sung.is-now > span { animation: sung-run .3s linear both; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .sung, .sung.is-now, .sung > span { transition: none; }
+  .sung-line, .sung-line::before { transition: none; }
 }
-@keyframes sung-sweep { from { background-position: 100% 0; } to { background-position: 0 0; } }
+@keyframes sung-run { from { background-size: 0 3px; } to { background-size: 100% 3px; } }
+.speak-silent {
+  position: fixed;
+  z-index: 60;
+  left: 50%;
+  bottom: 84px;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: calc(100vw - 32px);
+  padding: 10px 16px;
+  border: 1px solid currentColor;
+  border-radius: var(--radius-sm);
+  background: var(--warn-bg);
+  color: var(--warn-text);
+  font-weight: 600;
+}
 
 /* ============================================================
    TÀI KHOẢN VÀ NHẬT KÝ

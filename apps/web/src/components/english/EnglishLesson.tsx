@@ -10,7 +10,9 @@ import {
   type Option, type SentenceExercise, type SoundExercise, type Word,
 } from '@/lib/english';
 import type { LessonSlug } from '@/lib/lessons';
+import type { Line } from '@/lib/speech';
 import type { EXTRA_PARTS } from '@/lib/unit-parts';
+import { Sung, useKaraoke } from './Karaoke';
 import Speak from './Speak';
 import UnitNav from './UnitNav';
 import { AnswerBox, En, WordTable } from './parts';
@@ -88,18 +90,20 @@ export function SentenceLesson({ exercises, rules, words, ...unit }: UnitPart & 
   const q = ex.params;
   const { notes, last } = useMemo(() => readSteps(q.buoc), [q]);
   const options = useMemo(() => sentenceOptions(q), [q]);
+  const line: Line = { text: last, voice: 'nam' };
+  const { follow, at, box, lineClass } = useKaraoke<HTMLSpanElement>([line]);
   const sim = useReveal(q);
   const show = sim.revealed;
 
   return (
     <Shell
       {...unit} ex={ex} sim={sim} dang={q.dang} de={q.de} options={options} why={q.vi} rules={rules}
-      listen={show && <Speak text={last} voice="nam" label="Nghe câu hoàn chỉnh" />}
+      listen={show && <Speak {...line} label="Nghe câu hoàn chỉnh" onProgress={(p) => follow(p)} />}
       media={words && <WordTable words={words} title="Từ vựng của Unit" used={show ? last : ''} />}
       solution={notes.map((note, i) => (
         <div key={i}>
           <p>{i + 1}. <En text={note} hide={!show} /></p>
-          {i === notes.length - 1 && <p className="en-line" lang="en">{show ? last : <span className="blank">?</span>}</p>}
+          {i === notes.length - 1 && <p className="en-line" lang="en">{show ? <span ref={box} className={lineClass(0)}><Sung text={last} line={line} at={at(0)} /></span> : <span className="blank">?</span>}</p>}
         </div>
       ))}
     />

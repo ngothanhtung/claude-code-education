@@ -7,7 +7,7 @@ import { PERIOD_KEYS, practiceOf, readWork } from '@/lib/english-work';
 import { readerOf } from '@/lib/speech';
 import type { LessonSlug } from '@/lib/lessons';
 import Dialogue from './Dialogue';
-import { Reading } from './Karaoke';
+import { Reading, Sample, Say } from './Karaoke';
 import Speak from './Speak';
 import UnitNav from './UnitNav';
 import Work from './Work';
@@ -117,9 +117,9 @@ export default function UnitLecture({ slug, book, work, lecture: L, words, next 
                   <dd>
                     <En text={how} />
                     <ul className="lecture-sounds">
-                      {list.split(';').map((w) => (
-                        <li key={w}><Speak text={spoken(w)} /><span lang="en"><En text={w.trim()} /></span></li>
-                      ))}
+                      {list.split(';').map((w) => (/[.!?]$/.test(spoken(w))
+                        ? <Say key={w} text={w.trim()} voice="nu" inline />
+                        : <li key={w}><Speak text={spoken(w)} /><span lang="en"><En text={w.trim()} /></span></li>))}
                     </ul>
                   </dd>
                 </div>
@@ -167,11 +167,7 @@ export default function UnitLecture({ slug, book, work, lecture: L, words, next 
             <ol>{L.write.outline.trim().split('\n').map((l) => <li key={l}><En text={l} /></li>)}</ol>
             <h3>Listening</h3>
             <p>Em nghe bài mẫu trước (bấm nút nghe hoặc nghe thầy cô đọc), ghi ý chính theo dàn ý, rồi mở bài ra đối chiếu.</p>
-            <Speak text={L.write.sample} voice={reader.sample} label="Listen" />
-            <details>
-              <summary>Sample text</summary>
-              <div className="lecture-text" lang="en">{L.write.sample.split('\n').map((l) => <p key={l}>{l}</p>)}</div>
-            </details>
+            <Sample line={{ text: L.write.sample, voice: reader.sample }} summary="Sample text" />
             <Questions lines={written.listen} />
           </Period>
 

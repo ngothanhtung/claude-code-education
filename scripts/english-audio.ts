@@ -1,6 +1,6 @@
 /**
  * Tạo tệp MP3 cho phần Tiếng Anh bằng Amazon Polly (cần AWS CLI đã đăng nhập, quyền polly:SynthesizeSpeech).
- *   pnpm audio:make    tạo các tệp còn thiếu, đo mốc từng từ của hội thoại và bài đọc (chữ chạy theo giọng đọc, cần ffmpeg), xóa tệp không còn dùng (chỉ tệp trong public/audio/en)
+ *   pnpm audio:make    tạo các tệp còn thiếu, đo mốc từng từ của mọi câu, đoạn (chữ chạy theo giọng đọc, cần ffmpeg), xóa tệp không còn dùng (chỉ tệp trong public/audio/en)
  *   pnpm audio:check   không gọi AWS: đếm ký tự, báo lỗi nếu thiếu hoặc thừa tệp
  */
 import { execFile } from 'node:child_process';
@@ -17,7 +17,7 @@ import type { Line } from '../apps/web/src/lib/speech.ts';
 const web = join(import.meta.dirname, '../apps/web');
 const src = join(web, 'src');
 const out = join(web, 'public/audio/en');
-/** mốc bắt đầu (ms) của từng từ trong mỗi câu hội thoại, đoạn bài đọc */
+/** mốc bắt đầu (ms) của từng từ trong mỗi câu, đoạn có chữ chạy */
 const timingFile = join(src, 'lib/speech-timing.json');
 registerHooks({
   resolve: (id, ctx, next) => next(id.startsWith('@/') ? pathToFileURL(join(src, `${id.slice(2)}.ts`)).href : /^\.\.?\/[\w-]+$/.test(id) ? `${id}.ts` : id, ctx),
@@ -40,7 +40,7 @@ const IPA: Record<string, string> = {
 };
 
 const lines = new Map<string, Line>();
-/** các câu hội thoại và đoạn bài đọc, có chữ chạy theo giọng đọc */
+/** mọi câu, đoạn có chữ chạy theo giọng đọc (từ đơn thì không) */
 const sung = new Set<string>();
 function add(text: string, voice: Line['voice'] = 'nu') {
   const file = audioFile({ text, voice });
@@ -49,32 +49,32 @@ function add(text: string, voice: Line['voice'] = 'nu') {
   lines.set(file, { text, voice });
 }
 
+/** Câu, đoạn có chữ chạy: `shown` là chữ hiện trên trang, phải có cùng số từ với chữ đọc */
+function sing(shown: string, line: Line) {
+  if (en.wordsOf(shown.slice(en.leadOf(shown).length)).length !== line.text.split(/\s+/).length) throw new Error(`Số từ hiện và đọc khác nhau: ${shown}`);
+  add(line.text, line.voice);
+  sung.add(audioFile(line));
+}
+
 /** Nguyên văn SGK của một Unit hoặc một bài Review: hội thoại, bài đọc, bài nghe, câu đọc theo */
-function addBook(slug: string, raw: string) {
-  for (const [key, t] of Object.entries(book.readText(raw)) as [string, BookText][]) {
-    const talk: Line[] = book.talkLines(t);
-    talk.forEach((line, i) => {
-      if (en.wordsOf(t.talk[i][1]).length !== line.text.split(/\s+/).length) throw new Error(`${slug} ${key}: số từ hiện và đọc khác nhau: ${line.text}`);
-      sung.add(audioFile(line));
-    });
-    const read: Line[] = book.readLines(t);
-    read.forEach((line, i) => {
-      if (en.wordsOf(t.read[i].replace(/^\d\. _{4} /, '')).length !== line.text.split(/\s+/).length) throw new Error(`${slug} ${key}: số từ hiện và đọc khác nhau: ${line.text}`);
-      sung.add(audioFile(line));
-    });
-    for (const l of [...talk, ...read, ...book.scriptLines(t), ...book.sayLines(t)]) add(l.text, l.voice);
+function addBook(raw: string) {
+  for (const t of Object.values(book.readText(raw)) as BookText[]) {
+    book.talkLines(t).forEach((l: Line, i: number) => sing(t.talk[i][1], l));
+    book.readLines(t).forEach((l: Line, i: number) => sing(t.read[i], l));
+    book.scriptLines(t).forEach((l: Line, i: number) => sing(t.script[i][1], l));
+    book.sayLines(t).forEach((l: Line, i: number) => sing(t.says[i], l));
   }
 }
 
 for (let n = 1; n <= 4; n++) {
   const { TEXT } = await import(join(src, 'lessons/lop-9/tieng-anh', `tieng-anh-ki-${n <= 2 ? 1 : 2}`, `review-${n}`, 'sach.ts'));
-  addBook(`review-${n}`, TEXT);
+  addBook(TEXT);
 }
 
 // Đề ôn tập: bài nghe
 for (const hk of [1, 2]) {
   const { default: exams } = await import(join(src, `exams/lop-9/tieng-anh-hk${hk}.ts`));
-  for (const { cau } of exams) for (const q of cau) for (const l of q.nghe ?? []) add(l.text, l.voice);
+  for (const { cau } of exams) for (const q of cau) for (const l of q.nghe ?? []) sing(l.text, { text: l.text, voice: l.voice });
 }
 
 for (let n = 1; n <= 12; n++) {
@@ -82,40 +82,41 @@ for (let n = 1; n <= 12; n++) {
   const dir = join(src, 'lessons/lop-9/tieng-anh', `tieng-anh-ki-${n <= 6 ? 1 : 2}`, slug);
   // Bài học theo SGK: hội thoại, bài đọc, bài nghe, câu đọc theo; bảng từ, câu mẫu
   const { TEXT } = await import(join(dir, 'sach.ts'));
-  addBook(slug, TEXT);
+  addBook(TEXT);
   const { BOOK } = await import(join(dir, 'bai-hoc.ts'));
   const { GLOSSARY } = await import(join(dir, 'bang-tu.ts'));
   for (const w of en.readWords(GLOSSARY)) add(en.glossarySpoken(w.word));
   for (const part of en.bookPeriods(BOOK).flatMap(en.readBook)) {
     for (const t of part.tasks) {
-      t.says.forEach((s: { en: string }, i: number) => add(en.spoken(s.en), turn(i)));
-      t.words.forEach((w: string, i: number) => add(en.spoken(w), /[.!?]$/.test(w) ? turn(i) : 'nu'));
+      t.says.forEach((s: { en: string }, i: number) => sing(s.en, { text: en.spoken(s.en), voice: turn(i) }));
+      t.words.forEach((w: string, i: number) => (/[.!?]$/.test(w) ? sing(w, { text: en.spoken(w), voice: turn(i) }) : add(en.spoken(w))));
     }
   }
 
   // Luyện tập thêm
   const { LECTURE: L } = await import(join(dir, 'luyen-them.ts'));
-  const says = (raw: string, voice: (i: number) => Line['voice']) => en.readRows(raw).forEach(([s]: string[], i: number) => add(en.spoken(s), voice(i)));
+  const says = (raw: string, voice: (i: number) => Line['voice']) => en.readRows(raw).forEach(([s]: string[], i: number) => sing(s, { text: en.spoken(s), voice: voice(i) }));
 
   const talk: string[][] = en.readRows(L.start.talk);
   const cast = castOf(talk);
-  for (const [i, [, s]] of talk.entries()) {
-    const line: Line = { text: en.spoken(s), voice: cast[i] };
-    if (en.wordsOf(s).length !== line.text.split(/\s+/).length) throw new Error(`Số từ hiện và đọc khác nhau: ${s}`);
-    add(line.text, line.voice);
-    sung.add(audioFile(line));
+  talk.forEach(([, s], i) => sing(s, { text: en.spoken(s), voice: cast[i] }));
+  for (const [, , list] of en.readRows(L.sounds.rows)) for (const w of list.split(';')) {
+    const text = en.spoken(w);
+    if (/[.!?]$/.test(text)) sing(w.trim(), { text, voice: 'nu' });
+    else add(text);
   }
-  for (const [, , list] of en.readRows(L.sounds.rows)) for (const w of list.split(';')) add(en.spoken(w));
   for (const g of L.grammar) says(g.examples, turn);
   says(L.talk.ask, () => 'nu');
   says(L.talk.reply, () => 'nam');
-  add(L.read.text, readerOf(slug).read);
-  sung.add(audioFile({ text: L.read.text, voice: readerOf(slug).read }));
-  add(L.write.sample, readerOf(slug).sample);
+  sing(L.read.text, { text: L.read.text, voice: readerOf(slug).read });
+  sing(L.write.sample, { text: L.write.sample, voice: readerOf(slug).sample });
 
   for (const w of (await import(join(dir, 'tu-vung/notes.ts'))).WORDS) add(w.word);
   for (const part of ['tu-vung', 'ngu-phap']) {
-    for (const e of (await import(join(dir, part, 'exercises.ts'))).EXERCISES) add(en.readSteps(e.buoc).last, 'nam');
+    for (const e of (await import(join(dir, part, 'exercises.ts'))).EXERCISES) {
+      const { last } = en.readSteps(e.buoc);
+      sing(last, { text: last, voice: 'nam' });
+    }
   }
   for (const e of (await import(join(dir, 'phat-am/exercises.ts'))).EXERCISES) for (const w of en.soundWords(e)) add(w);
 }

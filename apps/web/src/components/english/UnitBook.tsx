@@ -10,7 +10,7 @@ import type { LessonSlug } from '@/lib/lessons';
 import { turn } from '@/lib/speech';
 import { BOOK_PARTS, PERIODS, unitPartHref, type BookPartId } from '@/lib/unit-parts';
 import Dialogue from './Dialogue';
-import { Reading } from './Karaoke';
+import { Reading, Say, Script } from './Karaoke';
 import Speak from './Speak';
 import UnitNav from './UnitNav';
 import Work from './Work';
@@ -47,20 +47,11 @@ function Source({ text: t, again }: { text: BookText; again?: BookText }) {
       {t.read.length > 0 && (
         <Reading paragraphs={t.read} lines={readLines(t)} />
       )}
-      {heard && (
-        <>
-          <Speak text={scriptLines(heard)} label={heard === t ? 'Listen' : 'Listen again'} />
-          {heard === t && (
-            <details>
-              <summary>Audio script</summary>
-              <dl className="lecture-talk is-long" lang="en">{t.script.map(([who, s]) => <div key={s}><dt>{who}</dt><dd>{s}</dd></div>)}</dl>
-            </details>
-          )}
-        </>
-      )}
+      {heard === t && <Script rows={t.script} lines={scriptLines(t)} label="Listen" summary="Audio script" className="lecture-talk is-long" />}
+      {heard && heard !== t && <Speak text={scriptLines(heard)} label="Listen again" />}
       {t.says.length > 0 && (
-        <ul className="lecture-says" lang="en">
-          {sayLines(t).map((l, i) => <li key={l.text}><Speak {...l} /><p><En text={t.says[i]} /></p></li>)}
+        <ul className="lecture-says">
+          {sayLines(t).map((l, i) => <Say key={l.text} text={t.says[i]} voice={l.voice} />)}
         </ul>
       )}
     </>
@@ -99,9 +90,9 @@ export function Task({ id, task: t, text, again, pictures, open }: { /** `look1.
       {!text?.says.length && !text?.talk.length && !text?.read.length && t.says.length > 0 && <Sentences rows={t.says.map((s) => [s.en, s.note])} />}
       {t.words.length > 0 && (
         <ul className="lecture-sounds">
-          {t.words.map((w, i) => (
-            <li key={w}><Speak text={spoken(w)} voice={/[.!?]$/.test(w) ? turn(i) : 'nu'} /><span lang="en">{w}</span></li>
-          ))}
+          {t.words.map((w, i) => (/[.!?]$/.test(w)
+            ? <Say key={w} text={w} voice={turn(i)} inline />
+            : <li key={w}><Speak text={spoken(w)} /><span lang="en">{w}</span></li>))}
         </ul>
       )}
       <Notes list={before} />
