@@ -16,6 +16,8 @@
     "test": "turbo run test",
     "db:migrate": "pnpm --filter @simbook/api migration:run",
     "db:seed": "pnpm build:types && pnpm --filter @simbook/api seed",
+    "account:reset": "pnpm --filter @simbook/api account:reset",
+    "account:teacher": "pnpm --filter @simbook/api account:teacher",
     "infra:up": "docker compose up -d --wait",
     "infra:down": "docker compose down",
     "catalog:export": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/export-catalog.ts",

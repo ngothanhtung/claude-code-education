@@ -117,7 +117,7 @@ Bài gồm trạng thái bàn thí nghiệm và các bước đã đạt. `LabSt
 - **Nội dung bàn:** hệ tự lắp lưu chuỗi thao tác, mô hình theo thời gian lưu ảnh chụp. API lưu nguyên, không hiểu cấu trúc này.
 - **Phiên bản:** kèm dấu vân tay của JSON thí nghiệm, nên sửa đề hay số liệu thì bài cũ hết hiệu lực.
 
-Chưa có: đăng nhập, mở bài ở máy khác, giáo viên xem kết quả, giới hạn số lần gửi, dọn bài ẩn danh cũ. Nhiều học sinh dùng chung một trình duyệt sẽ dùng chung một bài.
+Tài khoản học sinh (xem `docs/srs-nhat-ky.md`) chưa gắn với bài thí nghiệm. Chưa có: mở bài ở máy khác, giáo viên xem kết quả, giới hạn số lần gửi, dọn bài ẩn danh cũ. Nhiều học sinh dùng chung một trình duyệt sẽ dùng chung một bài.
 
 ## 6. Kiểm định khoa học
 
@@ -184,7 +184,7 @@ Thí nghiệm tự lắp, nạp bằng `loadAssemblyExperiment()`:
 | 3. Scientific Modules | Mỗi môn Lý, Hóa, Toán có mô hình đã kiểm định | Vật lý: 5 mô hình; Hóa học: 1 mô hình |
 | 4. Visualization và Interaction | Kéo thả thiết bị trong cảnh 3D, tách khỏi mô hình | Có hai phòng: mạch điện và chuẩn độ, đều có bàn 3D và hình phẳng |
 | 5. Lab Player | Học sinh chạy thí nghiệm từ JSON, có quy trình từng bước | Có cho cả hai loại mô hình; tiến độ lưu vào cơ sở dữ liệu |
-| 6. Backend | Lưu thí nghiệm, bản ghi, người dùng | Có API danh mục bài học và bài đang làm; chưa có tài khoản |
+| 6. Backend | Lưu thí nghiệm, bản ghi, người dùng | Có API danh mục bài học, bài đang làm, tài khoản và nhật ký luyện đề, thi thử |
 | 7. Lab Editor và AI Builder | Tạo thí nghiệm không cần lập trình | Chưa |
 
 ## 10. Quyết định đã chốt

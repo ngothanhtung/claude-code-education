@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import type { CSSProperties, ReactNode } from 'react';
 import 'katex/dist/katex.min.css';
+import { AccountProvider, PasswordGate } from '@/components/account-context';
 import { AppSidebar } from '@/components/app-sidebar';
 import { LessonSlotProvider } from '@/components/LessonSidebar';
 import { SiteHeader } from '@/components/site-header';
@@ -27,6 +28,8 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <body>
         {/* ToolsProvider: cửa sổ Máy tính + Bảng tuần hoàn dùng chung cho mọi trang. Mục lục theo block sidebar-07 của shadcn/ui: mặc định mở vì chứa Bài tập và Dạng đề; thu gọn thành dải icon (Ctrl/⌘ + B) khi trình chiếu */}
         <TooltipProvider delayDuration={0}>
+          <AccountProvider>
+          <PasswordGate />
           <ToolsProvider>
             <SidebarProvider style={{ '--sidebar-width': '17.5rem' } as CSSProperties}>
               <LessonSlotProvider>
@@ -38,6 +41,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
               </LessonSlotProvider>
             </SidebarProvider>
           </ToolsProvider>
+          </AccountProvider>
         </TooltipProvider>
       </body>
     </html>

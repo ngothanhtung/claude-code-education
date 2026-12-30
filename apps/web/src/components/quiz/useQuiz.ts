@@ -1,30 +1,31 @@
 'use client';
 
 import { useCallback, useEffect, useState } from 'react';
+import { newId } from '@/lib/log-outbox';
 import type { Answer } from '@/lib/quiz';
+import { expireTrial, startTrial, submitTrial, TRIAL, type Trial } from '@/lib/trial';
 
 export type QuizMode = 'luyen-tap' | 'thi-thu';
 
 interface Practice { answers: Record<number, Answer>; checked: number[] }
-/** `end`: mốc hết giờ (ms); `done`: đã nộp bài */
-interface Trial { answers: Record<number, Answer>; end: number | null; done: boolean }
 
 interface Saved { rev: string; mode: QuizMode; practice: Practice; trial: Trial }
 
 const PRACTICE: Practice = { answers: {}, checked: [] };
-const TRIAL: Trial = { answers: {}, end: null, done: false };
 
 /**
  * Bài làm của một đề: luyện tập và thi thử giữ riêng, lưu trên máy (localStorage) để tải lại trang không mất.
- * Bản lưu của đề đã sửa nội dung (`rev` khác) thì bỏ.
+ * Bản lưu của đề đã sửa nội dung (`rev` khác) thì bỏ. `key` null: chưa biết ai đang làm, chưa đọc và chưa lưu.
+ * Đổi `key` thì phải dựng lại component (prop `key`), nếu không bài của người trước bị lưu sang người sau.
  */
-export function useQuiz(key: string, rev: string, minutes: number) {
+export function useQuiz(key: string | null, rev: string, minutes: number) {
   const [saved, setSaved] = useState<Saved>({ rev, mode: 'luyen-tap', practice: PRACTICE, trial: TRIAL });
   const [ready, setReady] = useState(false);
   const [now, setNow] = useState(0);
 
   // đọc bản lưu sau khi trang hiện (HTML dựng sẵn không biết bài làm của máy này)
   useEffect(() => {
+    if (key === null) return;
     try {
       const old = JSON.parse(localStorage.getItem(key) ?? 'null') as Saved | null;
       if (old?.rev === rev && old.practice && old.trial) setSaved(old);
@@ -36,7 +37,7 @@ export function useQuiz(key: string, rev: string, minutes: number) {
   }, [key, rev]);
 
   useEffect(() => {
-    if (!ready) return;
+    if (!ready || key === null) return;
     try {
       localStorage.setItem(key, JSON.stringify(saved));
     } catch {
@@ -53,7 +54,10 @@ export function useQuiz(key: string, rev: string, minutes: number) {
     const tick = () => {
       const t = Date.now();
       setNow(t);
-      setSaved((s) => (s.trial.end !== null && !s.trial.done && t >= s.trial.end ? { ...s, trial: { ...s.trial, done: true } } : s));
+      setSaved((s) => {
+        const next = expireTrial(s.trial, t);
+        return next === s.trial ? s : { ...s, trial: next };
+      });
     };
     tick();
     const id = setInterval(tick, 500);
@@ -82,14 +86,19 @@ export function useQuiz(key: string, rev: string, minutes: number) {
   const start = useCallback(() => {
     const t = Date.now();
     setNow(t);
-    setSaved((s) => ({ ...s, trial: { answers: {}, end: t + minutes * 60_000, done: false } }));
+    const id = newId();
+    setSaved((s) => ({ ...s, trial: startTrial(id, minutes, t) }));
   }, [minutes]);
-  const submit = useCallback(() => setSaved((s) => ({ ...s, trial: { ...s.trial, done: true } })), []);
+  const submit = useCallback(() => {
+    const t = Date.now();
+    setSaved((s) => ({ ...s, trial: submitTrial(s.trial, t) }));
+  }, []);
+  const markLogged = useCallback(() => setSaved((s) => ({ ...s, trial: { ...s.trial, logged: true } })), []);
   const resetTrial = useCallback(() => setSaved((s) => ({ ...s, trial: TRIAL })), []);
 
   return {
     ready, mode, practice, trial, running,
     left: trial.end === null ? minutes * 60 : Math.max(0, Math.ceil((trial.end - now) / 1000)),
-    setMode, answer, check, retry, resetPractice, start, submit, resetTrial,
+    setMode, answer, check, retry, resetPractice, start, submit, markLogged, resetTrial,
   };
 }

@@ -184,6 +184,12 @@ importers:
       typescript:
         specifier: ^5.9
         version: 5.9.3
+      vite:
+        specifier: ^8.0.0
+        version: 8.4.6(@types/node@24.19.2)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)
+      vitest:
+        specifier: ^5.1.2
+        version: 5.1.2(@types/node@24.19.2)(vite@8.4.6(@types/node@24.19.2)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16))
 
   packages/sim-chemistry:
     dependencies:

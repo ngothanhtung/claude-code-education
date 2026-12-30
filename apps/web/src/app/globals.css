@@ -5307,3 +5307,69 @@ kbd {
   .sung, .sung.is-now, .sung > span { transition: none; }
 }
 @keyframes sung-sweep { from { background-position: 100% 0; } to { background-position: 0 0; } }
+
+/* ============================================================
+   TÀI KHOẢN VÀ NHẬT KÝ
+   ============================================================ */
+.site-account { display: flex; flex: none; align-items: center; gap: 6px; height: 32px; padding: 0 10px; border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--ink); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
+.site-account:hover { background: var(--ink-tint); }
+.site-account span { max-width: 18ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (max-width: 720px) {
+  .site-account { min-width: 32px; padding: 0 7px; }
+  .site-account span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
+
+.quiz-log { min-height: 24px; margin-top: 24px; font-size: 16px; color: var(--muted); }
+.quiz-log a { color: var(--ink); font-weight: 600; }
+
+.account-form { display: grid; gap: 18px; max-width: 440px; }
+.account-form .btn { justify-self: start; }
+.account-form a { color: var(--ink); font-weight: 600; }
+.account-field { display: grid; gap: 6px; }
+.account-field label { font-weight: 600; }
+.account-field input { width: 100%; height: 46px; padding: 0 12px; border: 1.5px solid var(--muted); border-radius: var(--radius-sm); background: var(--paper); color: inherit; font: inherit; font-size: 18px; }
+.account-field input[aria-invalid] { border-color: var(--car-a); }
+.account-field p { font-size: 15px; color: var(--muted); }
+.account-google { background: var(--paper); display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; }
+.account-or { color: var(--muted); text-align: center; }
+.account-form .account-error { color: var(--car-a-text); }
+.account-form > .account-error:empty { display: none; }
+
+.log-list, .log-answers, .log-start { display: grid; list-style: none; background: var(--paper); }
+.log-list, .log-answers { margin-block: 12px 20px; border-top: 1px solid var(--line); }
+.log-list a, .log-answers li { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 8px; border-bottom: 1px solid var(--line); color: inherit; text-decoration: none; }
+.log-list a:hover { background: var(--ink-tint); }
+.log-name { display: grid; gap: 2px; min-width: 0; }
+.log-name > span { font-size: 15px; color: var(--muted); }
+.log-answers li > span:first-child { min-width: 0; overflow-wrap: anywhere; font-size: 18px; }
+.log-result { flex: none; padding: 3px 10px; border-radius: 999px; font-size: 15px; font-weight: 600; }
+.log-result.is-score { background: var(--ink-tint); color: var(--ink); }
+.quiz-log:empty { display: none; }
+.log-changed { padding: 10px 14px; border-left: 4px solid var(--ink); background: var(--ink-tint); }
+.log-questions { list-style: none; border-top: 1px solid var(--line); background: var(--paper); margin-block: 12px 20px; }
+.log-questions > li { padding: 12px 8px; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; font-size: 18px; }
+.log-questions h4 { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.log-questions .log-answers { margin-block: 8px 0; }
+.log-result.is-ok { background: #D6F1EB; color: var(--car-b-text); }
+.log-result.is-half { background: var(--warn-bg); color: var(--warn-text); }
+.log-result.is-bad { background: #FBDDDB; color: var(--car-a-text); }
+.log-start { gap: 8px; margin-top: 12px; }
+.log-start a { color: var(--ink); font-weight: 600; }
+
+.log-back { margin-top: 14px; }
+.log-back a { color: var(--ink); font-weight: 600; }
+.class-list { list-style: none; margin-block: 12px 20px; border-top: 1px solid var(--line); background: var(--paper); }
+.class-list > li { padding: 12px 8px; border-bottom: 1px solid var(--line); }
+.class-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; }
+.class-row .log-name { flex: 1 1 260px; overflow-wrap: anywhere; }
+.class-row a { color: var(--ink); font-weight: 600; }
+.class-buttons { display: flex; flex-wrap: wrap; gap: 10px; }
+.class-confirm { display: grid; gap: 10px; max-width: 720px; margin-block: 12px; padding: 14px 16px; border-left: 4px solid var(--ink); background: var(--ink-tint); }
+.class-code { font-size: 24px; letter-spacing: 0.08em; overflow-wrap: anywhere; user-select: all; }
+.class-form { display: flex; flex-wrap: wrap; align-items: end; gap: 12px; margin-block: 16px; }
+.class-form .account-field { flex: 0 1 320px; }
+.class-form .class-error { flex-basis: 100%; }
+.class-error { color: var(--car-a-text); }
+.class-who { font-size: 20px; }
+.class-teacher { margin-top: 28px; }
+.class-teacher code { overflow-wrap: anywhere; user-select: all; }

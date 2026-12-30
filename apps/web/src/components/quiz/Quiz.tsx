@@ -1,12 +1,18 @@
 'use client';
 
 import Link from 'next/link';
-import { useEffect, useRef, useState } from 'react';
+import { usePathname } from 'next/navigation';
+import type { AccountDto } from '@simbook/types';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { ArrowLeftIcon, ArrowRightIcon, BookOpenIcon, CircleCheckIcon, LightbulbIcon, RotateCcwIcon, TimerIcon } from 'lucide-react';
+import { signInHref, useAccount, useOutbox } from '@/components/account-context';
 import { Segmented } from '@/components/Controls';
 import ToolToggle from '@/components/ToolToggle';
 import { Button } from '@/components/ui/button';
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { NO_API } from '@/lib/api';
+import { checkEntry, trialEntry } from '@/lib/exam-log';
+import type { SaveState } from '@/lib/log-outbox';
 import { fmt } from '@/lib/format';
 import { examKey, reviewHref, type Exam } from '@/lib/exams';
 import { getLesson, getSubject, getTopic, lessonHref, topicNo, type LessonSlug, type TopicId } from '@/lib/lessons';
@@ -22,8 +28,17 @@ const clock = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2,
  * Luyện tập: bấm "Kiểm tra" là biết đúng sai. Thi thử: tính giờ, nộp bài mới chấm.
  * Bài tự luận (nếu có) đứng sau các câu trắc nghiệm. Cách giải và phương pháp mở ở tấm trượt từ cạnh dưới, bấm từ cột bên phải.
  */
-export default function Quiz({ exam, data, rev, source }: { exam: Exam; data: ExamData; rev: string; source?: string }) {
-  const quiz = useQuiz(examKey(exam), rev, exam.minutes);
+export default function Quiz(props: { exam: Exam; data: ExamData; rev: string; source?: string }) {
+  const { account } = useAccount();
+  // đổi người dùng thì dựng lại, để bài của người trước không còn trên màn hình
+  return <Paper key={account === undefined ? 'cho' : (account?.id ?? 'khach')} {...props} account={account} />;
+}
+
+function Paper({ exam, data, rev, source, account }: { exam: Exam; data: ExamData; rev: string; source?: string; account: AccountDto | null | undefined }) {
+  const quiz = useQuiz(account === undefined ? null : examKey(exam, account?.id), rev, exam.minutes);
+  const outbox = useOutbox();
+  /** mã mục nhật ký của từng câu, trong lần mở trang này */
+  const [entries, setEntries] = useState<Record<number, string>>({});
   const { mode, practice, trial } = quiz;
   const [at, setAt] = useState(0);
   const [topic, setTopic] = useState<TopicId | 'all'>('all');
@@ -95,6 +110,26 @@ export default function Quiz({ exam, data, rev, source }: { exam: Exam; data: Ex
     card.current?.scrollIntoView({ block: 'start' });
   }
 
+  /** Ghi câu vừa kiểm tra vào nhật ký; kết quả chấm hiện ngay, không chờ ghi xong */
+  function record(i: number) {
+    if (!account) return;
+    const id = outbox.add(checkEntry(account.id, exam, rev, i, cau[i], practice.answers[i]));
+    setEntries((old) => ({ ...old, [i]: id }));
+  }
+
+  // Lượt thi đã nộp (bấm nộp, hết giờ, hoặc mở lại sau khi hết giờ) thì ghi một lần; mã mục có từ lúc bắt đầu nên ghi lại không sao
+  const { markLogged } = quiz;
+  useEffect(() => {
+    if (!account || !trial.done || !trial.id || trial.logged) return;
+    outbox.add(trialEntry(account.id, exam, rev, data, trial), trial.id);
+    markLogged();
+  }, [account, data, exam, markLogged, outbox, rev, trial]);
+
+  const showLog = !NO_API && account !== undefined;
+  const trialLog = showLog && (
+    <LogNote guest={!account} hint={trial.done ? '' : 'Kết quả sẽ được ghi vào nhật ký khi bạn nộp bài.'} saving={outbox.status(trial.id)} waiting={outbox.waiting()} />
+  );
+
   // đang thi thử thì chưa cho xem
   const canHelp = !inTrial || trial.done;
   const name = q ? `Câu ${cur + 1}` : `Bài ${cur - cau.length + 1}`;
@@ -112,7 +147,7 @@ export default function Quiz({ exam, data, rev, source }: { exam: Exam; data: Ex
 
       <main className='quiz' aria-busy={!quiz.ready}>
         <section className='quiz-card' ref={card} aria-label='Câu hỏi'>
-          {inTrial && trial.done && <Result data={data} answers={trial.answers} onPick={go} />}
+          {inTrial && trial.done && <Result data={data} answers={trial.answers} onPick={go} note={trialLog} />}
 
           {waiting ? (
             <div className='quiz-start'>
@@ -130,6 +165,7 @@ export default function Quiz({ exam, data, rev, source }: { exam: Exam; data: Ex
               >
                 Bắt đầu
               </button>
+              {trialLog}
             </div>
           ) : (
             <>
@@ -150,6 +186,10 @@ export default function Quiz({ exam, data, rev, source }: { exam: Exam; data: Ex
                 </div>
               )}
 
+              {inTrial && !trial.done && trialLog}
+              {!inTrial && showLog && q && (
+                <LogNote guest={!account} hint={graded(cur) ? '' : 'Kết quả sẽ được ghi vào nhật ký khi bạn bấm Kiểm tra.'} saving={outbox.status(entries[cur])} waiting={outbox.waiting()} />
+              )}
               <div className='quiz-actions'>
                 <button type='button' className='btn btn-secondary' disabled={prev === undefined} onClick={() => go(prev)}>
                   <ArrowLeftIcon /> Câu trước
@@ -157,7 +197,10 @@ export default function Quiz({ exam, data, rev, source }: { exam: Exam; data: Ex
                 {!inTrial &&
                   q &&
                   (graded(cur) ? (
-                    <button key='retry' type='button' className='btn btn-secondary' onClick={() => quiz.retry(cur)}>
+                    <button key='retry' type='button' className='btn btn-secondary' onClick={() => {
+                      quiz.retry(cur);
+                      setEntries(({ [cur]: _, ...rest }) => rest);
+                    }}>
                       <RotateCcwIcon /> Làm lại câu này
                     </button>
                   ) : (
@@ -169,6 +212,7 @@ export default function Quiz({ exam, data, rev, source }: { exam: Exam; data: Ex
                       onClick={() => {
                         setFresh(cur);
                         quiz.check(cur);
+                        record(cur);
                       }}
                     >
                       Kiểm tra
@@ -368,7 +412,7 @@ export default function Quiz({ exam, data, rev, source }: { exam: Exam; data: Ex
 }
 
 /** Kết quả thi thử: điểm, điểm từng dạng, các bài nên ôn lại */
-function Result({ data, answers, onPick }: { data: ExamData; answers: Parameters<typeof score>[1]; onPick: (i: number) => void }) {
+function Result({ data, answers, onPick, note }: { data: ExamData; answers: Parameters<typeof score>[1]; onPick: (i: number) => void; note: ReactNode }) {
   const { got, max } = score(data, answers);
   const kinds = (['chon', 'dung-sai', 'dien'] as QuestionKind[]).filter((k) => data.cau.some((c) => c.k === k));
   const weak = new Map<LessonSlug, number[]>();
@@ -380,6 +424,7 @@ function Result({ data, answers, onPick }: { data: ExamData; answers: Parameters
       <p className='quiz-score' role='status'>
         <b>{fmt(got, 2)}</b> / {fmt(max, 2)} điểm{data.bai ? ' phần trắc nghiệm' : ''}
       </p>
+      {note}
       {kinds.length > 1 && (
         <ul className='quiz-parts'>
           {kinds.map((k) => {
@@ -414,5 +459,27 @@ function Result({ data, answers, onPick }: { data: ExamData; answers: Parameters
         </>
       )}
     </div>
+  );
+}
+
+/** Kết quả có được ghi vào nhật ký không; `hint`: câu nhắc khi chưa có gì để ghi */
+function LogNote({ guest, hint, saving, waiting }: { guest: boolean; hint: string; saving?: SaveState; waiting: number }) {
+  const path = usePathname() ?? '/';
+  if (guest) {
+    return (
+      <p className='quiz-log'>
+        Chưa đăng nhập, kết quả không được ghi. <Link href={signInHref(path)}>Đăng nhập</Link>
+      </p>
+    );
+  }
+  return (
+    <p className='quiz-log' role='status'>
+      {!saving && hint}
+      {saving === 'dang' && 'Đang lưu…'}
+      {saving === 'xong' && 'Đã lưu'}
+      {saving === 'cho' && 'Chưa lưu. Kết quả được giữ trên máy này và tự lưu khi có kết nối.'}
+      {saving === 'de-mat' && 'Chưa lưu. Trình duyệt không cho giữ kết quả, nên có thể mất khi bạn đóng trang.'}
+      {!saving && waiting > 0 && ` Còn ${waiting} kết quả chưa lưu, sẽ tự lưu khi có kết nối.`}
+    </p>
   );
 }

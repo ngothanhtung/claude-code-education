@@ -4,17 +4,20 @@ import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { TERM_NAME, examHref, examKey, examsOf, type Exam } from '@/lib/exams';
 import type { SubjectId } from '@/lib/lessons';
+import { useAccount } from '@/components/account-context';
 
 /** Danh sách đề của môn; đề đã làm có ghi chú đọc từ bài làm lưu trên máy */
 export default function ExamList({ subject }: { subject: SubjectId }) {
   const exams = examsOf(subject);
+  const { account } = useAccount();
   const [notes, setNotes] = useState<Record<string, string>>({});
 
   useEffect(() => {
+    if (account === undefined) return;
     const out: Record<string, string> = {};
     for (const e of examsOf(subject)) {
       try {
-        const s = JSON.parse(localStorage.getItem(examKey(e)) ?? 'null');
+        const s = JSON.parse(localStorage.getItem(examKey(e, account?.id)) ?? 'null');
         if (s?.trial?.done) out[e.slug] = 'Đã thi thử';
         else if (s?.practice?.checked?.length) out[e.slug] = `Đã làm ${s.practice.checked.length} câu`;
       } catch {
@@ -22,7 +25,7 @@ export default function ExamList({ subject }: { subject: SubjectId }) {
       }
     }
     setNotes(out);
-  }, [subject]);
+  }, [subject, account]);
 
   const list = (items: Exam[], label: (e: Exam) => string) => (
     <ol className="exam-grid">

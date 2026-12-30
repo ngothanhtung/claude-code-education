@@ -74,4 +74,6 @@ export const examsOf = (subject: SubjectId) => EXAMS.filter((e) => e.subject ===
 export const examBySlug = (subject: SubjectId, slug: string) => examsOf(subject).find((e) => e.slug === slug);
 export const reviewHref = (subject: SubjectId) => `${subjectHref(subject)}/on-tap`;
 export const examHref = (e: Exam) => `${reviewHref(e.subject)}/${e.slug}`;
-export const examKey = (e: Pick<Exam, 'subject' | 'slug'>) => `simbook:on-tap:${e.subject}:${e.slug}`;
+/** Nơi lưu bài đang làm trên máy; mỗi tài khoản và khách có bài riêng, để người dùng chung máy không thấy bài của nhau */
+export const examKey = (e: Pick<Exam, 'subject' | 'slug'>, account?: string) =>
+  `simbook:${account ? `${account}:` : ''}on-tap:${e.subject}:${e.slug}`;

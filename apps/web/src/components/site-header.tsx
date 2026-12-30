@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { ChevronLeftIcon, ChevronRightIcon, HouseIcon } from 'lucide-react';
+import AccountMenu from '@/components/account/AccountMenu';
 import { SidebarTrigger } from '@/components/ui/sidebar';
 import { classHref, getGrade, getLesson, getSubject, getTopic, subjectHref, topicHref, lessonHref } from '@/lib/lessons';
 import { experimentHref, LABS_HREF, locateLab } from '@/lib/labs';
@@ -78,6 +79,7 @@ export function SiteHeader() {
           )}
         </nav>
       )}
+      <AccountMenu />
     </header>
   );
 }
