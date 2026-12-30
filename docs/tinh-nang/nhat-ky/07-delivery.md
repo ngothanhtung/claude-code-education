@@ -1,8 +1,8 @@
 # Delivery: Tài khoản học sinh và nhật ký làm bài
 
-- **Tài liệu:** [PRD 0.6](prd-bai-tap-nhat-ky.md), [User Story 0.5](user-stories-nhat-ky.md), [SRS 0.5](srs-nhat-ky.md)
+- **Tài liệu:** [PRD 0.6](02-prd.md), [User Story 0.5](03-user-stories.md), [SRS 0.5](05-srs.md)
 - **Lệnh test:** `pnpm typecheck`, `pnpm test` (cần Postgres, xóa trắng `simbook_test`), `pnpm build`
-- **Báo cáo để kiểm tra:** [bao-cao-nhat-ky.md](bao-cao-nhat-ky.md)
+- **Báo cáo để kiểm tra:** [08-bao-cao.md](08-bao-cao.md)
 - **Trạng thái:** Lát 1 đến 3 và lát 5 xong. Lát 4 xong phần code, chờ thử với Google thật
 
 ## Câu hỏi chặn

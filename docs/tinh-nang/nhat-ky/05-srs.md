@@ -1,8 +1,8 @@
 # SRS: Tài khoản và nhật ký làm đề (lát 1 đến 5)
 
 - **Phiên bản:** 0.5, 30/12/2026 | **Trạng thái:** Draft, chưa phê duyệt
-- **Nguồn:** [PRD 0.6](prd-bai-tap-nhat-ky.md), [User Story 0.5](user-stories-nhat-ky.md)
-- **Phạm vi:** đăng ký, đăng nhập bằng mật khẩu và bằng Google, phiên, tạm khóa, đặt lại mật khẩu bởi người vận hành, ghi và xem nhật ký luyện đề và thi thử, gửi lại khi mất mạng, lớp học và quyền của giáo viên. Tiến độ ở [kế hoạch](delivery-nhat-ky.md).
+- **Nguồn:** [PRD 0.6](02-prd.md), [User Story 0.5](03-user-stories.md)
+- **Phạm vi:** đăng ký, đăng nhập bằng mật khẩu và bằng Google, phiên, tạm khóa, đặt lại mật khẩu bởi người vận hành, ghi và xem nhật ký luyện đề và thi thử, gửi lại khi mất mạng, lớp học và quyền của giáo viên. Tiến độ ở [kế hoạch](07-delivery.md).
 
 Mục ghi "Suy ra" là quy tắc tài liệu nguồn không nêu, cần chủ sản phẩm xem lại.
 

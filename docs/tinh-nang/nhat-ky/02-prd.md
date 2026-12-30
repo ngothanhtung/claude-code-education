@@ -5,7 +5,7 @@
 - **Thay đổi ở 0.6:** chốt CH-04; xác nhận GĐ-01, GĐ-06, GĐ-07
 - **Thay đổi ở 0.5:** chốt CH-06
 - **Thay đổi ở 0.4:** chốt CH-02, CH-05; xác nhận GĐ-02, GĐ-03, GĐ-04; tạm quyết CH-01
-- **Thay đổi ở 0.3:** AC chuyển sang [tài liệu User Story](user-stories-nhat-ky.md); tách US-013 thành US-013 và US-015; thêm CH-04 đến CH-06
+- **Thay đổi ở 0.3:** AC chuyển sang [tài liệu User Story](03-user-stories.md); tách US-013 thành US-013 và US-015; thêm CH-04 đến CH-06
 - **Thay đổi ở 0.2:** bỏ FR-008, US-008 và GĐ-05 (ghi nhật ký bài tập Tiếng Anh) theo N3; các mã này không dùng lại
 
 ## 1. Tổng quan
@@ -330,7 +330,7 @@ FR-014 là P1 vì cần Đợt 1 có dữ liệu trước; chức năng này v�
 
 ## 9. User Stories
 
-AC của mọi story, cả hai đợt, nằm ở [tài liệu User Story](user-stories-nhat-ky.md).
+AC của mọi story, cả hai đợt, nằm ở [tài liệu User Story](03-user-stories.md).
 
 - **US-001 (FR-001), Tự tạo tài khoản:** As a học sinh không có email, I want to tự đăng ký bằng tên đăng nhập, so that kết quả làm đề được ghi dưới tên mình.
 - **US-002 (FR-002), Đăng nhập bằng mật khẩu:** As a học sinh hoặc giáo viên đã có tài khoản, I want to đăng nhập bằng tên đăng nhập, so that dùng máy nào cũng vào đúng tài khoản của mình.
@@ -354,4 +354,4 @@ AC của mọi story, cả hai đợt, nằm ở [tài liệu User Story](user-s
   - **Mục nhật ký** là bản ghi của một lần chấm (luyện đề) hoặc một lượt thi thử đã nộp.
   - **Khách** là người chưa đăng nhập, khác với học sinh.
 - **Chuyển sang SRS:** người yêu cầu đã chốt nhật ký được ghi vào cơ sở dữ liệu qua API. SRS cần quy định thêm quan hệ giữa tài khoản và mã người học ẩn danh của phòng thí nghiệm ảo.
-- **Tài liệu tham khảo:** [User Story và AC](user-stories-nhat-ky.md), [Kiến trúc SimBook](architecture.md), [hướng dẫn dự án](../CLAUDE.md)
+- **Tài liệu tham khảo:** [User Story và AC](03-user-stories.md), [Kiến trúc SimBook](../../architecture.md), [hướng dẫn dự án](../../../CLAUDE.md)

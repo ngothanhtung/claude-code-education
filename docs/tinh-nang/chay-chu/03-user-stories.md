@@ -4,7 +4,7 @@
 - **Nguồn:**
   - **[Hình]** ảnh mẫu người yêu cầu gửi ngày 30/12/2026.
   - **[Hiện có]** cách trang Tiếng Anh 9 đang chạy.
-  - **[Quy tắc]** quy tắc nội dung Tiếng Anh 9 trong [CLAUDE.md](../CLAUDE.md).
+  - **[Quy tắc]** quy tắc nội dung Tiếng Anh 9 trong [CLAUDE.md](../../../CLAUDE.md).
 
 Câu tiếng Anh và mốc giờ trong AC là dữ liệu minh họa.
 

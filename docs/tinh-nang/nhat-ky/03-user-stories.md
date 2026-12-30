@@ -1,7 +1,7 @@
 # User Story và Acceptance Criteria: Tài khoản học sinh và nhật ký làm bài
 
 - **Phiên bản:** 0.5, 30/12/2026 | **Trạng thái:** Draft, chưa phê duyệt
-- **Nguồn:** [PRD 0.6](prd-bai-tap-nhat-ky.md). Mọi mã FR, BR, GĐ và CH lấy từ PRD.
+- **Nguồn:** [PRD 0.6](02-prd.md). Mọi mã FR, BR, GĐ và CH lấy từ PRD.
 - **Quan hệ với PRD:** quy tắc nghiệp vụ, giả định và câu hỏi mở nằm ở PRD; AC nằm ở tài liệu này.
 
 "Đề" là đề ôn tập cuối học kì. Tên người, tên lớp, số câu, số mục, điểm và giờ trong AC là dữ liệu minh họa. "4/4 điểm" và "8 câu trắc nghiệm" của đề Toán 5 là số thật.

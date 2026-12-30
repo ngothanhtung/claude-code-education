@@ -1,6 +1,6 @@
 import { z } from 'zod';
 
-/** Nhật ký làm đề ôn tập: hợp đồng dữ liệu chung của web và API (docs/srs-nhat-ky.md) */
+/** Nhật ký làm đề ôn tập: hợp đồng dữ liệu chung của web và API (docs/tinh-nang/nhat-ky/05-srs.md) */
 
 const slug = z.string().max(64).regex(/^[a-z0-9]+(-[a-z0-9]+)*$/);
 const text = z.string().max(500).refine((s) => !s.includes('\0'), 'Không được chứa ký tự NUL');

@@ -1,7 +1,7 @@
 import { z } from 'zod';
 import { ACCOUNT_LIMITS } from './limits.js';
 
-/** Tài khoản học sinh: hợp đồng dữ liệu chung của web và API (docs/srs-nhat-ky.md) */
+/** Tài khoản học sinh: hợp đồng dữ liệu chung của web và API (docs/tinh-nang/nhat-ky/05-srs.md) */
 
 /** Bàn phím tiếng Việt có thể gõ cùng một chữ theo hai cách mã hóa */
 const password = z.string().max(ACCOUNT_LIMITS.passwordMax).transform((s) => s.normalize('NFC'));

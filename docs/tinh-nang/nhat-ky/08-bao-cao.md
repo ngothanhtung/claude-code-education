@@ -57,7 +57,7 @@ Chuẩn bị: `pnpm infra:up`, `pnpm db:migrate`, `pnpm dev`, rồi mở `http:/
 
 ## 5. Quy tắc AI tự chọn, chờ xem lại
 
-Chi tiết ở [SRS](srs-nhat-ky.md), các mục ghi "Suy ra". Đáng chú ý:
+Chi tiết ở [SRS](05-srs.md), các mục ghi "Suy ra". Đáng chú ý:
 
 - **SRS-41:** tài khoản giáo viên không vào lớp như học sinh được, vì giáo viên khác sẽ đặt lại được mật khẩu của họ.
 - **SRS-40:** thu hồi quyền thì lớp vẫn còn nhưng không mở được, và mã lớp ngừng nhận học sinh.
@@ -78,4 +78,4 @@ Chi tiết ở [SRS](srs-nhat-ky.md), các mục ghi "Suy ra". Đáng chú ý:
 
 ## 7. Tài liệu
 
-[PRD 0.6](prd-bai-tap-nhat-ky.md), [User Story 0.5](user-stories-nhat-ky.md), [SRS 0.5](srs-nhat-ky.md), [kế hoạch và nhật ký quyết định](delivery-nhat-ky.md).
+[PRD 0.6](02-prd.md), [User Story 0.5](03-user-stories.md), [SRS 0.5](05-srs.md), [kế hoạch và nhật ký quyết định](07-delivery.md).

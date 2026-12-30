@@ -14,7 +14,7 @@ Monorepo pnpm + Turborepo:
 | `packages/sim-chemistry` | Mô hình hóa học: chuẩn độ acid yếu bằng base mạnh |
 | `scripts` | Xuất danh mục bài học từ web sang API |
 
-Kiến trúc và lộ trình: [docs/architecture.md](docs/architecture.md).
+Kiến trúc và lộ trình: [docs/architecture.md](docs/architecture.md). Mục lục tài liệu: [docs/README.md](docs/README.md).
 
 ## Chạy lần đầu
 

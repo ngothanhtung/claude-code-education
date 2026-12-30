@@ -117,7 +117,7 @@ Bài gồm trạng thái bàn thí nghiệm và các bước đã đạt. `LabSt
 - **Nội dung bàn:** hệ tự lắp lưu chuỗi thao tác, mô hình theo thời gian lưu ảnh chụp. API lưu nguyên, không hiểu cấu trúc này.
 - **Phiên bản:** kèm dấu vân tay của JSON thí nghiệm, nên sửa đề hay số liệu thì bài cũ hết hiệu lực.
 
-Tài khoản học sinh (xem `docs/srs-nhat-ky.md`) chưa gắn với bài thí nghiệm. Chưa có: mở bài ở máy khác, giáo viên xem kết quả, giới hạn số lần gửi, dọn bài ẩn danh cũ. Nhiều học sinh dùng chung một trình duyệt sẽ dùng chung một bài.
+Tài khoản học sinh (xem `docs/tinh-nang/nhat-ky/05-srs.md`) chưa gắn với bài thí nghiệm. Chưa có: mở bài ở máy khác, giáo viên xem kết quả, giới hạn số lần gửi, dọn bài ẩn danh cũ. Nhiều học sinh dùng chung một trình duyệt sẽ dùng chung một bài.
 
 ## 6. Kiểm định khoa học
 

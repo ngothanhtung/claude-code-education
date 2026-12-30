@@ -1,6 +1,6 @@
 import { z } from 'zod';
 
-/** Lớp học và quyền xem nhật ký của giáo viên: hợp đồng dữ liệu chung của web và API (docs/srs-nhat-ky.md) */
+/** Lớp học và quyền xem nhật ký của giáo viên: hợp đồng dữ liệu chung của web và API (docs/tinh-nang/nhat-ky/05-srs.md) */
 
 export const CLASS_NAME_MAX = 60;
 
